@@ -40,16 +40,14 @@ You are not expected to remember every option. You are expected to know:
 
 ## The final assessment
 
-The assessment is run in the **PaakowTronics Service Desk Final Mastery** repository:
+The assessment is generated from the private **PaakowTronics Service Desk Final Mastery** instructor package.
 
-**https://github.com/PaakowTronics/paakowtronics-service-desk-final-mastery**
-
-The public repository is the instructor package. Do not work in the package root. The instructor generates the learner repository from the package and gives you:
+Your instructor generates the learner repository and gives you:
 
 - the generated `assessment-repository/` directory;
 - the learner brief.
 
-If you are running the assessment yourself, from the package directory run:
+Do not work in the package root. If you are an instructor preparing the assessment, run this from the package directory:
 
 ```bash
 bash setup.sh
@@ -61,7 +59,7 @@ or on Windows:
 .\setup.ps1
 ```
 
-Then work inside `assessment-repository/`. The full brief is also copied into that repository as [FINAL-MASTERY-CHALLENGE.md](FINAL-MASTERY-CHALLENGE.md). Read the version inside the generated repository before touching anything.
+Learners work inside the generated `assessment-repository/`. The full brief is copied into that repository as [FINAL-MASTERY-CHALLENGE.md](FINAL-MASTERY-CHALLENGE.md). Read the version inside the generated repository before touching anything.
 
 The assessment repository is intentionally not clean and obvious. It contains:
 

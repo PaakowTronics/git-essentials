@@ -265,11 +265,11 @@ If several boxes require instructor commands, the learner is still developing in
 
 # 13. Official Final Mastery Assessment
 
-The final practical assessment is conducted in the **PaakowTronics Service Desk Final Mastery** repository:
+The final practical assessment is generated from the private **PaakowTronics Service Desk Final Mastery** instructor package:
 
 **https://github.com/PaakowTronics/paakowtronics-service-desk-final-mastery**
 
-Use the assessment after the learner has completed the course and is ready to demonstrate independent Git use.
+Give the learner the generated assessment repository, not the package root. Use the assessment after the learner has completed the course and is ready to demonstrate independent Git use.
 
 | Final assessment skill | Level | Evidence / Notes |
 |---|---|---|

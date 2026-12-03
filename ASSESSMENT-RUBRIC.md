@@ -272,11 +272,11 @@ Observe
 
 # Final Practical Assessment
 
-The final assessment is run in the **PaakowTronics Service Desk Final Mastery** repository:
+The final assessment is generated from the private **PaakowTronics Service Desk Final Mastery** instructor package:
 
 **https://github.com/PaakowTronics/paakowtronics-service-desk-final-mastery**
 
-The learner receives the repository and the written task in `FINAL-MASTERY-CHALLENGE.md`. The assessment deliberately avoids giving exact commands.
+The learner receives the generated assessment repository and the written task in `FINAL-MASTERY-CHALLENGE.md`. The assessment deliberately avoids giving exact commands.
 
 The learner should have to:
 

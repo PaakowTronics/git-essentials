@@ -235,11 +235,10 @@ If several boxes are unchecked, revisit the matching lesson before attempting th
 
 When you are ready:
 
-1. Open the official repository link in [FINAL-MASTERY-CHALLENGE.md](FINAL-MASTERY-CHALLENGE.md).
-2. Read its README and the challenge document.
-3. Follow the setup instructions.
-4. Work on your own branch.
-5. Keep the instructor answer key private.
-6. Do not modify the prepared source repository directly.
+1. Ask your instructor for the generated assessment repository.
+2. Read the generated repository's README and [FINAL-MASTERY-CHALLENGE.md](FINAL-MASTERY-CHALLENGE.md).
+3. Work on your own branch.
+4. Do not modify the prepared source package.
+5. Do not ask for the answer key.
 
 The assessment is successful when your decisions are explainable, not merely when the terminal shows green text.

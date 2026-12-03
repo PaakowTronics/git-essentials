@@ -110,7 +110,7 @@ The Service Desk wants the relevant customer-portal documentation included in th
 
 Bring together the work that belongs in the final result.
 
-Your own policy change overlaps with work in the customer-portal history. A conflict is expected if you integrate the histories in a suitable way.
+Your own policy change overlaps with work in the customer-portal history. A conflict may occur if you integrate the histories in a suitable way.
 
 If a conflict occurs:
 

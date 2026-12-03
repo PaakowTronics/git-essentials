@@ -503,11 +503,11 @@ Avoid:
 
 # 18. Official Final Mastery Assessment
 
-The course's final practical assessment is conducted in the **PaakowTronics Service Desk Final Mastery** repository:
+The course's final practical assessment is generated from the private **PaakowTronics Service Desk Final Mastery** instructor package:
 
 **https://github.com/PaakowTronics/paakowtronics-service-desk-final-mastery**
 
-This is the standard assessment environment for learners who have completed Git Essentials. It replaces the idea of a generic instructor-created `mastery-project` with a consistent, reusable repository that learners can access and instructors can reset.
+This is the standard assessment environment for learners who have completed Git Essentials. It replaces the idea of a generic instructor-created `mastery-project` with a consistent, reusable package that instructors can generate and reset.
 
 ## Instructor preparation
 
@@ -515,10 +515,9 @@ Before assigning the assessment:
 
 1. Generate the assessment repository from the instructor package. Give the learner the generated repository and the learner brief, not the package root.
 2. Ask the learner to read the generated repository's `README.md` and `FINAL-MASTERY-CHALLENGE.md`.
-3. Have the learner follow the documented setup process.
-4. Confirm the learner starts from the prepared `main` branch.
-5. Keep the instructor answer key private.
-6. Use the repository's reset/recovery tooling when preparing a new attempt.
+3. Confirm the learner starts from the prepared `main` branch.
+4. Keep the package and the instructor answer key private.
+5. Use the package's reset and recovery tooling when preparing a new attempt.
 
 ## Instructor role
 
