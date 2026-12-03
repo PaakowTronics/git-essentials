@@ -513,8 +513,8 @@ This is the standard assessment environment for learners who have completed Git 
 
 Before assigning the assessment:
 
-1. Give the learner the repository link.
-2. Ask the learner to read the repository `README.md` and `FINAL-MASTERY-CHALLENGE.md`.
+1. Generate the assessment repository from the instructor package. Give the learner the generated repository and the learner brief, not the package root.
+2. Ask the learner to read the generated repository's `README.md` and `FINAL-MASTERY-CHALLENGE.md`.
 3. Have the learner follow the documented setup process.
 4. Confirm the learner starts from the prepared `main` branch.
 5. Keep the instructor answer key private.

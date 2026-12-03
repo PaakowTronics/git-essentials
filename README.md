@@ -71,7 +71,7 @@ Lesson 20 covers debugging with history, tags and releases, plus a tour of hooks
 - [Assessment rubric](ASSESSMENT-RUBRIC.md)
 - [Practical labs](labs/README.md)
 
-The final assessment is run in the [PaakowTronics Service Desk Final Mastery](https://github.com/PaakowTronics/paakowtronics-service-desk-final-mastery) repository.
+The final assessment is generated from the [PaakowTronics Service Desk Final Mastery](https://github.com/PaakowTronics/paakowtronics-service-desk-final-mastery) instructor package. Learners receive the generated assessment repository and learner brief, not the package root.
 
 Maintainers can run `python3 scripts/check_course.py` to check lesson numbering, links, code fences, lab numbering, and generated boilerplate.
 
