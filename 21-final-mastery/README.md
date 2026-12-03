@@ -44,9 +44,26 @@ The assessment is run in the **PaakowTronics Service Desk Final Mastery** reposi
 
 **https://github.com/PaakowTronics/paakowtronics-service-desk-final-mastery**
 
-The full brief is in [FINAL-MASTERY-CHALLENGE.md](FINAL-MASTERY-CHALLENGE.md). Read it before touching the repository.
+The public repository is the instructor package. Do not work in the package root. The instructor generates the learner repository from the package and gives you:
 
-The repository is intentionally not clean and obvious. It contains:
+- the generated `assessment-repository/` directory;
+- the learner brief.
+
+If you are running the assessment yourself, from the package directory run:
+
+```bash
+bash setup.sh
+```
+
+or on Windows:
+
+```powershell
+.\setup.ps1
+```
+
+Then work inside `assessment-repository/`. The full brief is also copied into that repository as [FINAL-MASTERY-CHALLENGE.md](FINAL-MASTERY-CHALLENGE.md). Read the version inside the generated repository before touching anything.
+
+The assessment repository is intentionally not clean and obvious. It contains:
 
 - an existing history;
 - several branches with different purposes;

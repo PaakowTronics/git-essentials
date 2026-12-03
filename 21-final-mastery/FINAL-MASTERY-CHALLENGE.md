@@ -1,408 +1,223 @@
 # Git Essentials — Final Mastery Challenge
 
-## PaakowTronics Service Desk — Incident & Policy Investigation
+## PaakowTronics Service Desk
 
-This is the final practical assessment for **Git Essentials**.
+This is the final practical assessment for Git Essentials.
 
-You are not being assessed on whether you can recite Git commands. You are being assessed on whether you can enter an unfamiliar repository, understand its state, investigate its history, make sound Git decisions, recover from mistakes, and prove that the final result is correct.
+You are working as a support engineer in a fictional PaakowTronics Service Desk repository. Your job is not to demonstrate that you remember Git commands. Your job is to demonstrate that you can **investigate a repository, make a safe change, integrate other people's work, recover from a mistake and prove the final state**.
 
-There is intentionally no command-by-command recipe.
-
----
-
-# Rules
+## Rules
 
 You may use:
 
-- the repository README;
-- documentation inside the repository;
+- the repository documentation;
 - Git's built-in help;
 - official Git documentation;
 - normal terminal documentation;
-- your course notes.
+- your Git Essentials course notes;
+- your own previous work.
 
-You may ask the instructor to clarify a **business requirement** or an ambiguous task.
+You may ask the instructor to clarify the **business requirement**. You should not ask:
 
-You may not ask:
+> “What exact Git command should I type?”
 
-> “What exact command should I type?”
+If you do not remember Git syntax, look it up. That is part of the assessment.
 
-The assessment is designed so that the repository state and documentation provide the evidence you need to choose the operation yourself.
-
----
-
-# Official Assessment Repository
-
-The official assessment is the **PaakowTronics Service Desk Final Mastery** repository:
-
-**https://github.com/PaakowTronics/paakowtronics-service-desk-final-mastery**
-
-The repository is prepared specifically for this assessment. Do not modify the prepared source repository directly. Follow its setup instructions and work in the assessment repository created for you.
-
-Treat the repository's own documentation as part of the assessment.
+There is more than one valid way to solve several parts of this assessment. Your explanation and the resulting repository state matter.
 
 ---
 
-# The business situation
+# Mission 1 — Establish the Situation
 
-You have joined the PaakowTronics Service Desk team as a junior engineer responsible for maintaining the team's documentation and Git history.
+You have just joined the Service Desk team and have been given the repository.
 
-Management has identified a documentation problem in the ticket-priority policy.
+**Do not change anything yet.**
 
-The policy must communicate two important rules:
-
-1. A **P2** may include a major internal team being blocked from an important function **or** a significant customer-facing service degradation where the service remains available.
-2. Priority is determined by **business impact**, not by the identity or job title of the person who submitted the request.
-
-There is already work in the repository related to customer-facing service operations. Some of that work may be useful. Some may not be appropriate to adopt. You must determine the difference from the evidence in the repository.
-
-A separate portal hotfix also contains an incident ticket that management wants brought into the final work, but the other work on that hotfix line is not automatically required.
-
-The repository therefore contains several different Git problems disguised as one normal piece of Service Desk work.
-
----
-
-# Your assessment objective
-
-By the end of the assessment, the repository should reflect the documented business requirements, contain the appropriate existing work, preserve a sensible history, and contain no accidental or unrelated changes.
-
-You are responsible for deciding **how** to get there.
-
-There may be more than one technically valid Git strategy. Your decisions must be explainable and the final state must satisfy the documented requirements.
-
----
-
-# Mission 1 — Establish the starting state
-
-Before changing anything, investigate the repository.
-
-Determine:
+Establish the repository's current situation. Find out:
 
 - where you are;
-- whether you are inside a Git repository;
-- your current branch;
-- working-tree state;
-- recent history;
-- local branches;
-- remote-tracking branches;
-- configured remotes; and
-- any repository instructions that affect the assessment.
+- whether this is a Git repository;
+- what branch you are on;
+- whether the working tree is clean;
+- what recent history looks like;
+- what other branches or branch references are available;
+- what remote repository is configured.
 
-### Evidence
+Write a short note for yourself describing what you found.
 
-Record a short starting-state report. Do not rely on memory later.
-
-You should be able to explain what you knew **before** making your first change.
+Do not assume that a branch name tells you everything about its contents.
 
 ---
 
-# Mission 2 — Understand the Service Desk
+# Mission 2 — Understand Before Editing
 
-Read the repository documentation before deciding what to change.
+Read the repository documentation before changing it.
 
 Determine:
 
-- what the Service Desk repository represents;
-- how the documentation is organized;
-- which document defines ticket priority;
-- what the customer-facing work is about;
-- whether there are setup or verification instructions; and
-- what the final business requirement means in terms of repository content.
+- what the repository is for;
+- how the documentation and tickets are organised;
+- how priority is currently defined;
+- what the service-desk policy says about priority and escalation;
+- what a normal documentation change should look like in this repository.
 
-Do not assume that a branch name tells you whether its work is correct or relevant.
-
----
-
-# Mission 3 — Create your own policy change
-
-Create an isolated line of work for the policy correction.
-
-Implement the documented priority requirement on your branch.
-
-Before committing, inspect:
-
-- the working-tree state;
-- the staged state if applicable; and
-- the actual diff.
-
-Create a meaningful commit that describes the change.
-
-### What matters
-
-Your commit should represent the business requirement clearly enough that another engineer could understand its purpose from the history.
+You are being assessed on whether you can understand an existing project before making changes to it.
 
 ---
 
-# Mission 4 — Investigate the existing branches
+# Mission 3 — Manager's Policy Request
 
-The repository contains multiple lines of work.
+The Service Desk manager has asked for this clarification:
 
-Investigate their history and content.
+> **P2 should clearly cover a major internal team being blocked from an important function and a significant degradation of a customer-facing service. Priority must be based on business impact rather than the identity or job title of the person who submitted the ticket.**
+
+Implement the request.
+
+Do not work directly on the long-lived baseline branch. Create an appropriate isolated line of work yourself.
+
+Before committing, inspect what you changed and make sure unrelated files have not been modified.
+
+Create a meaningful commit that explains the change.
+
+Do not ask the instructor what branch name or commit message to use.
+
+---
+
+# Mission 4 — Investigate the Work of Other Staff
+
+You have been told that several other support staff have already worked on the repository.
+
+Investigate the available branch history.
+
+For each branch that appears relevant, determine:
+
+- what problem the branch was trying to solve;
+- which commits introduced the work;
+- which files changed;
+- whether the work is useful to the manager's request;
+- whether any part of the work is questionable or inconsistent with the existing policy;
+- which work should remain separate.
+
+Do not merge everything simply because it exists.
+
+Your investigation should give you enough evidence to decide what should and should not enter your final result.
+
+---
+
+# Mission 5 — Integrate the Appropriate Work
+
+The Service Desk wants the relevant customer-portal documentation included in the final result, but it does **not** want an incorrect policy rule simply because it was committed by another team member.
+
+Bring together the work that belongs in the final result.
+
+Your own policy change overlaps with work in the customer-portal history. A conflict is expected if you integrate the histories in a suitable way.
+
+If a conflict occurs:
+
+1. inspect what Git is telling you;
+2. understand both versions;
+3. compare them with the business requirement and the existing project policy;
+4. keep the correct business meaning;
+5. remove contradictory or duplicate policy language;
+6. finish the integration deliberately;
+7. inspect the resulting history and files.
+
+Do not resolve a conflict by automatically choosing one side.
+
+A successful result is more important than following one prescribed command sequence.
+
+---
+
+# Mission 6 — Recovery Incident
+
+Stop here and call the instructor.
+
+The instructor will deliberately introduce a small incident into your local repository.
+
+You will be told only this:
+
+> **A useful piece of work was visible earlier, but it now appears to have disappeared from the current branch. Find out what happened and recover it without guessing.**
+
+Investigate the evidence available in the repository.
+
+Do not immediately perform another destructive operation.
+
+Your goal is to determine:
+
+- what changed;
+- what happened to the work;
+- whether the work can still be found;
+- how to restore the useful change without destroying the work you already completed.
+
+After recovery, verify the resulting files and history.
+
+---
+
+# Mission 7 — Understand the Remote
+
+The repository has a configured remote.
 
 Determine:
 
-- which branch contains customer-facing work;
-- which branch is unrelated maintenance;
-- which branch contains knowledge-base work;
-- which branch contains the portal hotfix;
-- which commits introduced the relevant changes; and
-- whether every change on a relevant branch actually belongs in the final result.
+- what the remote represents;
+- where it points;
+- what branch information exists there;
+- whether your current branch tracks anything;
+- whether your local information is current;
+- what would happen if you pushed your completed work.
 
-Do not merge or copy work merely because a branch sounds relevant.
+You may push your completed work to the assessment remote if appropriate.
 
-### Required evidence
-
-For the customer-facing branch, be able to explain the purpose of each significant commit you discovered and whether you believe its content satisfies the documented business requirement.
+Do not push destructive changes simply to prove that you can push.
 
 ---
 
-# Mission 5 — Integrate the correct work
+# Mission 8 — Focused Change Request
 
-Now bring the appropriate existing customer-facing work together with your policy change.
+Management now asks for one specific item from the portal hotfix work:
 
-The repository is intentionally prepared so that integration can require judgment and may produce a conflict in the policy documentation.
+> **Bring the portal incident ticket into your completed line of work. Do not bring the rest of the portal hotfix changes with it unless you can justify why they are required.**
 
-If a conflict occurs, do not treat the conflict markers as the decision.
+Determine how to accomplish that request from the repository history.
 
-You must:
+You are deliberately not being told which Git feature to use.
 
-1. understand what your change means;
-2. understand what the other change means;
-3. compare both against the business requirement;
-4. make an intentional resolution;
-5. inspect the resulting file;
-6. verify the integration; and
-7. inspect the resulting history.
-
-### Important
-
-A successful merge is not automatically a correct solution.
-
-The final content must satisfy the Service Desk policy, and the history must not silently introduce a policy that contradicts it.
+Inspect the result and verify that you brought in the intended change rather than an unrelated collection of commits.
 
 ---
 
-# Mission 6 — Investigate the questionable change
+# Mission 9 — Final Verification
 
-During your branch investigation you should encounter an existing change involving requester identity or role and ticket priority.
+Before you declare the assessment complete, prove that:
 
-Do not assume that an existing commit is correct simply because another developer created it.
+- the correct branch is checked out;
+- the working tree is clean, or remaining changes are intentional and explained;
+- the manager's P2 clarification exists;
+- priority is still based on business impact;
+- the incorrect requester-role shortcut is not part of the final policy;
+- the relevant customer-portal documentation is present;
+- the recovery work is present;
+- the requested portal incident ticket is present;
+- there are no unresolved conflict markers;
+- no accidental files or secrets were committed;
+- the history is understandable;
+- you understand the relationship between your local branch and the remote.
 
-Determine:
-
-- what the commit changed;
-- why the change appears questionable under the documented policy;
-- whether the change is already part of the work you integrated; and
-- what repository state is required to satisfy management's requirement.
-
-Choose an appropriate Git/history operation to leave the repository in the required state.
-
-### Evidence
-
-Your final explanation must identify this change and explain what you decided to do about it.
-
-The assessment is testing whether you can distinguish **useful history from history that should not be blindly adopted**.
+Use repository evidence to support your conclusions.
 
 ---
 
-# Mission 7 — Recover from an introduced mistake
-
-The instructor will introduce a controlled mistake into your working repository.
-
-The mistake may involve:
-
-- an accidental local edit;
-- an unnecessary staged change;
-- an incorrect recent commit; or
-- a commit that appears to have disappeared after a history operation.
-
-The exact mistake is intentionally not specified in advance.
-
-### Your task
-
-Investigate before acting.
-
-Use the evidence available from the repository state and history to determine:
-
-- what happened;
-- what should be preserved;
-- what should be removed or restored; and
-- which recovery approach is appropriate.
-
-Do not begin with a destructive operation merely because it is familiar.
-
-After recovery, verify both the files and the Git history.
-
-### Recovery evidence
-
-Record:
-
-```text
-What I observed:
-What I believed had happened:
-Evidence that supported that conclusion:
-Recovery approach chosen:
-Why I chose it:
-What I verified afterward:
-```
-
----
-
-# Mission 8 — Bring in one specific hotfix item
-
-Management needs the **portal incident ticket** from the portal hotfix line.
-
-The other commits on that hotfix line are not automatically required.
-
-Determine from the history which commit introduced the required incident ticket and bring that work into your current line without unnecessarily importing unrelated hotfix work.
-
-The assessment does not tell you which Git operation to use.
-
-Your job is to identify the smallest appropriate operation from the history and verify the result afterward.
-
-### Evidence
-
-Be able to identify:
-
-- the source branch;
-- the specific commit containing the requested work;
-- what that commit changes; and
-- how you brought the required work into your current history.
-
----
-
-# Mission 9 — Understand the remote
-
-Inspect the configured remote and remote-tracking information.
-
-Determine:
-
-- what the remote represents in this assessment;
-- which local branch, if any, tracks a remote branch;
-- whether your local view is current enough for the task; and
-- what a push would mean from the final state.
-
-Do not push destructive changes merely to demonstrate that you can push.
-
-The objective is to understand the relationship between local history and the remote, not to perform an unnecessary publication.
-
----
-
-# Mission 10 — Final verification
-
-Before declaring the assessment complete, prove that the repository is correct.
-
-Verify at minimum:
-
-- the intended branch is checked out;
-- the working tree is clean or any remaining changes are intentional and documented;
-- the policy requirement is correctly represented;
-- the questionable requester-role policy has not been silently adopted as valid policy;
-- the appropriate customer-facing work is present;
-- the required portal incident ticket is present;
-- unrelated hotfix work was not unnecessarily imported;
-- the recovery was successful;
-- expected commits are present;
-- no accidental files were committed;
-- the history makes sense; and
-- the local/remote relationship is understood.
-
-A command returning successfully is not sufficient evidence.
-
----
-
-# Final explanation
-
-Submit a short written explanation in plain language.
-
-Answer:
-
-1. What repository state did you start with?
-2. What business requirement were you asked to implement?
-3. What change did you make yourself, and why?
-4. Which existing branches did you investigate?
-5. Which existing work did you decide was relevant, and why?
-6. Where did the policy conflict or overlap occur?
-7. How did you resolve the integration, and why?
-8. What questionable change did you discover?
-9. What did you do about that questionable change, and why?
-10. What mistake did the instructor introduce?
-11. How did you determine what had happened?
-12. How did you recover?
-13. Which specific hotfix commit contained the requested portal incident ticket?
-14. How did you bring that work into your current history without unnecessarily bringing unrelated work?
-15. What evidence proves the final repository is correct?
-16. What would you do differently if you repeated the assessment?
-
----
-
-# Evidence standard
-
-A strong submission contains evidence, not just claims.
-
-Examples of useful evidence include:
-
-- repository status;
-- branch and remote-tracking information;
-- relevant commit history;
-- diffs;
-- the final contents of affected documents;
-- conflict-resolution results;
-- recovery history;
-- the specific hotfix commit and its changed files; and
-- a final clean-state check.
-
-You do not need to submit every command you ran. Submit enough evidence to make your reasoning and final state independently understandable.
-
----
-
-# Mastery standard
-
-You demonstrate mastery when you can complete the assessment without command-by-command instruction and can explain **why** your Git operations were appropriate.
-
-The key question is not:
-
-> “Did you remember every command?”
-
-The key question is:
-
-> **“Could you investigate the repository, solve the problem, recover when something went wrong, and prove that you solved it correctly?”**
-
----
-
-# Instructor observation sheet
-
-| Skill | Observed independently? | Notes |
-|---|---|---|
-| Repository orientation | | |
-| Documentation use | | |
-| State inspection | | |
-| Business requirement → Git task | | |
-| Branching | | |
-| Committing | | |
-| History investigation | | |
-| Relevance judgment | | |
-| Integration | | |
-| Conflict resolution | | |
-| Detecting questionable history | | |
-| Recovery | | |
-| Specific-commit selection | | |
-| Remote awareness | | |
-| Verification | | |
-| Explanation | | |
-
----
-
-# Final reflection
-
-Complete these sentences:
-
-> Before this course, I thought Git was...
-
-> Now I understand Git as...
-
-> When I get stuck, my first step is...
-
-> The Git skill I am most confident using independently is...
-
-> The Git situation I still need more practice with is...
+# Final Explanation
+
+Give the instructor a short explanation in your own words:
+
+1. What did the repository look like when you started?
+2. Which branches did you investigate and why?
+3. Which work did you choose to integrate?
+4. Which work did you deliberately leave out, and why?
+5. What caused the conflict, if one occurred?
+6. How did you recover the apparently lost work?
+7. How did you bring in the requested portal incident ticket?
+8. What evidence proves that the final repository is correct?
+
+The assessment is complete only when you can explain the repository rather than merely show that commands were executed.
