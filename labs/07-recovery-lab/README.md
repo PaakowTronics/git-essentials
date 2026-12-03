@@ -1,5 +1,7 @@
 # Lab 07 — Recovery
 
+**Lesson:** [15 — Git Rescue: Recovery & Reflog](../../15-recovery-and-reflog/README.md)
+
 Create at least six commits.
 
 Record a known commit.

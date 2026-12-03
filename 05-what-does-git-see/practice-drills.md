@@ -4,668 +4,555 @@
 
 **Predict → Run → Verify.**
 
-For each important operation, write down what you expect before running it. If your prediction is wrong, do not hide the mistake — investigate it.
+Before each command, write down what you expect `git status` to show. Run the command. Compare. If you were wrong, investigate before moving on.
 
 ## Practice setup
 
-Use a disposable repository when an exercise can discard or rewrite work. For collaboration exercises, use two local clones or a GitHub practice repository.
+Use a disposable folder. These drills create local repositories only; no GitHub account is needed.
 
-## Mission 1 — Start clean
-
-### Your prediction
-
-Before running a command, write what you think Git will report or change.
-
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
-```
-
-### Investigation questions
-
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
-
-### Do the work
-
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
-
-### Verify
-
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
-
-### If something goes wrong
-
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
-
-### Evidence to record
-
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
-
-
-Practice **start from a clean repository** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
-
-Record:
+For every mission, record:
 
 ```text
 What I wanted:
 What I expected:
-What happened:
+What I saw:
 What I verified:
 What I learned:
 ```
 
-## Mission 2 — Create an untracked file
+---
 
-### Your prediction
+## Mission 1 — Build the starting state
 
-Before running a command, write what you think Git will report or change.
+### Setup
 
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+```bash
+mkdir git-see-lab
+cd git-see-lab
+git init -b main
+printf '# Mountain Cafe\n' > README.md
+printf 'Coffee 2.50\nTea 2.00\n' > menu.txt
+printf 'Mon-Fri 08:00-17:00\n' > hours.txt
 ```
 
-### Investigation questions
+### Predict
 
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
+Before running `git status`, write:
 
-### Do the work
+1. Will the files be listed?
+2. Under which heading?
+3. Will Git say the repository has commits?
 
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
+### Do
+
+```bash
+git status
+```
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+You should see `No commits yet` and all three files under **Untracked files**.
 
-### If something goes wrong
+If the branch is `master` instead of `main`, that is fine for this drill.
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
+### If it goes wrong
 
-### Evidence to record
+- `fatal: not a git repository` → you are in the wrong folder or `git init` did not run.
+- Only some files appear → check `pwd` and `ls -la`.
+- Git reports commits you did not make → you are inside a different, older repository.
 
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
+---
 
+## Mission 2 — Read untracked state
 
-Practice **files exist before git records them** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
+### Setup
 
-Record:
+Stay in `git-see-lab`.
 
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+### Predict
+
+Run:
+
+```bash
+git status --short
 ```
 
-## Mission 3 — Modify a tracked file
+Write the exact lines you expect.
 
-### Your prediction
+### Do
 
-Before running a command, write what you think Git will report or change.
+Run it, then answer:
 
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
-```
-
-### Investigation questions
-
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
-
-### Do the work
-
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
+- What does `??` mean?
+- Are these files ignored?
+- What would `git add README.md` change?
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+You should see three `??` lines. Nothing is staged.
 
-### If something goes wrong
+### Record
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
+Explain the difference between **untracked** and **ignored** in one sentence.
 
-### Evidence to record
+---
 
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
+## Mission 3 — Stage one file
 
+### Predict
 
-Practice **tracked versus untracked** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
+You run:
 
-Record:
-
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+```bash
+git add menu.txt
 ```
 
-## Mission 4 — Delete a tracked file
+Before checking, write:
 
-### Your prediction
+- Which heading will `menu.txt` move to?
+- What will the short status code be?
+- Will the other two files change state?
 
-Before running a command, write what you think Git will report or change.
+### Do
 
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+```bash
+git status
+git status --short
 ```
-
-### Investigation questions
-
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
-
-### Do the work
-
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+`menu.txt` should appear under **Changes to be committed** as `new file`.
 
-### If something goes wrong
-
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
-
-### Evidence to record
-
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
-
-
-Practice **modified files** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
-
-Record:
+Short status should show:
 
 ```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+A  menu.txt
+?? README.md
+?? hours.txt
 ```
 
-## Mission 5 — Rename a file
+### If it goes wrong
 
-### Your prediction
+- `pathspec 'menu.txt' did not match any files` → wrong folder or wrong filename. Run `ls`.
+- `menu.txt` still shows `??` → the `git add` did not run.
 
-Before running a command, write what you think Git will report or change.
+---
 
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+## Mission 4 — Two states at once
+
+### Setup
+
+`menu.txt` is staged. Now change it:
+
+```bash
+printf 'Coffee 3.00\nTea 2.00\n' > menu.txt
 ```
 
-### Investigation questions
+### Predict
 
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
+Write what you expect to see for `menu.txt`:
 
-### Do the work
+- one entry or two?
+- under which headings?
+- what short status code?
 
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
+### Do
+
+```bash
+git status
+git status --short
+git diff
+git diff --staged
+```
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+`menu.txt` should appear in **two** sections:
 
-### If something goes wrong
+- staged: the old `Coffee 2.50` version;
+- unstaged: the new `Coffee 3.00` version.
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
+Short status should be `AM`.
 
-### Evidence to record
+`git diff` should show `2.50 → 3.00`.
+`git diff --staged` should show the file as first added, with `2.50`.
 
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
+### If it goes wrong
 
+If `git diff` is empty, the working tree may already match the staging area. Check the file content with `cat menu.txt`.
 
-Practice **deleted files** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
+### Record
 
-Record:
+Explain which version would be committed if you ran `git commit` now.
 
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+---
+
+## Mission 5 — Commit and collapse the states
+
+### Setup
+
+Check your identity:
+
+```bash
+git config user.name
+git config user.email
+git config --global user.name
+git config --global user.email
 ```
 
-## Mission 6 — Create a mixed state
+If all four are empty, set a local identity for this practice repository:
 
-### Your prediction
-
-Before running a command, write what you think Git will report or change.
-
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+```bash
+git config user.name "Practice User"
+git config user.email "practice@example.com"
 ```
 
-### Investigation questions
+### Predict
 
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
+Stage the current version and commit:
 
-### Do the work
+```bash
+git add menu.txt
+git commit -m "Add menu"
+```
 
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
+Write what `git status` will show for `menu.txt` afterwards.
+
+### Do
+
+```bash
+git status
+git status --short
+git log --oneline
+```
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+`menu.txt` should disappear from status. The other two files remain untracked.
 
-### If something goes wrong
+`git log --oneline` should show one commit.
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
+### If it goes wrong
 
-### Evidence to record
+- Git asks for name/email → configure identity and retry.
+- The commit contains `2.50` instead of `3.00` → you committed before re-staging. Check with `git show HEAD:menu.txt`.
 
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
+---
 
+## Mission 6 — Decode short status
 
-Practice **renames** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
+### Part A — Paper first
 
-Record:
-
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
-```
-
-## Mission 7 — Read short status
-
-### Your prediction
-
-Before running a command, write what you think Git will report or change.
+For each line, write what happened:
 
 ```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+?? notes.txt
+A  notes.txt
+M  notes.txt
+ M notes.txt
+MM notes.txt
+AM notes.txt
+ D notes.txt
+D  notes.txt
+R  old.txt -> new.txt
 ```
 
-### Investigation questions
+### Part B — Prove three of them
 
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
+Create the states in the repository:
 
-### Do the work
-
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
+1. Produce ` M` for a tracked file.
+2. Produce `MM` for a tracked file.
+3. Produce `R ` with `git mv`.
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+Use `git status` and `git diff` to prove each state.
 
-### If something goes wrong
+### Record
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
+Which column means *staged*? Which column means *working tree*?
 
-### Evidence to record
+---
 
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
+## Mission 7 — Deleted files
 
+### Setup
 
-Practice **status as a diagnostic habit** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
+Commit a file you can safely delete:
 
-Record:
-
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+```bash
+printf 'Draft\n' > old.txt
+git add old.txt
+git commit -m "Add old file"
 ```
 
-## Mission 8 — Wrong-directory rescue
+### Predict
 
-### Your prediction
+You run:
 
-Before running a command, write what you think Git will report or change.
-
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+```bash
+rm old.txt
+git status --short
 ```
 
-### Investigation questions
+Write the expected code.
 
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
+### Do
 
-### Do the work
+Run the commands. Then stage the deletion:
 
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
+```bash
+git add old.txt
+git status --short
+```
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+- Before staging: ` D old.txt`
+- After staging: `D  old.txt`
 
-### If something goes wrong
+### If it goes wrong
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
+`rm` on Windows PowerShell may behave differently. Use `del old.txt` if needed. The Git state is the same.
 
-### Evidence to record
+### Record
 
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
+Explain why the space moved from the second column to the first.
 
+---
 
-Practice **short status** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
+## Mission 8 — What Git does not see
 
-Record:
+### Setup
 
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+In the repository root:
+
+```bash
+mkdir empty-folder
+touch README.md
 ```
 
-## Mission 9 — Status detective
+### Predict
 
-### Your prediction
+Will `git status` change? Why or why not?
 
-Before running a command, write what you think Git will report or change.
+### Do
 
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+```bash
+git status
+git status --short
 ```
-
-### Investigation questions
-
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
-
-### Do the work
-
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+The status output should be identical before and after. No line appears for `empty-folder`, and `touch` does not change the state of `README.md`.
 
-### If something goes wrong
+### Prove the folder rule
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
-
-### Evidence to record
-
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
-
-
-Practice **wrong directory** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
-
-Record:
-
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+```bash
+printf 'placeholder\n' > empty-folder/note.txt
+git status --short
 ```
 
-## Mission 10 — Teach-back
+Now the folder appears, but only because it contains a file.
 
-### Your prediction
+### Record
 
-Before running a command, write what you think Git will report or change.
+In your own words: what does Git actually track?
 
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+---
+
+## Mission 9 — Leave the repository
+
+### Setup
+
+From inside `git-see-lab`:
+
+```bash
+git rev-parse --show-toplevel
 ```
 
-### Investigation questions
+### Predict
 
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
+You run:
 
-### Do the work
+```bash
+cd ..
+git status
+```
 
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
+Write what you expect.
+
+### Do
+
+Run it. Then return:
+
+```bash
+cd git-see-lab
+```
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+Outside the repository, Git reports `fatal: not a git repository` and searches parent folders.
 
-### If something goes wrong
+Do **not** run `git init` to make the message disappear. Ask where you are first.
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
+### Subfolder test
 
-### Evidence to record
+Create and commit a tracked file inside a subfolder:
 
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
-
-
-Practice **what status cannot tell you** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
-
-Record:
-
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+```bash
+mkdir -p sub/inner
+printf 'x\n' > sub/inner/file.txt
+git add sub/inner/file.txt
+git commit -m "Add nested file"
+printf 'y\n' >> sub/inner/file.txt
+git status --short
 ```
 
-## Mission 11 — Git state versus application state
-
-### Your prediction
-
-Before running a command, write what you think Git will report or change.
+At the root, status reports:
 
 ```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+ M sub/inner/file.txt
 ```
 
-### Investigation questions
+Now enter the folder:
 
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
-
-### Do the work
-
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
+```bash
+cd sub/inner
+git status --short
+git rev-parse --show-toplevel
+```
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
-
-### If something goes wrong
-
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
-
-### Evidence to record
-
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
-
-
-Practice **what status cannot tell you** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
-
-Record:
+Inside `sub/inner`, status reports:
 
 ```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+ M file.txt
 ```
 
-## Mission 12 — Boss: describe the entire repository
+The repository root is still `git-see-lab`.
 
-### Your prediction
+### Record
 
-Before running a command, write what you think Git will report or change.
+Why can status paths differ from what you see at the repository root?
+
+---
+
+## Mission 10 — Boss: reproduce a mixed state
+
+### Challenge
+
+Start a fresh repository for this mission. If Git asks for an identity, reuse the setup from Mission 5. Create a repository whose `git status --short` output is exactly:
 
 ```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+MM notes.txt
+ D old.txt
+?? draft.txt
 ```
 
-### Investigation questions
+Rules:
 
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
+- `notes.txt` must be staged and then modified again.
+- `old.txt` must be tracked and deleted in the working tree, not staged.
+- `draft.txt` must be untracked.
+- No other lines may appear.
 
-### Do the work
+### Predict
 
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
+Plan the order of operations before typing. Which state must be created first?
+
+### Do
+
+Build it. Check with:
+
+```bash
+git status --short
+```
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+The output matches the three lines. Explain each column.
 
-### If something goes wrong
+### If it goes wrong
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
+Use `git status` (full) to see which state is wrong, then correct only that file. Do not rebuild the whole repository.
 
-### Evidence to record
+### Record
 
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
+Write the smallest sequence of commands that produced the state.
 
+---
 
-This is the larger challenge for this section. Build a realistic situation around **What status cannot tell you**.
+## Break-it exercise
 
-Before acting, write:
+1. Create a disposable folder outside any repository.
+2. Run `git status`.
+3. Read the message carefully.
+4. Run `git rev-parse --show-toplevel`.
+5. Explain why neither command created a repository.
 
-```text
-Goal:
-Current state:
-Prediction:
-Risk:
-Verification:
-```
+Then, inside a disposable repository, delete `.git` and run `git status`. Explain what changed and why this is destructive.
 
-Then perform the work and compare the actual result with your prediction. Explain any difference.
+Do not do this in a repository you care about.
 
-## Break-It Exercise
+---
 
-Intentionally create a safe, recoverable problem related to **What Does Git See?**. Do this only in a disposable repository.
+## Troubleshooting drill
 
-Do not immediately fix it. First inspect the state and write a recovery plan. Then recover and verify.
+For each symptom, choose the **first** check. Do not guess a command.
 
-The exercise is successful only if you can explain what happened and why the recovery worked.
+| Symptom | Your first check |
+|---|---|
+| `fatal: not a git repository` | |
+| A file you edited does not appear in status | |
+| `git add` seemed to do nothing | |
+| The same file appears twice | |
+| `git commit` says there is nothing to commit | |
+| A tracked file disappeared from status after `rm` | |
+| Status is slow and noisy | |
 
-## Troubleshooting Drill
+Write the check and the reason before trying a fix.
 
-Imagine Git gives you an error you do not recognise. You are not allowed to ask someone for the command.
+---
 
-1. Read the entire message.
-2. Identify the current directory and repository state.
-3. Decide whether the problem is location, syntax, state, permission, authentication, conflict, or something else.
-4. Use `git <command> --help` or official documentation where appropriate.
-5. Make the smallest safe correction.
-6. Verify.
+## Independent challenge
 
-## Independent Challenge
+Without following a recipe:
 
-Complete a task involving **What Does Git See?** without looking at a previous command sequence. You may consult official documentation. Your final answer should explain the decisions, not merely list commands.
+1. Create a repository with one commit.
+2. Make one file staged and modified (`MM`).
+3. Make one tracked file deleted but unstaged (` D`).
+4. Add one untracked file (`??`).
+5. Prove the state with `git status --short`.
+6. Explain what a commit would record **right now**.
+
+Do not use `git add -A` or `git add .` for this challenge. Select files deliberately.
+
+---
 
 ## Reflection
 
-Answer in writing:
+Answer in your own words:
 
-1. What problem does this Git feature solve?
-2. What is the most common mistake a beginner could make here?
-3. What information should you inspect before using it?
-4. What could go wrong?
-5. How would you verify success?
-6. If you forgot the syntax tomorrow, where would you look?
+1. Why is `git status` described as a comparison rather than a file list?
+2. Why can a file be both staged and modified?
+3. Why does Git ignore empty folders?
+4. What does `git status` not tell you about a remote repository?
+5. When would `git status --short` be more useful than `git status`?
+
+---
 
 ## Mastery check
 
-- [ ] I can explain and demonstrate **working tree**.
-- [ ] I can explain and demonstrate **tracked and untracked files**.
-- [ ] I can explain and demonstrate **modified, deleted and renamed files**.
-- [ ] I can explain and demonstrate **clean state**.
-- [ ] I can explain and demonstrate **git status**.
-- [ ] I can explain and demonstrate **short status**.
-- [ ] I can explain and demonstrate **repository boundaries**.
-
-> **Final question: If I forget the command tomorrow, do I know how to figure out what I need to do?**
+- [ ] I created the starting state without help.
+- [ ] I predicted a status output before running it.
+- [ ] I explained `??`, `A `, `M `, ` M`, `AM`, `MM`, ` D`, `D `, and `R `.
+- [ ] I proved which version of a file was staged.
+- [ ] I committed and explained why the file disappeared from status.
+- [ ] I demonstrated that Git ignores empty folders and timestamps.
+- [ ] I found the repository root from a subfolder.
+- [ ] I reproduced the boss mixed state and explained every line.

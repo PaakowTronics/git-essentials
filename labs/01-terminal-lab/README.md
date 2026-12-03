@@ -1,5 +1,7 @@
 # Lab 01 — Terminal Navigation
 
+**Lesson:** [01 — Your Terminal: Starting From Zero](../../01-terminal/README.md)
+
 Create a disposable directory and build:
 
 ```text

@@ -2,619 +2,495 @@
 
 ## Drill rule
 
-**Predict → Run → Verify.**
+**Name the two versions before you run the diff.**
 
-For each important operation, write down what you expect before running it. If your prediction is wrong, do not hide the mistake — investigate it.
+If you cannot say which snapshots you are comparing, the output will be hard to interpret.
 
 ## Practice setup
 
-Use a disposable repository when an exercise can discard or rewrite work. For collaboration exercises, use two local clones or a GitHub practice repository.
-
-## Mission 1 — One-line diff
-
-### Your prediction
-
-Before running a command, write what you think Git will report or change.
-
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+```bash
+mkdir git-diff-drills
+cd git-diff-drills
+git init -b main
+git config user.name "Practice User"
+git config user.email "practice@example.com"
+printf '# Mountain Cafe\n' > README.md
+printf 'Coffee 2.50\nTea 2.00\n' > menu.txt
+git add README.md menu.txt
+git commit -m "Add cafe files"
 ```
 
-### Investigation questions
+Record for every mission:
 
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
+```text
+Left side:
+Right side:
+Command:
+What changed:
+Evidence:
+```
 
-### Do the work
+---
 
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
+## Mission 1 — Working tree versus staging area
+
+### Setup
+
+```bash
+printf 'Coffee 3.00\nTea 2.00\n' > menu.txt
+```
+
+### Predict
+
+Which side contains the new price: the working tree or the staging area?
+
+### Do
+
+```bash
+git diff
+```
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+The diff should show `-Coffee 2.50` and `+Coffee 3.00`. Nothing is staged.
 
-### If something goes wrong
+### Then stage and repeat
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
-
-### Evidence to record
-
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
-
-
-Practice **why status is not enough** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
-
-Record:
-
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+```bash
+git add menu.txt
+git diff
 ```
-
-## Mission 2 — Two-file diff
-
-### Your prediction
-
-Before running a command, write what you think Git will report or change.
-
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
-```
-
-### Investigation questions
-
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
-
-### Do the work
-
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+The output is empty because both sides now agree.
 
-### If something goes wrong
+### If it goes wrong
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
+If `git diff` shows the change after staging, the `git add` did not run or you are in the wrong folder.
 
-### Evidence to record
+### Record
 
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
+Why is an empty `git diff` not proof that the change disappeared?
 
+---
 
-Practice **first diff** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
+## Mission 2 — Staging area versus last commit
 
-Record:
+### Do
 
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+```bash
+git diff --staged
 ```
-
-## Mission 3 — Stage then compare
-
-### Your prediction
-
-Before running a command, write what you think Git will report or change.
-
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
-```
-
-### Investigation questions
-
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
-
-### Do the work
-
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+The diff shows the price change. This is what the next commit will record.
 
-### If something goes wrong
+Run the alias:
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
-
-### Evidence to record
-
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
-
-
-Practice **read + and -** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
-
-Record:
-
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+```bash
+git diff --cached
 ```
-
-## Mission 4 — Review before commit
-
-### Your prediction
-
-Before running a command, write what you think Git will report or change.
-
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
-```
-
-### Investigation questions
-
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
-
-### Do the work
-
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+The output is identical. `--staged` and `--cached` are synonyms.
 
-### If something goes wrong
+### Record
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
+Which command would you run immediately before `git commit`? Why?
 
-### Evidence to record
+---
 
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
+## Mission 3 — Working tree versus last commit
 
+### Setup
 
-Practice **staged versus unstaged diff** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
+Stage the price change, then edit the file again:
 
-Record:
-
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+```bash
+printf 'Coffee 3.00\nTea 2.50\n' > menu.txt
 ```
+
+### Predict
+
+What will `git diff`, `git diff --staged`, and `git diff HEAD` each show?
+
+### Do
+
+```bash
+git diff
+git diff --staged
+git diff HEAD
+```
+
+### Verify
+
+- `git diff` shows only the tea change.
+- `git diff --staged` shows only the coffee change.
+- `git diff HEAD` shows both.
+
+### Record
+
+Which command gives the total change since the last commit?
+
+---
+
+## Mission 4 — Make an untracked file visible
+
+### Setup
+
+```bash
+printf 'Seasonal menu coming soon\n' > notes.txt
+```
+
+### Predict
+
+Will `git diff` show `notes.txt`? Why or why not?
+
+### Do
+
+```bash
+git diff
+git status --short
+```
+
+### Verify
+
+`notes.txt` is `??`, but `git diff` is silent.
+
+Now preview it:
+
+```bash
+git add -N notes.txt
+git diff
+```
+
+### Verify
+
+The diff shows a new file with one added line.
+
+Then remove the preview marker so the file does not pollute later diffs:
+
+```bash
+git restore --staged notes.txt
+git status --short
+```
+
+`notes.txt` is `??` again.
+
+### If it goes wrong
+
+If `git add -N` is not supported by your Git version, stage the file normally and use `git diff --staged`.
+
+### Record
+
+Why does `git diff` ignore untracked files?
+
+---
 
 ## Mission 5 — Compare two commits
 
-### Your prediction
+### Setup
 
-Before running a command, write what you think Git will report or change.
+Commit the current change:
 
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+```bash
+git add menu.txt
+git commit -m "Update coffee and tea prices"
 ```
 
-### Investigation questions
+### Do
 
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
-
-### Do the work
-
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
+```bash
+git log --oneline
+git diff HEAD~1 HEAD
+git diff HEAD HEAD~1
+```
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+The first diff shows what the last commit changed (both the coffee and tea prices). The reversed diff shows the old values being restored.
 
-### If something goes wrong
+Answer:
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
+- Which direction reads as "what changed in the last commit"?
+- Which direction reads as "what would I undo"?
 
-### Evidence to record
+### Record
 
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
+Why does argument order matter?
 
+---
 
-Practice **review staged content** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
+## Mission 6 — Compare one file across commits
 
-Record:
+### Do
 
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+```bash
+git diff HEAD~2 HEAD -- menu.txt
+git diff HEAD~2 HEAD -- README.md
 ```
-
-## Mission 6 — Predict the diff
-
-### Your prediction
-
-Before running a command, write what you think Git will report or change.
-
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
-```
-
-### Investigation questions
-
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
-
-### Do the work
-
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+The first command shows menu changes. The second should be empty.
 
-### If something goes wrong
+### If it goes wrong
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
+If both are empty, check the path and the commit range with:
 
-### Evidence to record
-
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
-
-
-Practice **compare commits** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
-
-Record:
-
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+```bash
+git log --oneline --stat HEAD~2..HEAD
 ```
 
-## Mission 7 — Catch accidental debug code
+### Record
 
-### Your prediction
+What does `--` separate?
 
-Before running a command, write what you think Git will report or change.
+---
 
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+## Mission 7 — `..` versus `...`
+
+### Setup
+
+Create divergence with different files:
+
+```bash
+git switch -c feature/tea
+printf 'Green tea 2.50\n' > tea.txt
+git add tea.txt
+git commit -m "Add green tea"
+
+git switch main
+printf 'Herbal tea 2.50\n' > coffee.txt
+git add coffee.txt
+git commit -m "Add herbal tea"
 ```
 
-### Investigation questions
+### Predict
 
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
+Will `main..feature/tea` and `main...feature/tea` show the same files? Why or why not?
 
-### Do the work
+### Do
 
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
+```bash
+git diff --stat main..feature/tea
+git diff --stat main...feature/tea
+```
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
-
-### If something goes wrong
-
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
-
-### Evidence to record
-
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
-
-
-Practice **diff as a safety check** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
-
-Record:
+`main..feature/tea` shows:
 
 ```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+ coffee.txt | 1 -
+ tea.txt    | 1 +
 ```
 
-## Mission 8 — Review a large diff
-
-### Your prediction
-
-Before running a command, write what you think Git will report or change.
+`main...feature/tea` shows only:
 
 ```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+ tea.txt | 1 +
 ```
 
-### Investigation questions
+Answer:
 
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
+- Why does two-dot show a deletion?
+- Which view answers "what did the feature branch add since it diverged?"
+- Which view answers "what would change if feature replaced main?"
 
-### Do the work
+### If it goes wrong
 
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
+If both outputs are identical, the branches may not have diverged. Check:
+
+```bash
+git log --oneline --graph --all
+```
+
+### Record
+
+Write the question each syntax answers in your own words.
+
+---
+
+## Mission 8 — Read a hunk
+
+### Do
+
+Run:
+
+```bash
+git diff HEAD~1 HEAD -- menu.txt
+```
+
+Copy the hunk header and annotate it:
+
+```text
+@@ -1,2 +1,2 @@
+```
+
+Answer:
+
+- What does the first `1,2` describe?
+- What does the second `1,2` describe?
+- Which lines are old only?
+- Which lines are new only?
+- Which lines are context?
+
+### If it goes wrong
+
+If there is no hunk, the commit did not change that file. Choose a commit that did.
+
+---
+
+## Mission 9 — Narrow the output
+
+### Do
+
+```bash
+git diff --stat HEAD~2 HEAD
+git diff --name-only HEAD~2 HEAD
+git diff --name-status HEAD~2 HEAD
+git diff HEAD~2 HEAD -- menu.txt
+```
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+`--stat` gives line counts, `--name-only` gives paths, `--name-status` adds `M`/`A`/`D`/`R`, and the path filter limits the diff.
 
-### If something goes wrong
+### Add a whitespace-only change
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
-
-### Evidence to record
-
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
-
-
-Practice **diff is not testing** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
-
-Record:
-
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+```bash
+printf 'Coffee 3.00   \nTea 2.50\n' > menu.txt
+git diff
+git diff -w
 ```
-
-## Mission 9 — Verify a teammate claim
-
-### Your prediction
-
-Before running a command, write what you think Git will report or change.
-
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
-```
-
-### Investigation questions
-
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
-
-### Do the work
-
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+The normal diff shows the trailing spaces. `-w` hides the whitespace-only change.
 
-### If something goes wrong
+### Record
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
+When would `-w` help? When would it be dangerous?
 
-### Evidence to record
+---
 
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
+## Mission 10 — Boss: find the bug-introducing change
 
+### Scenario
 
-Practice **large diffs** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
+A value in `menu.txt` is wrong. You have several commits. Find the commit that introduced the wrong value.
 
-Record:
+### Do
 
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+Start with history:
+
+```bash
+git log --oneline -- menu.txt
 ```
 
-## Mission 10 — Compare branches
+Inspect candidates:
 
-### Your prediction
-
-Before running a command, write what you think Git will report or change.
-
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+```bash
+git log -p -- menu.txt
 ```
 
-### Investigation questions
+Compare the suspect commit with its parent:
 
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
-
-### Do the work
-
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
+```bash
+git diff <suspect>~1 <suspect> -- menu.txt
+```
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+Your answer must include:
 
-### If something goes wrong
+- the commit ID;
+- the exact line that changed;
+- the old value;
+- the new value;
+- whether the commit message explained the change.
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
+### If it goes wrong
 
-### Evidence to record
+If the file was renamed, use:
 
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
-
-
-Practice **review discipline** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
-
-Record:
-
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+```bash
+git log --follow --oneline -- <current-path>
 ```
 
-## Mission 11 — Boss: evidence-based code review
+---
 
-### Your prediction
+## Break-it exercise
 
-Before running a command, write what you think Git will report or change.
+1. Stage a change.
+2. Run `git diff` and conclude "nothing changed".
+3. Run `git status` and see the staged change.
+4. Explain the mistake.
+5. Repeat with two branches that have not diverged, and explain why `..` and `...` look identical.
 
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
-```
+The lesson is not that the commands are broken. The lesson is that the question must be precise.
 
-### Investigation questions
+---
 
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
+## Troubleshooting drill
 
-### Do the work
+For each question, choose the command:
 
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
+| Question | Your command |
+|---|---|
+| What have I not staged? | |
+| What will my next commit record? | |
+| What changed since the last commit, staged or not? | |
+| What did the last commit change? | |
+| What did this branch add since it diverged? | |
+| Which files changed between these commits? | |
+| Why is my new file missing from the diff? | |
 
-### Verify
+Write the command and the two sides it compares.
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+---
 
-### If something goes wrong
+## Independent challenge
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
+Without a recipe:
 
-### Evidence to record
+1. Build a repository with three commits and one branch.
+2. Demonstrate all of these:
+   - an unstaged diff;
+   - a staged diff;
+   - a commit-to-commit diff;
+   - a two-dot branch diff;
+   - a three-dot branch diff;
+   - a path-limited diff.
+3. For each, state the two versions being compared.
+4. Find the commit that changed a specific line and show the exact hunk.
 
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
-
-
-This is the larger challenge for this section. Build a realistic situation around **Review discipline**.
-
-Before acting, write:
-
-```text
-Goal:
-Current state:
-Prediction:
-Risk:
-Verification:
-```
-
-Then perform the work and compare the actual result with your prediction. Explain any difference.
-
-## Break-It Exercise
-
-Intentionally create a safe, recoverable problem related to **Comparing Versions: Finding Exactly What Changed**. Do this only in a disposable repository.
-
-Do not immediately fix it. First inspect the state and write a recovery plan. Then recover and verify.
-
-The exercise is successful only if you can explain what happened and why the recovery worked.
-
-## Troubleshooting Drill
-
-Imagine Git gives you an error you do not recognise. You are not allowed to ask someone for the command.
-
-1. Read the entire message.
-2. Identify the current directory and repository state.
-3. Decide whether the problem is location, syntax, state, permission, authentication, conflict, or something else.
-4. Use `git <command> --help` or official documentation where appropriate.
-5. Make the smallest safe correction.
-6. Verify.
-
-## Independent Challenge
-
-Complete a task involving **Comparing Versions: Finding Exactly What Changed** without looking at a previous command sequence. You may consult official documentation. Your final answer should explain the decisions, not merely list commands.
+---
 
 ## Reflection
 
-Answer in writing:
+1. Why is a diff a comparison rather than a stored object?
+2. Why can `git diff` be empty while `git status` is not clean?
+3. Why are untracked files excluded from `git diff`?
+4. What is the practical difference between `..` and `...`?
+5. When is `--stat` more useful than a full diff?
+6. Why should you review `git diff --staged` before every commit?
 
-1. What problem does this Git feature solve?
-2. What is the most common mistake a beginner could make here?
-3. What information should you inspect before using it?
-4. What could go wrong?
-5. How would you verify success?
-6. If you forgot the syntax tomorrow, where would you look?
+---
 
 ## Mastery check
 
-- [ ] I can explain and demonstrate **git diff**.
-- [ ] I can explain and demonstrate **unstaged changes**.
-- [ ] I can explain and demonstrate **staged changes**.
-- [ ] I can explain and demonstrate **git diff --staged**.
-- [ ] I can explain and demonstrate **commit comparisons**.
-- [ ] I can explain and demonstrate **reading + and -**.
-- [ ] I can explain and demonstrate **review before commit**.
-
-> **Final question: If I forget the command tomorrow, do I know how to figure out what I need to do?**
+- [ ] I compared the working tree with the staging area.
+- [ ] I compared the staging area with `HEAD`.
+- [ ] I compared the working tree with `HEAD`.
+- [ ] I previewed an untracked file with `git add -N`.
+- [ ] I compared two commits in both directions.
+- [ ] I explained two-dot versus three-dot with diverged branches.
+- [ ] I read a hunk header and identified old, new, and context lines.
+- [ ] I narrowed diffs with `--stat`, `--name-only`, and a path.
+- [ ] I used `-w` and explained when it is risky.
+- [ ] I found a bug-introducing change using history and diff together.

@@ -272,9 +272,11 @@ Observe
 
 # Final Practical Assessment
 
-The learner should receive an unfamiliar repository and a written task.
+The final assessment is run in the **PaakowTronics Service Desk Final Mastery** repository:
 
-The assessment should deliberately avoid giving exact commands.
+**https://github.com/PaakowTronics/paakowtronics-service-desk-final-mastery**
+
+The learner receives the repository and the written task in `FINAL-MASTERY-CHALLENGE.md`. The assessment deliberately avoids giving exact commands.
 
 The learner should have to:
 

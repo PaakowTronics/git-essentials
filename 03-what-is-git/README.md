@@ -28,7 +28,7 @@ In fact, most of this lesson happens **before** we start seriously using Git.
 
 ---
 
-# Mission
+## Mission
 
 By the end of this lesson, you should be able to:
 
@@ -55,7 +55,7 @@ The goal is:
 
 ---
 
-# Part 1 — Imagine You Have No Git
+## Part 1 — Imagine You Have No Git
 
 Before learning Git, let's create a problem.
 
@@ -102,7 +102,7 @@ And what exactly did the project look like then?
 
 ---
 
-# Part 2 — The Beginner's Version Control System
+## Part 2 — The Beginner's Version Control System
 
 Without Git, someone might try this:
 
@@ -140,7 +140,7 @@ Can you safely return to an earlier version?
 
 ---
 
-# Part 3 — Another Problem: Multiple People
+## Part 3 — Another Problem: Multiple People
 
 Now imagine you are not working alone.
 
@@ -177,7 +177,7 @@ This is where version control becomes useful.
 
 ---
 
-# Part 4 — What Is Version Control?
+## Part 4 — What Is Version Control?
 
 **Version control** is a way of keeping track of changes to files over time.
 
@@ -218,7 +218,7 @@ Git is a version control system.
 
 ---
 
-# Part 5 — So What Exactly Is Git?
+## Part 5 — So What Exactly Is Git?
 
 A simple definition is:
 
@@ -236,7 +236,7 @@ That history becomes extremely useful.
 
 ---
 
-# Part 6 — Git Is Not a Backup Folder
+## Part 6 — Git Is Not a Backup Folder
 
 This is an important distinction.
 
@@ -272,7 +272,7 @@ You can investigate how you moved from one state to another.
 
 ---
 
-# Part 7 — Meet the Commit
+## Part 7 — Meet the Commit
 
 One of the most important words in Git is:
 
@@ -318,7 +318,7 @@ They are meaningful points in the project's history.
 
 ---
 
-# Part 8 — A Commit Is More Than a Button
+## Part 8 — A Commit Is More Than a Button
 
 A beginner might think:
 
@@ -338,7 +338,7 @@ That distinction becomes very important later.
 
 ---
 
-# Part 9 — Think of a Project as a Timeline
+## Part 9 — Think of a Project as a Timeline
 
 Imagine the project as a timeline:
 
@@ -368,7 +368,7 @@ You can investigate that history later.
 
 ---
 
-# Part 10 — Why Would You Want History?
+## Part 10 — Why Would You Want History?
 
 Imagine you discover this today:
 
@@ -400,7 +400,7 @@ But it gives you information that makes investigation much more manageable.
 
 ---
 
-# Part 11 — Git Gives You a Time Machine
+## Part 11 — Git Gives You a Time Machine
 
 This is a useful mental model.
 
@@ -426,7 +426,7 @@ That is one of Git's most powerful ideas.
 
 ---
 
-# Part 12 — What Is a Repository?
+## Part 12 — What Is a Repository?
 
 You will hear this word constantly:
 
@@ -458,7 +458,7 @@ First understand what it means.
 
 ---
 
-# Part 13 — An Ordinary Folder vs a Git Repository
+## Part 13 — An Ordinary Folder vs a Git Repository
 
 Imagine this folder:
 
@@ -501,7 +501,7 @@ Git manages it.
 
 ---
 
-# Part 14 — The `.git` Folder
+## Part 14 — The `.git` Folder
 
 When a folder becomes a Git repository, Git creates a hidden directory named:
 
@@ -529,13 +529,13 @@ The `.git` directory is Git's internal machinery.
 
 ---
 
-# Part 15 — Git Is Not GitHub
+## Part 15 — Git Is Not GitHub
 
 This causes confusion for almost every beginner.
 
 **Git** and **GitHub** are not the same thing.
 
-### Git
+#### Git
 
 Git is the version control software.
 
@@ -543,7 +543,7 @@ It runs on your computer.
 
 It can manage the history of a project locally.
 
-### GitHub
+#### GitHub
 
 GitHub is an online service that hosts Git repositories and provides collaboration features.
 
@@ -567,11 +567,11 @@ Later, you can connect that repository to GitHub.
 
 ---
 
-# Part 16 — A Simple Analogy
+## Part 16 — A Simple Analogy
 
 Imagine you are writing a book.
 
-### Git is like your detailed version-history system.
+#### Git is like your detailed version-history system.
 
 It helps you keep track of:
 
@@ -584,7 +584,7 @@ Draft 4
 
 and understand what changed.
 
-### GitHub is like an online place where the project can be stored and shared.
+#### GitHub is like an online place where the project can be stored and shared.
 
 You could keep your manuscript's history on your own computer without using an online service.
 
@@ -592,7 +592,7 @@ Likewise, Git does not require GitHub.
 
 ---
 
-# Part 17 — What Git Actually Watches
+## Part 17 — What Git Actually Watches
 
 Git works with files inside a repository.
 
@@ -645,7 +645,7 @@ Now Git gives you a way to track those changes.
 
 ---
 
-# Part 18 — Git Does Not Read Your Mind
+## Part 18 — Git Does Not Read Your Mind
 
 Git knows that files changed.
 
@@ -683,7 +683,7 @@ A useful commit message helps the future you understand what happened.
 
 ---
 
-# Part 19 — Git History Is a Story
+## Part 19 — Git History Is a Story
 
 Imagine these commits:
 
@@ -715,7 +715,7 @@ Git gives you the ability to create a useful project story.
 
 ---
 
-# Part 20 — What Is a Branch?
+## Part 20 — What Is a Branch?
 
 Another important Git idea is:
 
@@ -763,7 +763,7 @@ For now, remember:
 
 ---
 
-# Part 21 — Why Branches Matter
+## Part 21 — Why Branches Matter
 
 Imagine a working project:
 
@@ -785,7 +785,7 @@ This becomes extremely useful when teams work together.
 
 ---
 
-# Part 22 — Git's Big Picture
+## Part 22 — Git's Big Picture
 
 You can now think of Git like this:
 
@@ -820,7 +820,7 @@ This is the basic idea behind the entire course.
 
 ---
 
-# Part 23 — Git's Core Vocabulary
+## Part 23 — Git's Core Vocabulary
 
 You are going to hear these words repeatedly.
 
@@ -848,7 +848,7 @@ That is intentional.
 
 ---
 
-# Part 24 — What Git Does NOT Do
+## Part 24 — What Git Does NOT Do
 
 Understanding what Git does **not** do is just as important.
 
@@ -868,7 +868,7 @@ You still make decisions.
 
 ---
 
-# Part 25 — Git Is Powerful Because You Can Investigate
+## Part 25 — Git Is Powerful Because You Can Investigate
 
 One of the most important ideas in this course is:
 
@@ -892,7 +892,7 @@ That is why Git is not merely a "save button."
 
 ---
 
-# Part 26 — A Realistic Story
+## Part 26 — A Realistic Story
 
 Imagine you are working on a staff management application.
 
@@ -938,7 +938,7 @@ It gives you a record you can inspect.
 
 ---
 
-# Part 27 — Git and Teamwork
+## Part 27 — Git and Teamwork
 
 Now imagine five people work on the same project.
 
@@ -959,7 +959,7 @@ But Git itself is already useful even when you are working alone.
 
 ---
 
-# Part 28 — Git Can Be Useful Even If You Are the Only Developer
+## Part 28 — Git Can Be Useful Even If You Are the Only Developer
 
 You might think:
 
@@ -981,7 +981,7 @@ Git helps with all of those situations.
 
 ---
 
-# Part 29 — The Git Workflow You Will Learn
+## Part 29 — The Git Workflow You Will Learn
 
 You don't need to memorize commands yet.
 
@@ -1033,7 +1033,7 @@ Recover
 
 ---
 
-# Part 30 — Your First Important Git Question
+## Part 30 — Your First Important Git Question
 
 Before moving on, think about this:
 
@@ -1063,19 +1063,19 @@ Later, you will learn how to decide what belongs in a commit.
 
 ---
 
-# Part 31 — The Three Questions
+## Part 31 — The Three Questions
 
 Whenever you start using Git, develop these three questions:
 
-### 1. What is the state of my project?
+#### 1. What is the state of my project?
 
 What files changed?
 
-### 2. What does Git know about those changes?
+#### 2. What does Git know about those changes?
 
 What does Git currently see?
 
-### 3. What do I want to record?
+#### 3. What do I want to record?
 
 Which changes belong in the next meaningful point in history?
 
@@ -1083,7 +1083,7 @@ These questions will become more important than memorizing commands.
 
 ---
 
-# Part 32 — Prediction Before Commands
+## Part 32 — Prediction Before Commands
 
 You are now ready to start experimenting.
 
@@ -1119,7 +1119,7 @@ Now we are applying it to Git.
 
 ---
 
-# Part 33 — Your Mental Model
+## Part 33 — Your Mental Model
 
 At this point, imagine Git as a historian standing beside your project.
 
@@ -1159,7 +1159,7 @@ You can later investigate it.
 
 ---
 
-# Part 34 — What You Should Know Before Lesson 04
+## Part 34 — What You Should Know Before Lesson 04
 
 You should now understand:
 
@@ -1182,7 +1182,7 @@ That comes next.
 
 ---
 
-# Final Thought
+## Final Thought
 
 Think back to Lesson 02.
 

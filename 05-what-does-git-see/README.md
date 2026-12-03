@@ -1,1230 +1,657 @@
 # 05 — What Does Git See?
 
-## Mission
+## The problem
 
-Understand and accurately describe Git’s view of a changing project.
+Learn to read a repository the way Git reads it.
 
-## Learning outcomes
+By the end of this lesson, you should be able to look at a project and answer:
 
-- working tree
-- tracked and untracked files
-- modified, deleted and renamed files
-- clean state
-- git status
-- short status
-- repository boundaries
+- which files does Git know about?
+- which changes are staged for the next commit?
+- which changes are only in the working tree?
+- what is untracked?
+- what is Git deliberately not seeing?
 
-## The mental model
+`git status` is the main tool, but the goal is not to memorise its output. The goal is to understand the three places Git compares.
 
-Before learning the commands for **What Does Git See?**, understand the problem they solve. Git operations are safest when you can describe the current state and the desired state in ordinary language first.
+## Before you start
 
-### The core loop
+From Lesson 04:
 
-#### Why this matters
+- how to create a folder and files;
+- how to run `git init`;
+- what the `.git` directory represents;
+- how to run `git status`.
 
-What Git sees is a description of the relationship between your current files and recorded repository information. Never guess a state when Git can show it.
+You do not need to have made a commit yet.
 
-In this section, treat **The core loop** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
+---
 
-#### Step-by-step thinking
+## The three places Git compares
 
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
+Git does not store a folder. It stores snapshots of content.
 
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **the core loop**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+At any moment, Git compares three places:
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+Working tree            Staging area              Repository
+(your files)            (the index)               (commits)
+
+   edit  ──git add──▶   prepare  ──git commit──▶   record
 ```
 
-#### What beginners often get wrong
+| Place | What it holds | How `git status` reports it |
+|---|---|---|
+| Working tree | the files you can open and edit | `Changes not staged for commit` |
+| Staging area | the changes selected for the next commit | `Changes to be committed` |
+| Repository | the last commit on the current branch | the baseline Git compares against |
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+A file that is in none of these places is **untracked**.
 
-#### Verification checklist
+The whole lesson is one idea:
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+> **`git status` is a comparison, not a file listing.**
 
+---
+
+## What `git status` actually compares
+
+When you run `git status`, Git is really answering three questions:
+
+1. **What is in the staging area that is not in the last commit?**
+   → `Changes to be committed`
+
+2. **What is in the working tree that is not in the staging area?**
+   → `Changes not staged for commit`
+
+3. **What file exists in the working tree but is in neither place?**
+   → `Untracked files`
+
+Everything else in the output is a hint about how to change one of those states.
+
+This is why the same file can appear twice at once. The file in your folder and the copy in the staging area can differ.
+
+---
+
+## Start from a repository you understand
+
+Use the practice repository from Lesson 04:
 
 ```text
-UNDERSTAND
-   ↓
-INSPECT
-   ↓
-PREDICT
-   ↓
-ACT
-   ↓
-VERIFY
+mountain-cafe/
+├── README.md
+├── menu.txt
+└── hours.txt
 ```
 
-If the result is not what you expected:
+If you do not have it, create it now:
+
+```bash
+mkdir mountain-cafe
+cd mountain-cafe
+git init -b main
+printf '# Mountain Cafe\n' > README.md
+printf 'Coffee 2.50\nTea 2.00\n' > menu.txt
+printf 'Mon-Fri 08:00-17:00\n' > hours.txt
+```
+
+Confirm where you are:
+
+```bash
+pwd
+ls -la
+```
+
+Run:
+
+```bash
+git status
+```
+
+You should see something close to:
 
 ```text
-STOP → INSPECT → UNDERSTAND → RECOVER → VERIFY
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        README.md
+        hours.txt
+        menu.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
 ```
 
-## Before you begin
+The exact branch name may be `main` or `master`. The exact hint text can change between Git versions. The structure is what matters.
 
-### What you should already know
+### What to notice
 
-#### Why this matters
+- `No commits yet` means the repository exists but has no history.
+- All three files are listed under **Untracked files**.
+- Git is not saying the files are wrong. It is saying: *I have not been told to include these in a snapshot.*
 
-What Git sees is a description of the relationship between your current files and recorded repository information. Never guess a state when Git can show it.
+---
 
-In this section, treat **What you should already know** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
+## Untracked files
 
-#### Step-by-step thinking
+An **untracked** file is a file that exists in the working tree but is not in the staging area and not in the last commit.
 
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **what you should already know**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+Git sees it, but it is not part of the project history.
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+Untracked
+   │
+   ├── git add ──▶ staged ──git commit──▶ tracked in history
+   │
+   └── left alone ──▶ still untracked
 ```
 
-#### What beginners often get wrong
+### Untracked is not the same as ignored
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+- **Untracked**: Git shows the file and offers to track it.
+- **Ignored**: a `.gitignore` rule tells Git to stop reporting the file.
 
-#### Verification checklist
+Ignored files are covered in Lesson 06. For now, remember that `??` means *untracked*, not *ignored*.
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+### Short status
 
+```bash
+git status --short
+```
 
-- Lesson 04: how to create a repository and use `git status`.
-
-## Detailed teaching guide
-
-### 1. Start from a clean repository
-
-#### Why this matters
-
-What Git sees is a description of the relationship between your current files and recorded repository information. Never guess a state when Git can show it.
-
-In this section, treat **1. Start from a clean repository** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **1. start from a clean repository**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+Output:
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+?? README.md
+?? hours.txt
+?? menu.txt
 ```
 
-#### What beginners often get wrong
+`??` means untracked.
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+---
 
-#### Verification checklist
+## Staging selects what the next commit will contain
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+Stage one file:
 
+```bash
+git add menu.txt
+```
 
-Begin with a repository whose state you understand. Run `git status` and read the entire result. A clean repository can contain many files; "clean" means Git has no current changes to report, not that the project is empty.
+Run status again:
 
-### 2. Files exist before Git records them
-
-#### Why this matters
-
-What Git sees is a description of the relationship between your current files and recorded repository information. Never guess a state when Git can show it.
-
-In this section, treat **2. Files exist before Git records them** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **2. files exist before git records them**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+```bash
+git status
+```
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   menu.txt
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        README.md
+        hours.txt
 ```
 
-#### What beginners often get wrong
+Now `menu.txt` has moved from **untracked** to **staged**.
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-The operating system knows a file exists as soon as you create it. Git does not automatically make every new file part of history. This distinction is the foundation for understanding untracked files.
-
-### 3. Tracked versus untracked
-
-#### Why this matters
-
-What Git sees is a description of the relationship between your current files and recorded repository information. Never guess a state when Git can show it.
-
-In this section, treat **3. Tracked versus untracked** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **3. tracked versus untracked**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+Short status:
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+A  menu.txt
+?? README.md
+?? hours.txt
 ```
 
-#### What beginners often get wrong
+The first column is the staging area. `A` means *added*.
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+### Staging is a selection, not a save
 
-#### Verification checklist
+`git add` does not save your work permanently. It copies the current content of the file into the staging area.
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+If you edit the file after staging it, the staging area still holds the old version.
 
+That is the next part.
 
-A tracked file is known to Git as part of the repository's recorded project state. An untracked file exists in the working folder but has not yet been introduced into the recorded history through staging and committing.
+---
 
-### 4. Modified files
+## One file, two states at once
 
-#### Why this matters
+Edit the staged file:
 
-What Git sees is a description of the relationship between your current files and recorded repository information. Never guess a state when Git can show it.
+```bash
+printf 'Coffee 3.00\nTea 2.00\n' > menu.txt
+```
 
-In this section, treat **4. Modified files** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
+Run status:
 
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **4. modified files**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+```bash
+git status
+```
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   menu.txt
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   menu.txt
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        README.md
+        hours.txt
 ```
 
-#### What beginners often get wrong
+This is the most important output in the lesson.
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+`menu.txt` appears **twice** because two different versions exist:
 
-#### Verification checklist
+| Version | Where it lives | What Git will do |
+|---|---|---|
+| `Coffee 2.50` | staging area | included if you commit now |
+| `Coffee 3.00` | working tree | **not** included until you stage it again |
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-When a tracked file changes, Git can compare the current contents with its recorded state and report the file as modified. The word "modified" describes state; it does not mean the change is wrong.
-
-### 5. Deleted files
-
-#### Why this matters
-
-What Git sees is a description of the relationship between your current files and recorded repository information. Never guess a state when Git can show it.
-
-In this section, treat **5. Deleted files** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **5. deleted files**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+Short status:
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+AM menu.txt
+?? README.md
+?? hours.txt
 ```
 
-#### What beginners often get wrong
+`A` in the first column: the file is added to the staging area.
+`M` in the second column: the working-tree copy has been modified since.
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+### See the difference
 
-#### Verification checklist
+```bash
+git diff
+```
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+shows working tree versus staging area: the `2.50 → 3.00` change.
 
+```bash
+git diff --staged
+```
 
-If a tracked file is removed from the working tree, Git can report the deletion because the file still exists in repository history even though it no longer exists as a current working file.
+shows staging area versus the last commit: the new file as it was first staged.
 
-### 6. Renames
+Lesson 08 goes deeper into `git diff`. For now, use these two commands to prove which version is which.
 
-#### Why this matters
+Stage the new version:
 
-What Git sees is a description of the relationship between your current files and recorded repository information. Never guess a state when Git can show it.
+```bash
+git add menu.txt
+```
 
-In this section, treat **6. Renames** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
+Then:
 
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **6. renames**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+```bash
+git status --short
+```
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+A  menu.txt
+?? README.md
+?? hours.txt
 ```
 
-#### What beginners often get wrong
+The `M` in the second column is gone because the working tree and staging area now agree.
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+---
 
-#### Verification checklist
+## Committing records the staged snapshot
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+Before your first commit, Git needs to know who you are. If you have not configured an identity yet:
 
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
 
-Git may recognise a rename when the evidence supports it. Do not build your mental model around the display wording. The important fact is that the current project differs from the recorded state.
+Lesson 16 explains commit email and privacy. For now, a name and email are enough to make a local commit.
 
-### 7. Status as a diagnostic habit
+Commit:
 
-#### Why this matters
+```bash
+git commit -m "Add menu"
+```
 
-What Git sees is a description of the relationship between your current files and recorded repository information. Never guess a state when Git can show it.
+Git records the staged content. Run status:
 
-In this section, treat **7. Status as a diagnostic habit** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **7. status as a diagnostic habit**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+```bash
+git status
+```
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+On branch main
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        README.md
+        hours.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
 ```
 
-#### What beginners often get wrong
+`menu.txt` is gone from the output because all three places now agree about it:
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+- the working tree has the committed content;
+- the staging area matches the commit;
+- the commit contains the file.
 
-#### Verification checklist
+The two other files are still untracked.
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+Confirm:
 
-
-Use `git status` as a question: "What is the state of this repository right now?" Check it before risky operations, after surprising operations, and when entering an unfamiliar project.
-
-### 8. Short status
-
-#### Why this matters
-
-What Git sees is a description of the relationship between your current files and recorded repository information. Never guess a state when Git can show it.
-
-In this section, treat **8. Short status** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **8. short status**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+```bash
+git log --oneline
+```
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+8c1f2ab Add menu
 ```
 
-#### What beginners often get wrong
+The exact commit ID will be different on your computer. That is normal.
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-`git status --short` is a compact dashboard. Learn the full status output first; use short status when you want a fast summary.
-
-### 9. Wrong directory
-
-#### Why this matters
-
-What Git sees is a description of the relationship between your current files and recorded repository information. Never guess a state when Git can show it.
-
-In this section, treat **9. Wrong directory** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **9. wrong directory**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+### The three states after a commit
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+             staged?     in a commit?     status
+menu.txt       no            yes          clean
+README.md      no            no           untracked
+hours.txt      no            no           untracked
 ```
 
-#### What beginners often get wrong
+A tracked file is clean when the working tree, staging area, and last commit agree.
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+Lesson 06 covers committing as a workflow: choosing what to stage, writing useful messages, and keeping noise out of history.
 
-#### Verification checklist
+---
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+## Reading short status
 
-
-Git commands operate relative to your current location. When Git says the directory is not a repository, first use Lesson 01 skills such as `pwd` and `ls` to verify where you are. Do not reinstall Git or initialise random folders just to silence the error.
-
-### 10. What status cannot tell you
-
-#### Why this matters
-
-What Git sees is a description of the relationship between your current files and recorded repository information. Never guess a state when Git can show it.
-
-In this section, treat **10. What status cannot tell you** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **10. what status cannot tell you**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+`git status --short` uses two columns:
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+XY path
+││
+│└── working tree versus staging area
+└─── staging area versus last commit
 ```
 
-#### What beginners often get wrong
+Common codes:
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+| Code | Meaning |
+|---|---|
+| `??` | untracked |
+| `A ` | added to the staging area |
+| `M ` | modified in the staging area |
+| ` M` | modified in the working tree, not staged |
+| `MM` | staged, then modified again |
+| `AM` | added to the staging area, then modified again |
+| `D ` | deletion staged |
+| ` D` | deletion in the working tree, not staged |
+| `R ` | rename staged |
+| `!!` | ignored (only shown with `--ignored`) |
 
-#### Verification checklist
+The space matters. `M ` and ` M` are different states.
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+---
 
+## Deleted and renamed files
 
-Git status describes repository state. It does not prove that the application works, the business rule is correct, or the latest commit is bug-free. Those require testing and other evidence.
+Deletion and rename only make sense for tracked files. Commit the two remaining files first:
 
-## Command reference
+```bash
+git add README.md hours.txt
+git commit -m "Add remaining files"
+```
 
-### `git status`
+### Deleted
 
-#### Why this matters
+Remove a tracked file:
 
-What Git sees is a description of the relationship between your current files and recorded repository information. Never guess a state when Git can show it.
+```bash
+rm hours.txt
+```
 
-In this section, treat **`git status`** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **`git status`**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+Status:
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+Changes not staged for commit:
+        deleted:    hours.txt
 ```
 
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Shows repository state, including branch and reported changes.
-
-### `git status --short`
-
-#### Why this matters
-
-What Git sees is a description of the relationship between your current files and recorded repository information. Never guess a state when Git can show it.
-
-In this section, treat **`git status --short`** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **`git status --short`**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+Short status:
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+ D hours.txt
 ```
 
-#### What beginners often get wrong
+The space in the first column means the deletion is not staged yet. Stage it with:
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+```bash
+git add hours.txt
+```
 
-#### Verification checklist
+or:
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+```bash
+git rm hours.txt
+```
 
-
-Shows a compact status view.
-
-## Common mistakes and troubleshooting
-
-### Running commands in the wrong folder
-
-#### Why this matters
-
-What Git sees is a description of the relationship between your current files and recorded repository information. Never guess a state when Git can show it.
-
-In this section, treat **Running commands in the wrong folder** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **running commands in the wrong folder**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+Then:
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+D  hours.txt
 ```
 
-#### What beginners often get wrong
+The deletion is now part of the next commit.
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+### Renamed
 
-#### Verification checklist
+`menu.txt` is tracked, so it can be renamed with Git:
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+```bash
+git mv menu.txt drinks.txt
+```
 
-
-Use `pwd`, `ls`, and `git status` before changing repository configuration.
-
-### Acting before checking state
-
-#### Why this matters
-
-What Git sees is a description of the relationship between your current files and recorded repository information. Never guess a state when Git can show it.
-
-In this section, treat **Acting before checking state** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **acting before checking state**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+Status:
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+Changes to be committed:
+        renamed:    menu.txt -> drinks.txt
 ```
 
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Stop and inspect status. Git usually gives you enough information to decide the next step.
-
-### Copying a command without understanding it
-
-#### Why this matters
-
-What Git sees is a description of the relationship between your current files and recorded repository information. Never guess a state when Git can show it.
-
-In this section, treat **Copying a command without understanding it** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **copying a command without understanding it**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+Short status:
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+R  menu.txt -> drinks.txt
 ```
 
-#### What beginners often get wrong
+Git does not store a special "rename" object. It records the old path as deleted and the new path as added, then **detects** the rename when the content is similar enough. This is why a heavily edited file may appear as a delete plus an add instead of a rename.
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+Commit both changes so the repository returns to a clean state:
 
-#### Verification checklist
+```bash
+git commit -m "Remove hours and rename menu"
+```
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+---
 
+## What Git does not see
 
-Use the documentation habit from Lesson 02. Understand what the command changes and how to verify it.
+This is where the lesson title becomes literal.
 
-### Assuming success means correctness
+### Git does not see empty folders
 
-#### Why this matters
+```bash
+mkdir empty-folder
+git status
+```
 
-What Git sees is a description of the relationship between your current files and recorded repository information. Never guess a state when Git can show it.
+The folder does not appear. Git tracks file content, not directories. A folder exists in a commit only because a file inside it does.
 
-In this section, treat **Assuming success means correctness** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
+If you need an empty folder in a repository, the usual convention is a placeholder file such as `.gitkeep`. Git has no special rule for that name; it is just a file.
 
-#### Step-by-step thinking
+### Git does not see timestamps
 
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
+```bash
+touch README.md
+git status
+```
 
-#### Example situation
+No change is reported. `touch` updates the file's modification time, but the content is unchanged. Git compares content, not clocks.
 
-Imagine a teammate asks you to deal with a problem involving **assuming success means correctness**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
+### Git does not see ignored files
 
-A useful written plan is:
+Once a `.gitignore` rule matches a file, `git status` stops reporting it. The file is still there; Git is deliberately quiet about it.
+
+### Git does not see the remote
+
+`git status` compares your working tree, staging area, and local commits. It does not contact GitHub. A repository can be clean locally and still be behind the remote. Fetching is a separate operation (Lesson 18).
+
+---
+
+## Repository boundaries
+
+The `.git` directory marks the root of a repository. Git commands work anywhere inside that root.
+
+Check the root:
+
+```bash
+git rev-parse --show-toplevel
+```
+
+Leave the repository:
+
+```bash
+cd ..
+git status
+```
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+fatal: not a git repository (or any parent up to mount point /)
 ```
 
-#### What beginners often get wrong
+The exact wording varies, but the meaning is consistent: Git searched this folder and every parent folder and found no `.git`.
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+Do not respond by running `git init` in a random folder. First ask:
 
-#### Verification checklist
+1. Where am I?
+2. Is this the folder I meant to work in?
+3. Where is the repository root?
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+### Status paths follow your current folder
 
+Inside a subfolder, `git status` shows paths relative to that subfolder. Git is still reporting the whole repository. Use `git rev-parse --show-toplevel` when you need to reorient.
 
-A command can succeed while the project remains logically wrong. Test and inspect the result.
+---
 
-### Using a destructive operation casually
+## Commands worth remembering
 
-#### Why this matters
+| Command | What it does | When to use |
+|---|---|---|
+| `git status` | full comparison of working tree, staging area, and commit | before and after every important operation |
+| `git status --short` | compact two-column view | quick checks, scripts |
+| `git status --branch` | also shows branch and ahead/behind information | when remotes are involved |
+| `git status --ignored` | also lists ignored files | when a file seems to be missing |
+| `git add <file>` | copy the current file content into the staging area | selecting the next commit |
+| `git restore --staged <file>` | remove a file from the staging area | changing your selection |
+| `git diff` | working tree versus staging area | seeing unstaged edits |
+| `git diff --staged` | staging area versus last commit | seeing what a commit would record |
+| `git rev-parse --show-toplevel` | print the repository root | when you are lost |
+| `git log --oneline` | list commits, newest first | confirming a commit exists |
 
-What Git sees is a description of the relationship between your current files and recorded repository information. Never guess a state when Git can show it.
+---
 
-In this section, treat **Using a destructive operation casually** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
+## Where people get stuck
 
-#### Step-by-step thinking
+### "Untracked means ignored"
 
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
+No. Untracked files are shown by default. Ignored files are hidden by a `.gitignore` rule.
 
-#### Example situation
+### "`git status` lists all my files"
 
-Imagine a teammate asks you to deal with a problem involving **using a destructive operation casually**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
+No. It lists differences and untracked files. A tracked, unchanged file does not appear.
 
-A useful written plan is:
+### "I staged it, so my later edits are staged too"
 
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
+No. Staging copies the content at the moment you run `git add`. Later edits create a new unstaged difference.
 
-#### What beginners often get wrong
+### "Working tree clean means the project has no files"
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+No. It means there are no tracked changes and no untracked files to report. The project can still contain many tracked files, and ignored files may still exist.
 
-#### Verification checklist
+### "`git init` is the fix for 'not a git repository'"
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+Only if this folder is genuinely meant to become a repository. Running it in the wrong folder creates a repository you did not intend.
 
+### "Git tracks folders"
 
-Preserve important work and understand what will be discarded or rewritten before running it.
+Git tracks file content. Empty folders are invisible. A folder appears in history because files inside it were committed.
 
-### Forgetting the current branch
+### "`git status` compares me with GitHub"
 
-#### Why this matters
+No. It compares local state. Use `git fetch` and then status to see remote divergence.
 
-What Git sees is a description of the relationship between your current files and recorded repository information. Never guess a state when Git can show it.
+---
 
-In this section, treat **Forgetting the current branch** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
+## When it looks wrong
 
-#### Step-by-step thinking
+| Symptom | First check | Likely cause |
+|---|---|---|
+| `fatal: not a git repository` | `pwd`, `ls -la`, `git rev-parse --show-toplevel` | wrong folder, or repository not initialised |
+| A file you expected is missing from status | `git status --ignored` | the file is ignored, or you are in a different folder |
+| The same file appears in two sections | `git diff` and `git diff --staged` | working tree and staging area hold different versions |
+| Changes you staged are not in the commit | `git show --stat HEAD` | you edited after staging, or committed before staging |
+| `nothing to commit, working tree clean` but a file changed | `git status --ignored` | the file is ignored |
+| Status is noisy in a large repository | `git status --short` | too many files for the full view |
+| Paths look wrong from a subfolder | `git rev-parse --show-toplevel` | status paths are relative to your current folder |
 
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
+---
 
-#### Example situation
+## What you should be able to say
 
-Imagine a teammate asks you to deal with a problem involving **forgetting the current branch**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
+- the three places Git compares;
+- the difference between tracked, untracked, staged, and modified;
+- why one file can appear in two sections at once;
+- what each column of `git status --short` means;
+- why `touch` does not create a change;
+- why an empty folder does not appear;
+- what `git status` does **not** tell you about the remote;
+- how to find the repository root.
 
-A useful written plan is:
+---
 
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
+## Check yourself
 
-#### What beginners often get wrong
+- [ ] I can read a full `git status` output without guessing.
+- [ ] I can explain `??`, `A `, `M `, ` M`, `AM`, and `MM`.
+- [ ] I can stage a file, edit it again, and prove which version is staged.
+- [ ] I can explain why a clean working tree can still contain untracked files.
+- [ ] I can explain why Git ignores empty folders and timestamps.
+- [ ] I can find the repository root from a subfolder.
+- [ ] I can explain what `git status` does not compare.
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+---
 
-#### Verification checklist
+## Next
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Run `git branch` or `git status` before branch-sensitive operations.
-
-### Ignoring Git output
-
-#### Why this matters
-
-What Git sees is a description of the relationship between your current files and recorded repository information. Never guess a state when Git can show it.
-
-In this section, treat **Ignoring Git output** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **ignoring git output**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Git often tells you exactly what happened or what it expects next. Read the complete message.
-
-## What you should be able to explain
-
-- [ ] I can explain **working tree** in my own words.
-- [ ] I can explain **tracked and untracked files** in my own words.
-- [ ] I can explain **modified, deleted and renamed files** in my own words.
-- [ ] I can explain **clean state** in my own words.
-- [ ] I can explain **git status** in my own words.
-- [ ] I can explain **short status** in my own words.
-- [ ] I can explain **repository boundaries** in my own words.
-
-## Mastery checkpoint
-
-You should be able to complete the what does git see? practice drills without being given a command-by-command recipe. If you forget a command, use documentation and your understanding of repository state to find it.
-
-## Learning a command instead of memorising a command
-
-For every new command, answer these questions:
-
-1. **What problem does it solve?**
-2. **What repository state should I be in before using it?**
-3. **What does it change?**
-4. **What does it not change?**
-5. **What could go wrong?**
-6. **How can I undo or recover if necessary?**
-7. **How do I verify the result?**
-
-If you cannot answer these questions, you are not ready to use an advanced option blindly. Look it up.
-
-## Documentation habit
-
-The course intentionally does not require you to remember every option. When you forget syntax:
-
-```text
-Remember the goal
-      ↓
-Inspect the state
-      ↓
-Search official documentation
-      ↓
-Read the relevant example/options
-      ↓
-Understand before executing
-      ↓
-Run the smallest safe operation
-      ↓
-Verify
-```
-
-## Prediction drill
-
-Choose one operation from this lesson. Before running it, write:
-
-```text
-I am currently: __________________________
-I want: __________________________________
-I think Git will: ________________________
-If I am wrong, I will first: ______________
-I will verify by: _________________________
-```
-
-Then perform the operation and compare the actual result with the prediction. A wrong prediction is not a failure; it is evidence that your mental model needs improvement.
-
-## Break-it principle
-
-Practice difficult Git operations in a disposable repository. A safe practice environment lets you experience errors, conflicts, recovery, and history changes without risking important work.
-
-Never turn a practice exercise into an experiment on an important production repository.
-
-## Mastery interview
-
-Explain this lesson to someone who has never used Git. Do not begin with commands. Begin with the problem Git is solving. Then explain the mental model, the normal workflow, the common mistake, and the verification step.
-
-If you can explain the concept clearly without relying on command names, you understand it better than if you can merely type the command.
+Lesson 06 turns this state model into a workflow: staging deliberately, writing useful commit messages, and keeping noise out of history with `.gitignore`.

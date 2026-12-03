@@ -1,5 +1,7 @@
 # Lab 04 — History Investigation
 
+**Lessons:** [07 — Reading Your Project's History](../../07-reading-history/README.md) and [08 — Comparing Versions](../../08-comparing-versions/README.md)
+
 Create at least eight meaningful commits.
 
 Then answer:

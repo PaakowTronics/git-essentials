@@ -24,7 +24,7 @@ The central question for this lesson is:
 
 ---
 
-# Mission
+## Mission
 
 By the end of this lesson, you should be able to:
 
@@ -44,7 +44,7 @@ By the end of this lesson, you should be able to:
 
 ---
 
-# Part 1 — Start With an Ordinary Folder
+## Part 1 — Start With an Ordinary Folder
 
 Before Git gets involved, a project is simply a collection of files and folders.
 
@@ -73,7 +73,7 @@ But Git is not yet managing their history.
 
 ---
 
-# Part 2 — What Does "Initialize" Mean?
+## Part 2 — What Does "Initialize" Mean?
 
 You will hear the word:
 
@@ -97,7 +97,7 @@ First, predict what should happen.
 
 ---
 
-# Part 3 — Before You Touch Anything: Know Where You Are
+## Part 3 — Before You Touch Anything: Know Where You Are
 
 Lesson 01 taught you an important habit:
 
@@ -128,7 +128,7 @@ A surprising number of Git problems begin because someone initialized the wrong 
 
 ---
 
-# Part 4 — The Repository Boundary
+## Part 4 — The Repository Boundary
 
 Imagine this structure:
 
@@ -162,7 +162,7 @@ The terminal skill from Lesson 01 is now directly supporting your Git skill.
 
 ---
 
-# Part 5 — Your First `git init`
+## Part 5 — Your First `git init`
 
 Once you are certain you are inside the correct project folder, run:
 
@@ -180,7 +180,7 @@ Investigate.
 
 ---
 
-# Part 6 — What Changed?
+## Part 6 — What Changed?
 
 Immediately after running `git init`, ask:
 
@@ -206,7 +206,7 @@ After initialization, it does.
 
 ---
 
-# Part 7 — What Is `.git`?
+## Part 7 — What Is `.git`?
 
 Remember Lesson 03.
 
@@ -234,7 +234,7 @@ The `.git` directory belongs to Git.
 
 ---
 
-# Part 8 — Do Not Work Inside `.git`
+## Part 8 — Do Not Work Inside `.git`
 
 You should normally **not** manually create, delete, rename, or edit things inside `.git`.
 
@@ -252,7 +252,7 @@ Do not modify it.
 
 ---
 
-# Part 9 — Your First `git status`
+## Part 9 — Your First `git status`
 
 Now run:
 
@@ -281,7 +281,7 @@ The exact formatting may differ.
 
 ---
 
-# Part 10 — What Does "Untracked" Mean?
+## Part 10 — What Does "Untracked" Mean?
 
 This is our first important Git status word.
 
@@ -311,7 +311,7 @@ Git simply isn't tracking them yet.
 
 ---
 
-# Part 11 — Why Didn't `git init` Track Everything?
+## Part 11 — Why Didn't `git init` Track Everything?
 
 This is a very important question.
 
@@ -351,15 +351,15 @@ For now, the important idea is:
 
 ---
 
-# Part 12 — Repository vs Commit
+## Part 12 — Repository vs Commit
 
 These two ideas are easy to confuse.
 
-### Repository
+#### Repository
 
 The project is now being managed by Git.
 
-### Commit
+#### Commit
 
 A particular state of the project has been recorded in Git history.
 
@@ -380,7 +380,7 @@ That is completely normal.
 
 ---
 
-# Part 13 — Inspecting Without Changing
+## Part 13 — Inspecting Without Changing
 
 Notice something about the commands we have used:
 
@@ -411,7 +411,7 @@ When something goes wrong later, you will repeatedly use inspection commands to 
 
 ---
 
-# Part 14 — The Git State Conversation
+## Part 14 — The Git State Conversation
 
 You can now imagine yourself having a conversation with Git.
 
@@ -459,7 +459,7 @@ This is why `git status` will become one of your most frequently used Git comman
 
 ---
 
-# Part 15 — What Happens to Your Existing Files?
+## Part 15 — What Happens to Your Existing Files?
 
 A common beginner fear is:
 
@@ -496,7 +496,7 @@ Git has added its own repository information.
 
 ---
 
-# Part 16 — What Happens If You Run `git init` Again?
+## Part 16 — What Happens If You Run `git init` Again?
 
 This is a useful investigation.
 
@@ -526,7 +526,7 @@ It means Git recognizes that the directory is already a repository.
 
 ---
 
-# Part 17 — How Do You Know Where the Repository Starts?
+## Part 17 — How Do You Know Where the Repository Starts?
 
 At this stage, you should be able to reason about the repository root.
 
@@ -559,7 +559,7 @@ This distinction will become important later.
 
 ---
 
-# Part 18 — The Most Important Habit in This Lesson
+## Part 18 — The Most Important Habit in This Lesson
 
 When using Git, don't ask only:
 
@@ -601,7 +601,7 @@ This way of thinking will carry through the entire course.
 
 ---
 
-# Part 19 — A Complete First Repository Workflow
+## Part 19 — A Complete First Repository Workflow
 
 Your first repository workflow is:
 
@@ -631,9 +631,9 @@ We are learning one layer at a time.
 
 ---
 
-# Part 20 — Common Beginner Mistakes
+## Part 20 — Common Beginner Mistakes
 
-## Mistake 1 — Initializing the wrong folder
+### Mistake 1 — Initializing the wrong folder
 
 You think you're in:
 
@@ -647,7 +647,7 @@ but you're actually in:
 projects/
 ```
 
-### Prevention
+#### Prevention
 
 Use:
 
@@ -664,7 +664,7 @@ git init
 
 ---
 
-## Mistake 2 — Thinking `.git` is a normal project folder
+### Mistake 2 — Thinking `.git` is a normal project folder
 
 It isn't.
 
@@ -672,7 +672,7 @@ Let Git manage it.
 
 ---
 
-## Mistake 3 — Thinking `git init` creates a commit
+### Mistake 3 — Thinking `git init` creates a commit
 
 It doesn't.
 
@@ -680,7 +680,7 @@ It initializes the repository.
 
 ---
 
-## Mistake 4 — Thinking "untracked" means "missing"
+### Mistake 4 — Thinking "untracked" means "missing"
 
 It doesn't.
 
@@ -690,7 +690,7 @@ Git simply isn't tracking it yet.
 
 ---
 
-## Mistake 5 — Assuming success without checking
+### Mistake 5 — Assuming success without checking
 
 Seeing:
 
@@ -711,7 +711,7 @@ git status
 
 ---
 
-# Part 21 — Your First Git Prediction
+## Part 21 — Your First Git Prediction
 
 Before running:
 
@@ -721,25 +721,25 @@ git init
 
 predict:
 
-### What will happen to the existing files?
+#### What will happen to the existing files?
 
 ```text
 ________________________________________________
 ```
 
-### What new thing do you expect to appear?
+#### What new thing do you expect to appear?
 
 ```text
 ________________________________________________
 ```
 
-### Will Git create a commit?
+#### Will Git create a commit?
 
 ```text
 Yes / No
 ```
 
-### What will `git status` probably tell you about the existing files?
+#### What will `git status` probably tell you about the existing files?
 
 ```text
 ________________________________________________
@@ -749,7 +749,7 @@ Now perform the operation and compare reality with your prediction.
 
 ---
 
-# Part 22 — What You Should Know Now
+## Part 22 — What You Should Know Now
 
 You should now understand:
 
@@ -766,7 +766,7 @@ You should now understand:
 
 ---
 
-# Final Challenge
+## Final Challenge
 
 You are given an ordinary folder:
 
@@ -800,35 +800,35 @@ The goal is to demonstrate that you understand what happened.
 
 ---
 
-# Mastery Check
+## Mastery Check
 
 Before moving to Lesson 05, you should be able to answer:
 
-### 1. What is the difference between an ordinary folder and a Git repository?
+#### 1. What is the difference between an ordinary folder and a Git repository?
 
-### 2. What does `git init` do?
+#### 2. What does `git init` do?
 
-### 3. What is `.git`?
+#### 3. What is `.git`?
 
-### 4. Why should you normally leave `.git` alone?
+#### 4. Why should you normally leave `.git` alone?
 
-### 5. What does `git status` tell you?
+#### 5. What does `git status` tell you?
 
-### 6. What does "untracked" mean?
+#### 6. What does "untracked" mean?
 
-### 7. Does `git init` create a commit?
+#### 7. Does `git init` create a commit?
 
-### 8. How can you verify that a repository was initialized?
+#### 8. How can you verify that a repository was initialized?
 
-### 9. Why should you use `pwd` before initializing a repository?
+#### 9. Why should you use `pwd` before initializing a repository?
 
-### 10. What is the difference between "repository initialized" and "project committed"?
+#### 10. What is the difference between "repository initialized" and "project committed"?
 
 If you can explain all ten in your own words, you are ready for the next stage.
 
 ---
 
-# The Big Idea
+## The Big Idea
 
 You have now crossed an important line.
 
@@ -843,3 +843,7 @@ After this lesson:
 In the next lesson, we will start changing that project and asking the question:
 
 > **"What does Git see?"**
+
+## Practical Lab
+
+For a reproducible version of this exercise, use [Lab 03 — First Repository](../labs/03-first-repository-lab/README.md).

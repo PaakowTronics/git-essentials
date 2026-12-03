@@ -2,7 +2,7 @@
 
 ## Welcome to the Investigation Lab
 
-Lesson 03 was mostly about understanding.
+This lesson was mostly about understanding.
 
 Now it is time to test whether you actually understand the ideas.
 
@@ -30,7 +30,7 @@ If you cannot explain an idea simply, you probably need to investigate it again.
 
 ---
 
-# Mission 1 — Explain Git Without Using the Word "Git"
+## Mission 1 — Explain Git Without Using the Word "Git"
 
 This sounds strange.
 
@@ -55,7 +55,7 @@ ________________________________________________
 ________________________________________________
 ```
 
-### Challenge
+#### Challenge
 
 Try to explain Git using **one sentence**.
 
@@ -65,7 +65,7 @@ ________________________________________________
 
 ---
 
-# Mission 2 — The Version Chaos Problem
+## Mission 2 — The Version Chaos Problem
 
 Imagine you find this on someone's computer:
 
@@ -81,7 +81,7 @@ website-final-real/
 website-final-real-latest/
 ```
 
-### Question
+#### Question
 
 What problem are they trying to solve?
 
@@ -90,7 +90,7 @@ ________________________________________________
 ________________________________________________
 ```
 
-### Question
+#### Question
 
 Why might this become difficult?
 
@@ -99,7 +99,7 @@ ________________________________________________
 ________________________________________________
 ```
 
-### Question
+#### Question
 
 What kind of tool could help them manage versions more systematically?
 
@@ -109,7 +109,7 @@ ________________________________________________
 
 ---
 
-# Mission 3 — The Timeline
+## Mission 3 — The Timeline
 
 Imagine a project has these recorded points:
 
@@ -128,25 +128,25 @@ D = password reset added
 
 Answer:
 
-### What happened between A and B?
+#### What happened between A and B?
 
 ```text
 ________________________________________________
 ```
 
-### What happened between B and C?
+#### What happened between B and C?
 
 ```text
 ________________________________________________
 ```
 
-### Which point represents the project after password reset was added?
+#### Which point represents the project after password reset was added?
 
 ```text
 ________________________________________________
 ```
 
-### What do we call these recorded points in Git?
+#### What do we call these recorded points in Git?
 
 ```text
 ________________________________________________
@@ -154,7 +154,7 @@ ________________________________________________
 
 ---
 
-# Mission 4 — What Is a Commit?
+## Mission 4 — What Is a Commit?
 
 Complete the sentence:
 
@@ -167,7 +167,7 @@ ________________________________________________
 ________________________________________________
 ```
 
-### Challenge
+#### Challenge
 
 Why is this distinction useful?
 
@@ -178,7 +178,7 @@ ________________________________________________
 
 ---
 
-# Mission 5 — Save vs Commit
+## Mission 5 — Save vs Commit
 
 Imagine you open:
 
@@ -200,19 +200,19 @@ console.log("Hello World");
 
 Then you press Save in your editor.
 
-### Has the file been saved?
+#### Has the file been saved?
 
 ```text
 Yes / No
 ```
 
-### Has Git necessarily recorded a new commit?
+#### Has Git necessarily recorded a new commit?
 
 ```text
 Yes / No
 ```
 
-### Why?
+#### Why?
 
 ```text
 ________________________________________________
@@ -223,7 +223,7 @@ This is one of the most important ideas in this lesson.
 
 ---
 
-# Mission 6 — The Broken Login
+## Mission 6 — The Broken Login
 
 Imagine:
 
@@ -270,7 +270,7 @@ ________________________________________________
 
 ---
 
-# Mission 7 — Detective Mode
+## Mission 7 — Detective Mode
 
 You are investigating a bug.
 
@@ -306,7 +306,7 @@ Write two additional questions Git history could help you investigate:
 
 ---
 
-# Mission 8 — Repository or Ordinary Folder?
+## Mission 8 — Repository or Ordinary Folder?
 
 You see:
 
@@ -319,7 +319,7 @@ project/
 
 Nothing else is shown.
 
-### Question
+#### Question
 
 Can you automatically conclude that this is a Git repository?
 
@@ -327,7 +327,7 @@ Can you automatically conclude that this is a Git repository?
 Yes / No
 ```
 
-### Why?
+#### Why?
 
 ```text
 ________________________________________________
@@ -336,11 +336,11 @@ ________________________________________________
 
 ---
 
-# Mission 9 — Spot the Git Repository
+## Mission 9 — Spot the Git Repository
 
 Consider these two structures.
 
-### Folder A
+#### Folder A
 
 ```text
 project-a/
@@ -349,7 +349,7 @@ project-a/
 └── styles.css
 ```
 
-### Folder B
+#### Folder B
 
 ```text
 project-b/
@@ -359,19 +359,19 @@ project-b/
 └── .git/
 ```
 
-### Which one shows evidence that Git has been initialized there?
+#### Which one shows evidence that Git has been initialized there?
 
 ```text
 A / B
 ```
 
-### What is `.git`?
+#### What is `.git`?
 
 ```text
 ________________________________________________
 ```
 
-### Should you normally edit files inside `.git` manually?
+#### Should you normally edit files inside `.git` manually?
 
 ```text
 Yes / No
@@ -379,13 +379,13 @@ Yes / No
 
 ---
 
-# Mission 10 — Git or GitHub?
+## Mission 10 — Git or GitHub?
 
 Classify each statement.
 
 Write **Git** or **GitHub**.
 
-### 1.
+#### 1.
 
 > Software that manages version history on your computer.
 
@@ -393,7 +393,7 @@ Write **Git** or **GitHub**.
 ________________
 ```
 
-### 2.
+#### 2.
 
 > An online service that can host Git repositories.
 
@@ -401,7 +401,7 @@ ________________
 ________________
 ```
 
-### 3.
+#### 3.
 
 > Can be used without an internet connection for local version control.
 
@@ -409,7 +409,7 @@ ________________
 ________________
 ```
 
-### 4.
+#### 4.
 
 > Can provide online collaboration features such as pull requests.
 
@@ -417,7 +417,7 @@ ________________
 ________________
 ```
 
-### 5.
+#### 5.
 
 > The thing you installed in Lesson 02.
 
@@ -427,7 +427,7 @@ ________________
 
 ---
 
-# Mission 11 — Can You Use Git Without GitHub?
+## Mission 11 — Can You Use Git Without GitHub?
 
 Imagine you have no internet connection.
 
@@ -448,7 +448,7 @@ ________________________________________________
 
 ---
 
-# Mission 12 — The Branch Problem
+## Mission 12 — The Branch Problem
 
 Imagine:
 
@@ -472,7 +472,7 @@ What Git concept could help?
 ________________________________________________
 ```
 
-### Why?
+#### Why?
 
 ```text
 ________________________________________________
@@ -481,7 +481,7 @@ ________________________________________________
 
 ---
 
-# Mission 13 — Branches Are Not Copies
+## Mission 13 — Branches Are Not Copies
 
 A beginner might say:
 
@@ -502,7 +502,7 @@ ________________________________________________
 
 ---
 
-# Mission 14 — Draw the Branch
+## Mission 14 — Draw the Branch
 
 Start with:
 
@@ -537,7 +537,7 @@ ________________________________________________
 
 ---
 
-# Mission 15 — The Project Historian
+## Mission 15 — The Project Historian
 
 Imagine Git is a historian standing beside your project.
 
@@ -551,20 +551,20 @@ Version 2
 Version 3
 ```
 
-### What does Git help preserve?
+#### What does Git help preserve?
 
 ```text
 ________________________________________________
 ________________________________________________
 ```
 
-### Who decides what a meaningful commit represents?
+#### Who decides what a meaningful commit represents?
 
 ```text
 ________________________________________________
 ```
 
-### Does Git automatically understand why you made a change?
+#### Does Git automatically understand why you made a change?
 
 ```text
 Yes / No
@@ -578,14 +578,14 @@ ________________________________________________
 
 ---
 
-# Mission 16 — Good Commit Message or Bad?
+## Mission 16 — Good Commit Message or Bad?
 
 Classify these commit messages as:
 
 - **Useful**
 - **Unclear**
 
-### 1.
+#### 1.
 
 ```text
 update
@@ -595,7 +595,7 @@ update
 ________________
 ```
 
-### 2.
+#### 2.
 
 ```text
 Fix password validation
@@ -605,7 +605,7 @@ Fix password validation
 ________________
 ```
 
-### 3.
+#### 3.
 
 ```text
 stuff
@@ -615,7 +615,7 @@ stuff
 ________________
 ```
 
-### 4.
+#### 4.
 
 ```text
 Add staff registration form
@@ -625,7 +625,7 @@ Add staff registration form
 ________________
 ```
 
-### 5.
+#### 5.
 
 ```text
 final final final
@@ -635,7 +635,7 @@ final final final
 ________________
 ```
 
-### Challenge
+#### Challenge
 
 Choose one unclear message and rewrite it.
 
@@ -649,7 +649,7 @@ ____________________________
 
 ---
 
-# Mission 17 — What Would You Want Git to Tell You?
+## Mission 17 — What Would You Want Git to Tell You?
 
 Imagine this situation:
 
@@ -681,7 +681,7 @@ Your answers do not need to be identical.
 
 ---
 
-# Mission 18 — The Git Mental Model
+## Mission 18 — The Git Mental Model
 
 Complete the diagram.
 
@@ -709,7 +709,7 @@ ________________
 
 ---
 
-# Mission 19 — What Git Does NOT Do
+## Mission 19 — What Git Does NOT Do
 
 Which of these are things Git does **not automatically** do?
 
@@ -737,7 +737,7 @@ ________________________________________________
 
 ---
 
-# Mission 20 — The Five-Year-From-Now Test
+## Mission 20 — The Five-Year-From-Now Test
 
 Imagine you make a project today.
 
@@ -791,7 +791,7 @@ ________________________________________________
 
 ---
 
-# Mission 21 — Predict Before Git
+## Mission 21 — Predict Before Git
 
 You have an ordinary project folder:
 
@@ -809,7 +809,7 @@ You are told:
 
 You haven't learned the command yet.
 
-### What do you expect to happen?
+#### What do you expect to happen?
 
 Write your prediction.
 
@@ -819,7 +819,7 @@ ________________________________________________
 ________________________________________________
 ```
 
-### What should NOT happen?
+#### What should NOT happen?
 
 ```text
 ________________________________________________
@@ -834,7 +834,7 @@ Lesson 04 will test your prediction.
 
 ---
 
-# Mission 22 — The `.git` Mystery
+## Mission 22 — The `.git` Mystery
 
 Imagine you run a command and suddenly notice:
 
@@ -844,20 +844,20 @@ Imagine you run a command and suddenly notice:
 
 appearing inside your project.
 
-### What do you think it means?
+#### What do you think it means?
 
 ```text
 ________________________________________________
 ________________________________________________
 ```
 
-### Does it mean your project files were moved somewhere else?
+#### Does it mean your project files were moved somewhere else?
 
 ```text
 Yes / No
 ```
 
-### Does it mean Git is now managing the repository?
+#### Does it mean Git is now managing the repository?
 
 ```text
 Yes / No
@@ -871,7 +871,7 @@ ________________________________________________
 
 ---
 
-# Mission 23 — Git Is a Tool, Not a Decision Maker
+## Mission 23 — Git Is a Tool, Not a Decision Maker
 
 Imagine Git shows you that five files changed.
 
@@ -896,7 +896,7 @@ ________________________________________________
 
 ---
 
-# Mission 24 — The Real-World Scenario
+## Mission 24 — The Real-World Scenario
 
 You are working on a project.
 
@@ -925,11 +925,11 @@ The important idea is that commits should normally represent meaningful pieces o
 
 ---
 
-# Mission 25 — Explain Git to Three People
+## Mission 25 — Explain Git to Three People
 
 Explain Git differently to each person.
 
-## Person A — A child
+### Person A — A child
 
 Use very simple language.
 
@@ -938,14 +938,14 @@ ________________________________________________
 ________________________________________________
 ```
 
-## Person B — Someone who uses computers but has never programmed
+### Person B — Someone who uses computers but has never programmed
 
 ```text
 ________________________________________________
 ________________________________________________
 ```
 
-## Person C — A beginner developer
+### Person C — A beginner developer
 
 ```text
 ________________________________________________
@@ -956,13 +956,13 @@ The goal is to see whether you actually understand the idea rather than memorizi
 
 ---
 
-# Mission 26 — The Git Myth Buster
+## Mission 26 — The Git Myth Buster
 
 For each statement, write:
 
 **True**, **False**, or **Needs qualification**.
 
-### 1.
+#### 1.
 
 > Git and GitHub are the same thing.
 
@@ -970,7 +970,7 @@ For each statement, write:
 ________________
 ```
 
-### 2.
+#### 2.
 
 > Git is only useful for teams.
 
@@ -978,7 +978,7 @@ ________________
 ________________
 ```
 
-### 3.
+#### 3.
 
 > A Git commit is exactly the same as saving a file.
 
@@ -986,7 +986,7 @@ ________________
 ________________
 ```
 
-### 4.
+#### 4.
 
 > Git can help you investigate what changed in a project.
 
@@ -994,7 +994,7 @@ ________________
 ________________
 ```
 
-### 5.
+#### 5.
 
 > Every Git repository must be hosted on GitHub.
 
@@ -1002,7 +1002,7 @@ ________________
 ________________
 ```
 
-### 6.
+#### 6.
 
 > A branch is a separate line of development.
 
@@ -1010,7 +1010,7 @@ ________________
 ________________
 ```
 
-### 7.
+#### 7.
 
 > Git automatically knows why a developer changed a file.
 
@@ -1020,35 +1020,35 @@ ________________
 
 ---
 
-# Mission 27 — The Five-Question Git Check
+## Mission 27 — The Five-Question Git Check
 
 Before using a Git command, train yourself to ask:
 
-### 1. What am I trying to accomplish?
+#### 1. What am I trying to accomplish?
 
 ```text
 ________________________________________________
 ```
 
-### 2. What is the current state?
+#### 2. What is the current state?
 
 ```text
 ________________________________________________
 ```
 
-### 3. What do I expect the command to do?
+#### 3. What do I expect the command to do?
 
 ```text
 ________________________________________________
 ```
 
-### 4. What could go wrong?
+#### 4. What could go wrong?
 
 ```text
 ________________________________________________
 ```
 
-### 5. How will I verify the result?
+#### 5. How will I verify the result?
 
 ```text
 ________________________________________________
@@ -1058,7 +1058,7 @@ This method will become one of your most important Git habits.
 
 ---
 
-# Mission 28 — The Mystery Project
+## Mission 28 — The Mystery Project
 
 You receive this project:
 
@@ -1106,7 +1106,7 @@ You don't need to know the exact commands yet.
 
 ---
 
-# Boss Challenge — The Git Explanation Challenge
+## Boss Challenge — The Git Explanation Challenge
 
 Imagine you are teaching Lesson 03 to a new learner.
 
@@ -1139,7 +1139,7 @@ ________________________________________________
 ________________________________________________
 ```
 
-### Extra challenge
+#### Extra challenge
 
 Explain it without using these words:
 
@@ -1154,7 +1154,7 @@ If you can still explain the basic idea, you probably understand it.
 
 ---
 
-# Final Challenge — Predict Lesson 04
+## Final Challenge — Predict Lesson 04
 
 Lesson 04 will be practical.
 
@@ -1164,25 +1164,25 @@ You will turn that folder into your first Git repository.
 
 Before beginning Lesson 04, answer:
 
-### What do you expect Git to add to the project?
+#### What do you expect Git to add to the project?
 
 ```text
 ________________________________________________
 ```
 
-### What do you expect to happen to your existing project files?
+#### What do you expect to happen to your existing project files?
 
 ```text
 ________________________________________________
 ```
 
-### What evidence would prove that the folder is now a Git repository?
+#### What evidence would prove that the folder is now a Git repository?
 
 ```text
 ________________________________________________
 ```
 
-### What would you NOT expect Git to do?
+#### What would you NOT expect Git to do?
 
 ```text
 ________________________________________________
@@ -1190,38 +1190,38 @@ ________________________________________________
 
 ---
 
-# Reflection
+## Reflection
 
 Answer honestly.
 
-### 1. Before this lesson, what did you think Git was?
+#### 1. Before this lesson, what did you think Git was?
 
 ```text
 ________________________________________________
 ________________________________________________
 ```
 
-### 2. What do you understand now that you did not understand before?
+#### 2. What do you understand now that you did not understand before?
 
 ```text
 ________________________________________________
 ________________________________________________
 ```
 
-### 3. What is still confusing?
+#### 3. What is still confusing?
 
 ```text
 ________________________________________________
 ________________________________________________
 ```
 
-### 4. Which idea was most interesting?
+#### 4. Which idea was most interesting?
 
 ```text
 ________________________________________________
 ```
 
-### 5. Which idea was hardest?
+#### 5. Which idea was hardest?
 
 ```text
 ________________________________________________
@@ -1229,7 +1229,7 @@ ________________________________________________
 
 ---
 
-# Mastery Check
+## Mastery Check
 
 Do not move forward simply because you finished the pages.
 
@@ -1250,7 +1250,7 @@ Check yourself.
 - [ ] I can predict what should happen before running a Git command.
 - [ ] I know that I should verify the result after running it.
 
-## The Real Mastery Question
+### The Real Mastery Question
 
 Forget the definitions for a moment.
 

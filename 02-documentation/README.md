@@ -46,7 +46,7 @@ That is what documentation is about.
 
 ---
 
-# Mission
+## Mission
 
 By the end of this lesson, you should be able to:
 
@@ -69,7 +69,7 @@ The important skill is knowing how to find the correct instructions and use them
 
 ---
 
-# Part 1 — What Is Documentation?
+## Part 1 — What Is Documentation?
 
 You have probably seen instructions before.
 
@@ -100,7 +100,7 @@ Think of documentation as the **instruction manual for software**.
 
 ---
 
-# Part 2 — Why You Need This Skill
+## Part 2 — Why You Need This Skill
 
 Imagine that tomorrow you need to install a program you have never heard of.
 
@@ -140,7 +140,7 @@ That is the beginning of independent technical problem solving.
 
 ---
 
-# Part 3 — Official Documentation vs Random Instructions
+## Part 3 — Official Documentation vs Random Instructions
 
 There are many useful websites on the internet.
 
@@ -158,7 +158,7 @@ The official Git installation page is:
 
 The official Git documentation provides installation instructions for Windows, macOS, Linux, and other systems.
 
-### A useful rule
+#### A useful rule
 
 When you need to install software:
 
@@ -172,7 +172,7 @@ It means you should first establish the official instructions and then use other
 
 ---
 
-# Part 4 — What Does "Official" Mean?
+## Part 4 — What Does "Official" Mean?
 
 Suppose you want to install Git.
 
@@ -196,7 +196,7 @@ git-scm.com
 
 You should become comfortable checking the website address.
 
-### Why?
+#### Why?
 
 Because someone could create a page that says:
 
@@ -214,7 +214,7 @@ We teach:
 
 ---
 
-# Part 5 — Documentation Contains New Words
+## Part 5 — Documentation Contains New Words
 
 You will notice something when you begin reading documentation:
 
@@ -253,7 +253,7 @@ This is an important learning habit.
 
 ---
 
-# Part 6 — Your Operating System Matters
+## Part 6 — Your Operating System Matters
 
 Instructions are not always the same for every computer.
 
@@ -287,7 +287,7 @@ The important idea is:
 
 ---
 
-# Part 7 — Checking Before Installing
+## Part 7 — Checking Before Installing
 
 Before installing software, check whether it is already installed.
 
@@ -321,7 +321,7 @@ It tells you what to investigate next.
 
 ---
 
-# Part 8 — What Does `--version` Mean?
+## Part 8 — What Does `--version` Mean?
 
 You have already used commands such as:
 
@@ -366,7 +366,7 @@ Many command-line programs provide options that let you ask questions or change 
 
 ---
 
-# Part 9 — What Is a Package?
+## Part 9 — What Is a Package?
 
 When you install software, you may hear the word **package**.
 
@@ -384,7 +384,7 @@ Just remember:
 
 ---
 
-# Part 10 — What Is a Package Manager?
+## Part 10 — What Is a Package Manager?
 
 On many Linux systems, software can be installed using a **package manager**.
 
@@ -415,7 +415,7 @@ The important lesson is:
 
 ---
 
-# Part 11 — Understanding an Installation Command
+## Part 11 — Understanding an Installation Command
 
 Suppose official documentation tells a Debian/Ubuntu user to run:
 
@@ -427,21 +427,21 @@ Do not just copy it.
 
 Read it.
 
-### `sudo`
+#### `sudo`
 
 This asks the system to run the following command with administrator privileges.
 
 You may be asked for your password.
 
-### `apt`
+#### `apt`
 
 This is the package-management tool commonly used on Debian-based systems.
 
-### `install`
+#### `install`
 
 This tells the package manager that you want to install something.
 
-### `git`
+#### `git`
 
 This is the software package you want to install.
 
@@ -457,7 +457,7 @@ sudo apt install git
 
 as a magical spell.
 
-### Important
+#### Important
 
 Your computer may not use `apt`.
 
@@ -467,7 +467,7 @@ If you are using Fedora, Arch, openSUSE, or another system, the official instruc
 
 ---
 
-# Part 12 — Why `sudo` Matters
+## Part 12 — Why `sudo` Matters
 
 You may encounter commands beginning with:
 
@@ -501,27 +501,27 @@ You should at least know:
 
 ---
 
-# Part 13 — Windows, macOS and Linux
+## Part 13 — Windows, macOS and Linux
 
 The official Git installation instructions are different depending on the operating system.
 
-### Windows
+#### Windows
 
 Git is distributed through **Git for Windows**.
 
 The official Git installation page provides the current Windows download and also documents an installation option using `winget`.
 
-### macOS
+#### macOS
 
 Git can be installed in several ways, including Apple's Xcode Command Line Tools and package managers such as Homebrew.
 
-### Linux
+#### Linux
 
 Git is generally installed using the package manager provided by the Linux distribution.
 
 For example, Debian/Ubuntu use `apt`, while Fedora uses `dnf`.
 
-### The lesson
+#### The lesson
 
 Do not memorize all of those commands.
 
@@ -531,7 +531,7 @@ Instead remember:
 
 ---
 
-# Part 14 — Installation Is Not Finished Until You Verify It
+## Part 14 — Installation Is Not Finished Until You Verify It
 
 Suppose you run an installation command.
 
@@ -567,7 +567,7 @@ Verify
 
 ---
 
-# Part 15 — What If Something Goes Wrong?
+## Part 15 — What If Something Goes Wrong?
 
 Suppose you run an installation command and see an error.
 
@@ -582,25 +582,25 @@ First, read the error.
 
 Ask:
 
-### 1. What was I trying to do?
+#### 1. What was I trying to do?
 
 Example:
 
 > Install Git.
 
-### 2. What command did I run?
+#### 2. What command did I run?
 
 Write it down.
 
-### 3. What did the terminal say?
+#### 3. What did the terminal say?
 
 Read the actual message.
 
-### 4. Does the documentation mention this problem?
+#### 4. Does the documentation mention this problem?
 
 Search the official documentation first.
 
-### 5. If necessary, search the exact error message
+#### 5. If necessary, search the exact error message
 
 When searching, include useful context.
 
@@ -620,7 +620,7 @@ The exact wording can help you find the relevant explanation.
 
 ---
 
-# Part 16 — Documentation Is Not Something You Read Once
+## Part 16 — Documentation Is Not Something You Read Once
 
 Documentation is not a textbook you must memorize.
 
@@ -650,7 +650,7 @@ It is:
 
 ---
 
-# Part 17 — Your First Documentation Reading Exercise
+## Part 17 — Your First Documentation Reading Exercise
 
 Before installing anything, open the official Git installation page:
 
@@ -678,21 +678,21 @@ That is part of the exercise.
 
 ---
 
-# Part 18 — A Documentation Reading Method
+## Part 18 — A Documentation Reading Method
 
 When you open documentation, use this five-step method.
 
-## Step 1 — Identify
+### Step 1 — Identify
 
 What software or task is this documentation about?
 
-## Step 2 — Find the relevant section
+### Step 2 — Find the relevant section
 
 Don't read the entire website.
 
 Find the section related to your task.
 
-## Step 3 — Check the environment
+### Step 3 — Check the environment
 
 Does the instruction apply to:
 
@@ -701,11 +701,11 @@ Does the instruction apply to:
 - Linux?
 - your particular Linux distribution?
 
-## Step 4 — Read before running
+### Step 4 — Read before running
 
 Understand what the command is intended to do.
 
-## Step 5 — Verify
+### Step 5 — Verify
 
 After completing the instruction, find out how to confirm that it worked.
 
@@ -715,49 +715,49 @@ Remember:
 
 ---
 
-# Part 19 — What You Should NOT Do
+## Part 19 — What You Should NOT Do
 
-### Don't do this
+#### Don't do this
 
 > "Someone online said to run this command, so I'll run it."
 
-### Do this
+#### Do this
 
 > "Where did this instruction come from?"
 
 ---
 
-### Don't do this
+#### Don't do this
 
 > "The command failed, so I'll try five other commands."
 
-### Do this
+#### Do this
 
 > "What does the error say?"
 
 ---
 
-### Don't do this
+#### Don't do this
 
 > "The tutorial is three years old, but it worked for someone."
 
-### Do this
+#### Do this
 
 > "What does the current official documentation say?"
 
 ---
 
-### Don't do this
+#### Don't do this
 
 > "I don't know what this word means, so I can't continue."
 
-### Do this
+#### Do this
 
 > "I'll find out what this word means."
 
 ---
 
-# Part 20 — Your First Professional Habit
+## Part 20 — Your First Professional Habit
 
 From now on, whenever you need to learn something new, use this sequence:
 
@@ -783,7 +783,7 @@ This habit is more valuable than memorizing dozens of commands.
 
 ---
 
-# Part 21 — Preparation for the Drill
+## Part 21 — Preparation for the Drill
 
 The next file contains your practical drill.
 
@@ -815,7 +815,7 @@ That is the real skill.
 
 ---
 
-# Lesson Summary
+## Lesson Summary
 
 You now know:
 
@@ -839,31 +839,31 @@ Most importantly:
 
 ---
 
-# Mastery Check
+## Mastery Check
 
 Before moving to Lesson 03, you should be able to answer these questions in your own words.
 
-### 1. What is documentation?
+#### 1. What is documentation?
 
-### 2. Why should you look for official documentation when installing software?
+#### 2. Why should you look for official documentation when installing software?
 
-### 3. Why can't you always use the same installation command on every computer?
+#### 3. Why can't you always use the same installation command on every computer?
 
-### 4. What does this command ask Git to do?
+#### 4. What does this command ask Git to do?
 
 ```bash
 git --version
 ```
 
-### 5. What is a package manager?
+#### 5. What is a package manager?
 
-### 6. Why might a Linux computer use `apt` while another Linux computer uses `dnf`?
+#### 6. Why might a Linux computer use `apt` while another Linux computer uses `dnf`?
 
-### 7. Why should you check whether Git is already installed before installing it?
+#### 7. Why should you check whether Git is already installed before installing it?
 
-### 8. What should you do if an installation command produces an error?
+#### 8. What should you do if an installation command produces an error?
 
-### 9. What are the five steps for reading documentation?
+#### 9. What are the five steps for reading documentation?
 
 ```text
 ________________
@@ -873,13 +873,13 @@ ________________
 ________________
 ```
 
-### 10. Complete this sentence:
+#### 10. Complete this sentence:
 
 > When I don't know how to do something, I should not immediately ______________________.
 
 ---
 
-# Before Lesson 03
+## Before Lesson 03
 
 You should have Git installed and verified.
 
@@ -895,3 +895,7 @@ In Lesson 03, we will finally answer:
 ## Extended Documentation Missions
 
 For additional documentation-driven exercises that span the course, see [DOCUMENTATION-MISSIONS.md](DOCUMENTATION-MISSIONS.md).
+
+## Practical Lab
+
+For a reproducible version of the documentation exercise, use [Lab 02 — Documentation Mission](../labs/02-documentation-lab/README.md).

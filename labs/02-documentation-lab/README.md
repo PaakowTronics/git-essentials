@@ -1,5 +1,7 @@
 # Lab 02 — Documentation Mission
 
+**Lesson:** [02 — Documentation: Learning How to Figure Things Out](../../02-documentation/README.md)
+
 Choose a developer tool with official Linux installation documentation.
 
 Record:

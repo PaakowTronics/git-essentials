@@ -1,620 +1,448 @@
-# 07 — Reading Your Project’s History — Practice Drills
+# 07 — Reading Your Project's History — Practice Drills
 
 ## Drill rule
 
-**Predict → Run → Verify.**
+**Question → Evidence → Answer.**
 
-For each important operation, write down what you expect before running it. If your prediction is wrong, do not hide the mistake — investigate it.
+Do not scroll through history hoping to recognise something. Start with a question, choose the narrowest log command, and answer from the output.
 
 ## Practice setup
 
-Use a disposable repository when an exercise can discard or rewrite work. For collaboration exercises, use two local clones or a GitHub practice repository.
+Build a six-commit history:
 
-## Mission 1 — Read compact history
+```bash
+mkdir git-history-drills
+cd git-history-drills
+git init -b main
+git config user.name "Practice User"
+git config user.email "practice@example.com"
 
-### Your prediction
+printf '# Mountain Cafe\n' > README.md
+printf 'Coffee 2.50\nTea 2.00\n' > menu.txt
+printf 'Mon-Fri 08:00-17:00\n' > hours.txt
+git add README.md menu.txt hours.txt
+git commit -m "Add initial cafe files"
 
-Before running a command, write what you think Git will report or change.
+printf 'Coffee 3.00\nTea 2.00\n' > menu.txt
+git add menu.txt
+git commit -m "Raise coffee price to 3.00"
 
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+printf 'Mon-Sat 08:00-17:00\n' > hours.txt
+git add hours.txt
+git commit -m "Open on Saturdays"
+
+printf 'Cheesecake 4.50\n' >> menu.txt
+git add menu.txt
+git commit -m "Add cheesecake to menu"
+
+git mv menu.txt drinks.txt
+git commit -m "Rename menu to drinks"
+
+printf '# The Mountain Cafe\n' > README.md
+git add README.md
+git commit -m "Rename cafe in README"
 ```
 
-### Investigation questions
+Record for every mission:
 
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
+```text
+Question:
+Command:
+Evidence:
+Answer:
+```
 
-### Do the work
+---
 
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
+## Mission 1 — Read the compact history
+
+### Question
+
+What are the six commits, newest first?
+
+### Do
+
+```bash
+git log --oneline
+```
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+You should see six lines. The newest is `Rename cafe in README`.
 
-### If something goes wrong
+Answer:
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
+- Which commit is `HEAD`?
+- Which commit is oldest?
+- How many commits touched the cafe files?
 
-### Evidence to record
+### If it goes wrong
 
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
+If you see fewer than six commits, check `git status` and `git branch --show-current`. You may be on a different branch or missing a commit.
 
+---
 
-Practice **why history matters** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
+## Mission 2 — Read one commit in full
 
-Record:
+### Question
 
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+What exactly did the price change commit do?
+
+### Do
+
+```bash
+git log --oneline --grep="price"
+git show <commit-id>
 ```
 
-## Mission 2 — Read full history
-
-### Your prediction
-
-Before running a command, write what you think Git will report or change.
-
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
-```
-
-### Investigation questions
-
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
-
-### Do the work
-
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
+Use the ID from the first command.
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+`git show` should display:
 
-### If something goes wrong
+- the commit metadata;
+- the message;
+- the diff from `2.50` to `3.00`.
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
+Answer:
 
-### Evidence to record
+- What file changed?
+- What was the old value?
+- Did the commit change anything else?
 
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
+### Record
 
+Which part of the output is the message, and which part is the diff?
 
-Practice **read the full log** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
+---
 
-Record:
+## Mission 3 — Move backwards with `HEAD~`
 
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+### Question
+
+What did the repository contain two commits ago?
+
+### Do
+
+```bash
+git show --stat HEAD
+git show --stat HEAD~1
+git show --stat HEAD~2
 ```
-
-## Mission 3 — Inspect a commit
-
-### Your prediction
-
-Before running a command, write what you think Git will report or change.
-
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
-```
-
-### Investigation questions
-
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
-
-### Do the work
-
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+Each command shows a different commit. `HEAD~2` is two parents back.
 
-### If something goes wrong
+Answer:
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
+- Which commit is `HEAD~2`?
+- What files did it change?
+- Why is `HEAD~2` not necessarily "two days ago"?
 
-### Evidence to record
+---
 
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
+## Mission 4 — Read a file at an older commit
 
+### Question
 
-Practice **use compact history** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
+What did the menu contain before cheesecake was added?
 
-Record:
+### Do
 
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+```bash
+git log --oneline --follow -- drinks.txt
+git show HEAD~3:menu.txt
 ```
-
-## Mission 4 — Find a feature commit
-
-### Your prediction
-
-Before running a command, write what you think Git will report or change.
-
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
-```
-
-### Investigation questions
-
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
-
-### Do the work
-
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+The file content should show only coffee and tea, without cheesecake.
 
-### If something goes wrong
+### If it goes wrong
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
+If Git reports `pathspec ... did not exist`, the file had a different name at that commit. Check the path used before the rename:
 
-### Evidence to record
-
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
-
-
-Practice **understand commit identifiers** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
-
-Record:
-
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+```bash
+git log --follow --oneline -- drinks.txt
+git show <commit>:<old-path>
 ```
 
-## Mission 5 — Reconstruct the story
+### Record
 
-### Your prediction
+Why does `git show <commit>:<path>` not modify your working tree?
 
-Before running a command, write what you think Git will report or change.
+---
 
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+## Mission 5 — Follow a rename
+
+### Question
+
+What happened to `menu.txt`?
+
+### Do
+
+```bash
+git log --oneline -- drinks.txt
+git log --follow --oneline -- drinks.txt
 ```
-
-### Investigation questions
-
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
-
-### Do the work
-
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+Without `--follow`, the history begins at the rename. With `--follow`, it continues back through `menu.txt`.
 
-### If something goes wrong
+Answer:
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
+- Which commit renamed the file?
+- How many commits touched the file under its old name?
+- Why does Git need `--follow` here?
 
-### Evidence to record
+---
 
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
+## Mission 6 — See the actual patch
 
+### Question
 
-Practice **inspect one commit** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
+Which lines changed in the hours file, and when?
 
-Record:
+### Do
 
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+```bash
+git log -p -- hours.txt
 ```
 
-## Mission 6 — Compare message with evidence
+Then narrow it:
 
-### Your prediction
-
-Before running a command, write what you think Git will report or change.
-
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+```bash
+git log --stat -- hours.txt
 ```
-
-### Investigation questions
-
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
-
-### Do the work
-
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+You should see the addition of Saturday hours.
 
-### If something goes wrong
+Answer:
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
+- Which commit changed the hours?
+- What exactly was added?
+- Did the commit touch any other file?
 
-### Evidence to record
+---
 
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
+## Mission 7 — Filter by author and date
 
+### Question
 
-Practice **read metadata** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
+Can you find the price change by author and date instead of by message?
 
-Record:
+### Do
 
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+```bash
+git log --oneline --author="Practice"
+git log --oneline --since="1 week ago"
+git log --oneline --until="2099-01-01"
 ```
-
-## Mission 7 — History debugging
-
-### Your prediction
-
-Before running a command, write what you think Git will report or change.
-
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
-```
-
-### Investigation questions
-
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
-
-### Do the work
-
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+All commits were made by the practice identity and within the last week, so each filter should return results.
 
-### If something goes wrong
+Now try a filter that should return nothing:
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
-
-### Evidence to record
-
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
-
-
-Practice **reconstruct a story** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
-
-Record:
-
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+```bash
+git log --oneline --author="Nobody"
 ```
 
-## Mission 8 — Current versus past
+### Record
 
-### Your prediction
+What is the difference between filtering by author and filtering by committer? (You do not need to configure a separate committer to answer.)
 
-Before running a command, write what you think Git will report or change.
+---
 
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+## Mission 8 — See the shape of history
+
+### Question
+
+What does the history look like when a branch exists?
+
+### Do
+
+```bash
+git switch -c feature/tea
+printf 'Green tea 2.50\n' >> drinks.txt
+git add drinks.txt
+git commit -m "Add green tea"
+
+git switch main
+printf 'Herbal tea 2.50\n' >> drinks.txt
+git add drinks.txt
+git commit -m "Add herbal tea"
+
+git log --oneline --graph --decorate --all
 ```
-
-### Investigation questions
-
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
-
-### Do the work
-
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+The graph should show two lines of development that share a common ancestor.
 
-### If something goes wrong
+Answer:
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
+- Where did the branch start?
+- Which commit is only on `feature/tea`?
+- Which commit is only on `main`?
+- What does `--all` add to the output?
 
-### Evidence to record
+### If it goes wrong
 
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
+If the graph is a straight line, check that both commits exist and that you are passing `--all`.
 
+---
 
-Practice **history as debugging evidence** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
+## Mission 9 — Filter by message
 
-Record:
+### Question
 
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+Which commits mention tea or price?
+
+### Do
+
+```bash
+git log --oneline --all --grep="tea"
+git log --oneline -i --grep="PRICE"
 ```
-
-## Mission 9 — History question challenge
-
-### Your prediction
-
-Before running a command, write what you think Git will report or change.
-
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
-```
-
-### Investigation questions
-
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
-
-### Do the work
-
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+`--grep` searches messages, not file contents. The uppercase search needs `-i`. `--all` includes the branch commit that is not on `main`.
 
-### If something goes wrong
+Answer:
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
+- Did `--grep="tea"` find the commits that added tea to the file? Why or why not?
+- Which command would search the content instead? (Preview: Lesson 20.)
 
-### Evidence to record
+---
 
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
+## Mission 10 — Boss: investigate a change
 
+### Scenario
 
-Practice **history versus current files** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
+A customer says the coffee price changed without warning. Management asks:
 
-Record:
+1. When did it change?
+2. What was the old price?
+3. Which commit made the change?
+4. Did that commit change anything else?
+5. Was the reason recorded?
 
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+### Do
+
+Investigate using only history commands.
+
+Start broad:
+
+```bash
+git log --oneline --follow -- drinks.txt
 ```
 
-## Mission 10 — Teach-back
+Then narrow:
 
-### Your prediction
-
-Before running a command, write what you think Git will report or change.
-
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+```bash
+git log -p --follow -- drinks.txt
 ```
 
-### Investigation questions
+Inspect the suspect commit:
 
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
+```bash
+git show --stat <commit-id>
+git show <commit-id>
+```
 
-### Do the work
+Check the previous version. The file was still called `menu.txt` before the rename:
 
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
+```bash
+git show <commit-id>~1:menu.txt
+```
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+Your answer should cite:
 
-### If something goes wrong
+- the commit ID;
+- the commit message;
+- the before and after values;
+- any other files in the commit;
+- whether the message explained why.
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
+### If it goes wrong
 
-### Evidence to record
+If the price change is not visible in the current file history, check whether the file was renamed and use `--follow`.
 
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
+---
 
+## Break-it exercise
 
-Practice **do not blindly trust commit messages** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
+1. In a disposable repository, make five commits with messages such as `update`, `fix`, `changes`, `stuff`, and `final`.
+2. Try to find the commit that changed a specific value using only `--grep`.
+3. Explain why the investigation fails.
+4. Rewrite the messages in a new repository and repeat the search.
 
-Record:
+Do not rewrite shared history for this exercise. Build a new repository instead.
 
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
-```
+---
 
-## Mission 11 — Boss: become the project historian
+## Troubleshooting drill
 
-### Your prediction
+For each question, choose the narrowest command:
 
-Before running a command, write what you think Git will report or change.
+| Question | Your command |
+|---|---|
+| What changed in the last commit? | |
+| What did this file look like three commits ago? | |
+| Which commits touched this file? | |
+| Which commits mention "login"? | |
+| What changed on this branch but not on main? | |
+| Which commit introduced this line? | |
+| What does the whole graph look like? | |
 
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
-```
+Write the command and the reason before running it.
 
-### Investigation questions
+---
 
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
+## Independent challenge
 
-### Do the work
+Without a recipe:
 
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
+1. Build a history with at least six commits and one renamed file.
+2. Answer these questions using only Git commands:
+   - What is the oldest commit?
+   - Which commit renamed the file?
+   - What did the file contain before the rename?
+   - Which commits mention a specific word in their message?
+   - Which commit changed a specific value?
+3. Present the evidence for each answer: commit ID, command, and relevant output.
 
-### Verify
-
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
-
-### If something goes wrong
-
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
-
-### Evidence to record
-
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
-
-
-This is the larger challenge for this section. Build a realistic situation around **Do not blindly trust commit messages**.
-
-Before acting, write:
-
-```text
-Goal:
-Current state:
-Prediction:
-Risk:
-Verification:
-```
-
-Then perform the work and compare the actual result with your prediction. Explain any difference.
-
-## Break-It Exercise
-
-Intentionally create a safe, recoverable problem related to **Reading Your Project’s History**. Do this only in a disposable repository.
-
-Do not immediately fix it. First inspect the state and write a recovery plan. Then recover and verify.
-
-The exercise is successful only if you can explain what happened and why the recovery worked.
-
-## Troubleshooting Drill
-
-Imagine Git gives you an error you do not recognise. You are not allowed to ask someone for the command.
-
-1. Read the entire message.
-2. Identify the current directory and repository state.
-3. Decide whether the problem is location, syntax, state, permission, authentication, conflict, or something else.
-4. Use `git <command> --help` or official documentation where appropriate.
-5. Make the smallest safe correction.
-6. Verify.
-
-## Independent Challenge
-
-Complete a task involving **Reading Your Project’s History** without looking at a previous command sequence. You may consult official documentation. Your final answer should explain the decisions, not merely list commands.
+---
 
 ## Reflection
 
-Answer in writing:
+1. Why is `git log` newest-first by default?
+2. When is `--oneline` enough, and when do you need `-p`?
+3. Why does `--follow` matter for renamed files?
+4. What is the difference between searching messages and searching content?
+5. Why is a commit message part of the evidence, not decoration?
+6. What does `--all` change about the history you see?
 
-1. What problem does this Git feature solve?
-2. What is the most common mistake a beginner could make here?
-3. What information should you inspect before using it?
-4. What could go wrong?
-5. How would you verify success?
-6. If you forgot the syntax tomorrow, where would you look?
+---
 
 ## Mastery check
 
-- [ ] I can explain and demonstrate **git log**.
-- [ ] I can explain and demonstrate **compact history**.
-- [ ] I can explain and demonstrate **commit identifiers**.
-- [ ] I can explain and demonstrate **authors and dates**.
-- [ ] I can explain and demonstrate **git show**.
-- [ ] I can explain and demonstrate **history as a story**.
-- [ ] I can explain and demonstrate **history during debugging**.
-
-> **Final question: If I forget the command tomorrow, do I know how to figure out what I need to do?**
+- [ ] I read both the full log and the compact log.
+- [ ] I explained `HEAD`, `HEAD~1`, and a short commit ID.
+- [ ] I inspected a commit's metadata, message, and diff.
+- [ ] I found the history of one file.
+- [ ] I followed a file across a rename.
+- [ ] I viewed a file as it existed at an older commit.
+- [ ] I filtered by message, author, and date.
+- [ ] I drew a branch graph with `--graph --all`.
+- [ ] I investigated a real change and proved the before and after state.

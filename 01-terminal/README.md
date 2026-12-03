@@ -18,7 +18,7 @@ The goal is to understand **what each command does and why you are using it**.
 
 ---
 
-# Part 1 — What Is the Terminal?
+## Part 1 — What Is the Terminal?
 
 A terminal is a way of communicating with your computer by typing instructions.
 
@@ -42,7 +42,7 @@ The computer interprets that instruction by creating a folder with the name my-f
 
 ---
 
-# Part 2 — What Is a Shell?
+## Part 2 — What Is a Shell?
 
 You will often hear the word **shell**.
 
@@ -72,7 +72,7 @@ You see the result
 
 ---
 
-# Part 3 — Open Your Terminal
+## Part 3 — Open Your Terminal
 
 Open your terminal.
 
@@ -96,7 +96,7 @@ Different operating systems and terminal programs can display slightly different
 
 ---
 
-# Part 4 — What Are You Looking At?
+## Part 4 — What Are You Looking At?
 
 When you open a terminal, you will normally see some text followed by a cursor.
 
@@ -129,7 +129,7 @@ You will type a command and press **Enter**.
 
 ---
 
-# Part 5 — Your First Command: `pwd`
+## Part 5 — Your First Command: `pwd`
 
 Let's find out where we are or which folder you (the terminal) are in.
 
@@ -157,7 +157,7 @@ Your result will probably be different.
 
 That's okay.
 
-## What does `pwd` mean?
+### What does `pwd` mean?
 
 It means:
 
@@ -173,7 +173,7 @@ The computer is telling you which folder the terminal is currently working insid
 
 ---
 
-# Part 6 — What Is a Directory?
+## Part 6 — What Is a Directory?
 
 You will see the word **directory** frequently when learning Git and Linux.
 
@@ -195,7 +195,7 @@ They mean:
 
 ---
 
-# Part 7 — Your First Folder
+## Part 7 — Your First Folder
 
 We are going to create a practice area.
 
@@ -217,7 +217,7 @@ The command for creating a folder is:
 mkdir git-essentials-terminal-lab
 ```
 
-## What does `mkdir` mean?
+### What does `mkdir` mean?
 
 It means:
 
@@ -243,7 +243,7 @@ git-essentials-terminal-lab
 
 ---
 
-# Part 8 — What Does `ls` Do?
+## Part 8 — What Does `ls` Do?
 
 The command:
 
@@ -276,7 +276,7 @@ It does not move you anywhere.
 
 It simply shows you what is there.
 
-### Remember
+#### Remember
 
 ```text
 pwd → Where am I?
@@ -287,7 +287,7 @@ These two commands will become extremely useful.
 
 ---
 
-# Part 9 — Entering a Folder With `cd`
+## Part 9 — Entering a Folder With `cd`
 
 We created:
 
@@ -303,7 +303,7 @@ The command is:
 cd git-essentials-terminal-lab
 ```
 
-## What does `cd` mean?
+### What does `cd` mean?
 
 It means:
 
@@ -341,7 +341,7 @@ The folder is currently empty.
 
 ---
 
-# Part 10 — Going Back Up With `cd ..`
+## Part 10 — Going Back Up With `cd ..`
 
 Now suppose you are inside:
 
@@ -381,7 +381,7 @@ as:
 
 ---
 
-# Part 11 — Do Not Guess Where You Are
+## Part 11 — Do Not Guess Where You Are
 
 This is an important habit.
 
@@ -413,7 +413,7 @@ This habit will become extremely important when working with Git repositories.
 
 ---
 
-# Part 12 — Create Several Folders
+## Part 12 — Create Several Folders
 
 Now we are going to create folders inside our lab.
 
@@ -473,7 +473,7 @@ git-essentials-terminal-lab/projects
 
 ---
 
-# Part 13 — Create a Folder Inside Another Folder
+## Part 13 — Create a Folder Inside Another Folder
 
 While inside `projects`, create:
 
@@ -523,7 +523,7 @@ git-essentials-terminal-lab/
 
 ---
 
-# Part 14 — Create Another Folder
+## Part 14 — Create Another Folder
 
 Go back to the lab folder:
 
@@ -576,7 +576,7 @@ git-essentials-terminal-lab/
 
 ---
 
-# Part 15 — Creating a File
+## Part 15 — Creating a File
 
 So far we have created folders.
 
@@ -629,7 +629,7 @@ touch → create an empty file
 
 ---
 
-# Part 16 — Understanding Files and Folders
+## Part 16 — Understanding Files and Folders
 
 At this point you have created:
 
@@ -664,7 +664,7 @@ It indicates that this is a text file.
 
 ---
 
-# Part 17 — Renaming Something
+## Part 17 — Renaming Something
 
 You also need to know how to rename things.
 
@@ -718,7 +718,7 @@ can rename an item.
 
 ---
 
-# Part 18 — Moving a File
+## Part 18 — Moving a File
 
 `mv` can also move a file into another folder.
 
@@ -774,7 +774,7 @@ lesson-1.txt
 
 ---
 
-# Part 19 — Copying a File
+## Part 19 — Copying a File
 
 Sometimes you don't want to move something.
 
@@ -825,7 +825,7 @@ There are now two files.
 
 ---
 
-# Part 20 — Removing a File
+## Part 20 — Removing a File
 
 Be careful with this command.
 
@@ -851,7 +851,7 @@ ls
 
 The copy should be gone.
 
-### Important
+#### Important
 
 Unlike a graphical file manager, terminal deletion can be much less forgiving.
 
@@ -872,7 +872,7 @@ ls
 
 ---
 
-# Part 21 — Removing an Empty Folder
+## Part 21 — Removing an Empty Folder
 
 Suppose you have an empty folder called:
 
@@ -902,7 +902,7 @@ unless the lesson specifically teaches them.
 
 ---
 
-# Part 22 — Going Home
+## Part 22 — Going Home
 
 There is another useful command:
 
@@ -928,13 +928,13 @@ Just remember that it is a convenient way to return home.
 
 ---
 
-# Part 23 — Absolute and Relative Paths
+## Part 23 — Absolute and Relative Paths
 
 Now we can introduce an important idea.
 
 There are two common ways to describe where something is.
 
-## Absolute path
+### Absolute path
 
 An absolute path gives the complete location.
 
@@ -952,7 +952,7 @@ or on Git Bash:
 
 It tells you the complete route from the filesystem's starting point.
 
-## Relative path
+### Relative path
 
 A relative path describes a location based on **where you are now**.
 
@@ -974,7 +974,7 @@ This is why your current location matters.
 
 ---
 
-# Part 24 — The Most Important Mental Model
+## Part 24 — The Most Important Mental Model
 
 The terminal always has a current location.
 
@@ -1025,7 +1025,7 @@ This is the foundation of terminal navigation.
 
 ---
 
-# Part 25 — Hidden Files
+## Part 25 — Hidden Files
 
 You already learned:
 
@@ -1069,7 +1069,7 @@ We will learn exactly what it does in a later lesson.
 
 ---
 
-# Part 26 — Practice: Build This Yourself
+## Part 26 — Practice: Build This Yourself
 
 Now stop following commands one by one.
 
@@ -1091,7 +1091,7 @@ docs/setup.txt
 src/app/main.txt
 ```
 
-### Important
+#### Important
 
 Do not copy a command sequence from the lesson.
 
@@ -1116,5 +1116,11 @@ The goal is not:
 The goal is:
 
 > **“I understand what I'm doing in the terminal, and I can figure out what to do next.”**
+
+---
+
+## Practical Lab
+
+If you want a reproducible version of this exercise, use [Lab 01 — Terminal Navigation](../labs/01-terminal-lab/README.md).
 
 > **Now, proceed with the practice drill**

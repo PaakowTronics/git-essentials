@@ -1,1283 +1,487 @@
-# 07 — Reading Your Project’s History
+# 07 — Reading Your Project's History
 
-## Mission
+## The problem
 
-Learn to use history as evidence rather than merely looking at a list of commits.
+History is evidence, not nostalgia.
 
-## Learning outcomes
+A repository's commits answer practical questions:
 
-- git log
-- compact history
-- commit identifiers
-- authors and dates
-- git show
-- history as a story
-- history during debugging
+- When did this behaviour change?
+- Who changed it, and what did they say about it?
+- What else changed in the same commit?
+- Which commit introduced this file?
+- What did the file look like before the change?
 
-## The mental model
+This lesson teaches you to investigate those questions with `git log` and `git show` instead of guessing.
 
-Before learning the commands for **Reading Your Project’s History**, understand the problem they solve. Git operations are safest when you can describe the current state and the desired state in ordinary language first.
+## Before you start
 
-### The core loop
+From Lessons 05 and 06:
 
-#### Why this matters
+- how to read `git status`;
+- how to stage and commit deliberately;
+- how to write a useful commit message;
+- what `HEAD` means: the commit your current branch points to.
 
-History is evidence. Use it to answer questions about how the project reached its current state.
+---
 
-In this section, treat **The core loop** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
+## A commit is a labelled snapshot
 
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **the core loop**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+A commit is a labelled snapshot with a parent.
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+A ─── B ─── C ─── D
+                    ▲
+                   HEAD
 ```
 
-#### What beginners often get wrong
+Each commit stores:
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+- a unique ID;
+- the complete project snapshot;
+- the parent commit ID;
+- the author and date;
+- the commit message.
 
-#### Verification checklist
+The history is the chain of parents. `git log` walks that chain backwards from `HEAD`.
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+> **`git log` answers: what happened before this point?**
 
+---
+
+## Read the default log
+
+Create a practice history:
+
+```bash
+mkdir git-history-lab
+cd git-history-lab
+git init -b main
+printf '# Mountain Cafe\n' > README.md
+printf 'Coffee 2.50\nTea 2.00\n' > menu.txt
+printf 'Mon-Fri 08:00-17:00\n' > hours.txt
+git add README.md menu.txt hours.txt
+git commit -m "Add initial cafe files"
+
+printf 'Coffee 3.00\nTea 2.00\n' > menu.txt
+git add menu.txt
+git commit -m "Raise coffee price to 3.00"
+
+printf 'Mon-Sat 08:00-17:00\n' > hours.txt
+git add hours.txt
+git commit -m "Open on Saturdays"
+
+printf 'Cheesecake 4.50\n' >> menu.txt
+git add menu.txt
+git commit -m "Add cheesecake to menu"
+```
+
+If Git asks for an identity, set it locally:
+
+```bash
+git config user.name "Practice User"
+git config user.email "practice@example.com"
+```
+
+Run:
+
+```bash
+git log
+```
+
+You will see one block per commit:
 
 ```text
-UNDERSTAND
-   ↓
-INSPECT
-   ↓
-PREDICT
-   ↓
-ACT
-   ↓
-VERIFY
+commit 4f2c1a9b7d3e5f60718293a4b5c6d7e8f9012345 (HEAD -> main)
+Author: Practice User <practice@example.com>
+Date:   Mon Nov 30 10:00:00 2026 +0000
+
+    Add cheesecake to menu
+
+commit 9a8b7c6d5e4f30211f2e3d4c5b6a798807162534
+Author: Practice User <practice@example.com>
+Date:   Mon Nov 30 09:55:00 2026 +0000
+
+    Open on Saturdays
 ```
 
-If the result is not what you expected:
+The full ID is 40 hexadecimal characters. Yours will be different.
+
+### What to notice
+
+- The newest commit is first.
+- `HEAD -> main` shows where the current branch points.
+- The message is what you wrote.
+- The author and date are stored in the commit.
+
+---
+
+## Compact history
+
+The default log is verbose. For daily use:
+
+```bash
+git log --oneline
+```
 
 ```text
-STOP → INSPECT → UNDERSTAND → RECOVER → VERIFY
+4f2c1a9 Add cheesecake to menu
+9a8b7c6 Open on Saturdays
+2d1e0f4 Raise coffee price to 3.00
+7c6b5a4 Add initial cafe files
 ```
 
-## Before you begin
+`--oneline` shows:
 
-### What you should already know
+- abbreviated commit ID;
+- subject line.
 
-#### Why this matters
+Useful additions:
 
-History is evidence. Use it to answer questions about how the project reached its current state.
+```bash
+git log --oneline -3
+git log --oneline --stat
+git log --oneline -p
+```
 
-In this section, treat **What you should already know** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
+| Option | Shows |
+|---|---|
+| `-3` | only the three newest commits |
+| `--stat` | files changed and line counts |
+| `-p` | the actual patch |
 
-#### Step-by-step thinking
+Start with `--oneline`. Add detail only when the question requires it.
 
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
+---
 
-#### Example situation
+## Anatomy of a commit
 
-Imagine a teammate asks you to deal with a problem involving **what you should already know**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
+Inspect the newest commit:
 
-A useful written plan is:
+```bash
+git show HEAD
+```
+
+`HEAD` means "the commit I am currently on".
+
+The output has two parts:
+
+1. commit metadata and message;
+2. the diff from the parent.
+
+To see only the metadata and changed files:
+
+```bash
+git show --stat HEAD
+```
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+commit 4f2c1a9...
+Author: Practice User <practice@example.com>
+Date:   ...
+
+    Add cheesecake to menu
+
+ menu.txt | 1 +
+ 1 file changed, 1 insertion(+)
 ```
 
-#### What beginners often get wrong
+To inspect an older commit, use its ID or a relative reference:
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+```bash
+git show HEAD~1
+git show HEAD~2
+```
 
-#### Verification checklist
+---
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+## Referring to commits
 
+| Reference | Meaning |
+|---|---|
+| `HEAD` | current commit |
+| `HEAD~1` | first parent of `HEAD` |
+| `HEAD~2` | first parent of `HEAD~1` |
+| `HEAD^` | same as `HEAD~1` for ordinary commits |
+| `4f2c1a9` | abbreviated commit ID |
+| `main` | the commit the branch currently points to |
 
-- Lesson 06: how commits are created and verified.
+`~` counts generations along the first-parent line. `^` selects a parent; for ordinary commits there is only one. Merges make the difference matter (Lesson 11).
 
-## Detailed teaching guide
+### Short IDs
 
-### 1. Why history matters
+Git accepts the shortest unambiguous prefix:
 
-#### Why this matters
+```bash
+git show 4f2c1a9
+```
 
-History is evidence. Use it to answer questions about how the project reached its current state.
+In a large repository, a very short prefix may be ambiguous. Git will tell you and ask for more characters. Copy the ID from `git log --oneline` when in doubt.
 
-In this section, treat **1. Why history matters** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **1. why history matters**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+### A commit is not a branch
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+main ──▶ D
+HEAD ──▶ D
 ```
 
-#### What beginners often get wrong
+`main` is a pointer to `D`. `HEAD` points to `main`. Moving the branch moves what `HEAD` sees. The commits themselves do not change.
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+---
 
-#### Verification checklist
+## History of one file
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+To see commits that touched a file:
 
+```bash
+git log --oneline -- menu.txt
+```
 
-History lets you investigate how a project arrived at its current state. It can answer questions about changes, authorship, timing, and intent.
+The `--` separates commit options from the path. Without it, Git may interpret a filename as a branch name.
 
-### 2. Read the full log
+To follow a file across renames:
 
-#### Why this matters
+```bash
+git log --follow --oneline -- menu.txt
+```
 
-History is evidence. Use it to answer questions about how the project reached its current state.
+The practice history above has no rename yet, so `--follow` shows the same commits. The drills add one so you can see the difference.
 
-In this section, treat **2. Read the full log** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
+To see the actual changes to that file:
 
-#### Step-by-step thinking
+```bash
+git log -p -- menu.txt
+```
 
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
+This is how you answer:
 
-#### Example situation
+> When did the coffee price change, and what did the commit claim?
 
-Imagine a teammate asks you to deal with a problem involving **2. read the full log**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
+### See a file at an older commit
 
-A useful written plan is:
+```bash
+git show HEAD~2:menu.txt
+```
+
+This prints the file content at that commit. It does not change your working tree.
+
+---
+
+## Filter history by meaning
+
+### By message
+
+```bash
+git log --oneline --grep="price"
+```
+
+`--grep` searches commit messages, not file contents. Add `-i` for case-insensitive matching:
+
+```bash
+git log --oneline -i --grep="coffee"
+```
+
+### By author
+
+```bash
+git log --oneline --author="Practice"
+```
+
+### By date
+
+```bash
+git log --oneline --since="2 weeks ago"
+git log --oneline --until="2026-11-01"
+```
+
+### Oldest first
+
+```bash
+git log --oneline --reverse
+```
+
+### Custom format
+
+```bash
+git log --format="%h %ad %s" --date=short
+```
+
+| Placeholder | Meaning |
+|---|---|
+| `%h` | short commit ID |
+| `%an` | author name |
+| `%ad` | author date |
+| `%s` | subject |
+
+Filtering is only as good as the messages. A history full of `update` cannot be searched by meaning.
+
+---
+
+## See the shape of history
+
+```bash
+git log --oneline --graph --decorate --all
+```
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+* 4f2c1a9 (HEAD -> main) Add cheesecake to menu
+* 9a8b7c6 Open on Saturdays
+* 2d1e0f4 Raise coffee price to 3.00
+* 7c6b5a4 Add initial cafe files
 ```
 
-#### What beginners often get wrong
+- `--graph` draws the parent relationships.
+- `--decorate` shows branch and tag names.
+- `--all` includes every ref, not just the current branch.
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+This becomes essential once branches exist (Lesson 10). For now, notice that the history is a line: each commit has one parent.
 
-#### Verification checklist
+---
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+## Investigate a real question
 
+Suppose a customer says the coffee price changed without warning.
 
-`git log` contains more metadata than the compact view. Read it slowly: author, date, commit identifier, message, and the relationship to earlier history.
+Start broad:
 
-### 3. Use compact history
+```bash
+git log --oneline -- menu.txt
+```
 
-#### Why this matters
-
-History is evidence. Use it to answer questions about how the project reached its current state.
-
-In this section, treat **3. Use compact history** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **3. use compact history**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+Find a suspicious commit. In this four-commit history, the price change is `HEAD~2`:
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+2d1e0f4 Raise coffee price to 3.00
 ```
 
-#### What beginners often get wrong
+Inspect it:
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+```bash
+git show HEAD~2
+```
 
-#### Verification checklist
+Ask:
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+1. What exactly changed?
+2. Did the message explain why?
+3. Was anything else changed in the same commit?
+4. What did the file look like before?
 
+Check the previous version:
 
-`git log --oneline` is a useful table of contents. It gives you a quick sequence of commit identifiers and messages before you inspect individual commits.
+```bash
+git show HEAD~3:menu.txt
+```
 
-### 4. Understand commit identifiers
-
-#### Why this matters
-
-History is evidence. Use it to answer questions about how the project reached its current state.
-
-In this section, treat **4. Understand commit identifiers** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **4. understand commit identifiers**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+Now you have evidence:
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+Before: Coffee 2.50
+After:  Coffee 3.00
+Commit: Raise coffee price to 3.00
 ```
 
-#### What beginners often get wrong
+That is a history investigation. No guessing, no blame, no memory required.
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+---
 
-#### Verification checklist
+## Commands worth remembering
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+| Command | What it does |
+|---|---|
+| `git log` | full history, newest first |
+| `git log --oneline` | compact history |
+| `git log --oneline -3` | three newest commits |
+| `git log --stat` | files changed per commit |
+| `git log -p` | patches per commit |
+| `git log --oneline -- menu.txt` | history of one path |
+| `git log --follow --oneline -- menu.txt` | history across renames |
+| `git log --grep="text"` | search commit messages |
+| `git log --author="name"` | filter by author |
+| `git log --since="2 weeks ago"` | filter by date |
+| `git log --oneline --reverse` | oldest first |
+| `git log --oneline --graph --decorate --all` | graph of all refs |
+| `git show <commit>` | metadata, message, and diff |
+| `git show --stat <commit>` | metadata and changed files |
+| `git show <commit>:<path>` | file content at that commit |
 
+---
 
-Commit identifiers distinguish recorded commits. Short identifiers are convenient displays; Git uses the underlying identifier to identify a precise commit.
+## Where people get stuck
 
-### 5. Inspect one commit
+### "`git log` shows all branches"
 
-#### Why this matters
+By default it shows the current branch's history. Add `--all` to include other refs.
 
-History is evidence. Use it to answer questions about how the project reached its current state.
+### "`--grep` searches file contents"
 
-In this section, treat **5. Inspect one commit** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
+No. It searches commit messages. Searching changes in content is a different tool (Lesson 20).
 
-#### Step-by-step thinking
+### "`HEAD~1` means yesterday"
 
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
+No. It means one parent commit back, regardless of time.
 
-#### Example situation
+### "A short commit ID is always unique"
 
-Imagine a teammate asks you to deal with a problem involving **5. inspect one commit**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
+Usually, but not guaranteed in a large repository. Git will complain if the prefix is ambiguous.
 
-A useful written plan is:
+### "`git log -- file` and `git log file` mean the same thing"
 
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
+Use `--`. Without it, Git may treat the word as a branch or revision.
 
-#### What beginners often get wrong
+### "History is only useful for blame"
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+History is evidence for debugging, review, release notes, and recovery. The goal is to answer questions, not to assign fault.
 
-#### Verification checklist
+### "A commit message does not matter once the code is written"
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+It is the only explanation stored with the snapshot. A vague message makes every future investigation slower.
 
+---
 
-`git show <commit>` lets you inspect a commit and its changes. Use it when history tells you a commit may be relevant and you need evidence about what it actually changed.
+## When it looks wrong
 
-### 6. Read metadata
+| Symptom | First check | Likely cause |
+|---|---|---|
+| `git log` shows fewer commits than expected | `git branch --show-current`, `git log --all --oneline` | you are on a different branch |
+| A file's history stops at a rename | `git log --follow -- <file>` | Git does not follow renames without `--follow` |
+| `--grep` finds nothing | `git log --oneline -i --grep="text"` | case, or the text is not in a message |
+| A commit ID is unknown | `git log --oneline --all` | wrong branch or mistyped prefix |
+| `git show <file>` does nothing useful | `git show HEAD:<file>` | `git show` expects a commit unless told otherwise |
+| Dates look wrong | `git log --format="%h %ad %s" --date=iso` | time zone or author date confusion |
 
-#### Why this matters
+---
 
-History is evidence. Use it to answer questions about how the project reached its current state.
+## What you should be able to say
 
-In this section, treat **6. Read metadata** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
+- what a commit stores;
+- how `HEAD`, `HEAD~1`, and a commit ID refer to a commit;
+- the difference between `git log`, `git show`, and `git log -p`;
+- how to find the history of one file;
+- why `--` matters before a path;
+- how to filter by message, author, and date;
+- why `--graph --all` matters once branches exist;
+- how to prove when and why a value changed.
 
-#### Step-by-step thinking
+---
 
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
+## Check yourself
 
-#### Example situation
+- [ ] I can read `git log` and `git log --oneline`.
+- [ ] I can explain `HEAD`, `HEAD~1`, and a short commit ID.
+- [ ] I can inspect a commit with `git show`.
+- [ ] I can find the history of one file, including across a rename.
+- [ ] I can search commit messages with `--grep`.
+- [ ] I can filter by author and date.
+- [ ] I can view a file as it existed at an older commit.
+- [ ] I can investigate a change and prove the before and after state.
 
-Imagine a teammate asks you to deal with a problem involving **6. read metadata**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
+---
 
-A useful written plan is:
+## Practical Lab
 
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
+For a reproducible history-investigation exercise, use [Lab 04 — History Investigation](../labs/04-history-lab/README.md).
 
-#### What beginners often get wrong
+## Next
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Author, date, message, and identifier provide context. None of them alone proves that a change is correct; combine history with actual diff and testing evidence.
-
-### 7. Reconstruct a story
-
-#### Why this matters
-
-History is evidence. Use it to answer questions about how the project reached its current state.
-
-In this section, treat **7. Reconstruct a story** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **7. reconstruct a story**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Read commits as a development sequence. Good commit messages make the story easier to understand, but the actual changes remain the strongest evidence.
-
-### 8. History as debugging evidence
-
-#### Why this matters
-
-History is evidence. Use it to answer questions about how the project reached its current state.
-
-In this section, treat **8. History as debugging evidence** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **8. history as debugging evidence**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-When a feature worked before and is broken now, narrow the investigation using recent commits, affected files, and diffs. History helps you find candidate changes; it does not automatically diagnose the bug.
-
-### 9. History versus current files
-
-#### Why this matters
-
-History is evidence. Use it to answer questions about how the project reached its current state.
-
-In this section, treat **9. History versus current files** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **9. history versus current files**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-The current working tree is today's state. A historical commit is an earlier recorded state. Inspecting the past does not mean you are changing the present.
-
-### 10. Do not blindly trust commit messages
-
-#### Why this matters
-
-History is evidence. Use it to answer questions about how the project reached its current state.
-
-In this section, treat **10. Do not blindly trust commit messages** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **10. do not blindly trust commit messages**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-A commit message is a human description. Verify its claim against the actual changes with `git show` or a diff.
-
-## Command reference
-
-### `git log`
-
-#### Why this matters
-
-History is evidence. Use it to answer questions about how the project reached its current state.
-
-In this section, treat **`git log`** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **`git log`**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Shows commit history.
-
-### `git log --oneline`
-
-#### Why this matters
-
-History is evidence. Use it to answer questions about how the project reached its current state.
-
-In this section, treat **`git log --oneline`** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **`git log --oneline`**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Shows a compact commit history.
-
-### `git show <commit>`
-
-#### Why this matters
-
-History is evidence. Use it to answer questions about how the project reached its current state.
-
-In this section, treat **`git show <commit>`** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **`git show <commit>`**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Inspects a commit and its associated changes.
-
-## Common mistakes and troubleshooting
-
-### Running commands in the wrong folder
-
-#### Why this matters
-
-History is evidence. Use it to answer questions about how the project reached its current state.
-
-In this section, treat **Running commands in the wrong folder** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **running commands in the wrong folder**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Use `pwd`, `ls`, and `git status` before changing repository configuration.
-
-### Acting before checking state
-
-#### Why this matters
-
-History is evidence. Use it to answer questions about how the project reached its current state.
-
-In this section, treat **Acting before checking state** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **acting before checking state**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Stop and inspect status. Git usually gives you enough information to decide the next step.
-
-### Copying a command without understanding it
-
-#### Why this matters
-
-History is evidence. Use it to answer questions about how the project reached its current state.
-
-In this section, treat **Copying a command without understanding it** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **copying a command without understanding it**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Use the documentation habit from Lesson 02. Understand what the command changes and how to verify it.
-
-### Assuming success means correctness
-
-#### Why this matters
-
-History is evidence. Use it to answer questions about how the project reached its current state.
-
-In this section, treat **Assuming success means correctness** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **assuming success means correctness**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-A command can succeed while the project remains logically wrong. Test and inspect the result.
-
-### Using a destructive operation casually
-
-#### Why this matters
-
-History is evidence. Use it to answer questions about how the project reached its current state.
-
-In this section, treat **Using a destructive operation casually** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **using a destructive operation casually**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Preserve important work and understand what will be discarded or rewritten before running it.
-
-### Forgetting the current branch
-
-#### Why this matters
-
-History is evidence. Use it to answer questions about how the project reached its current state.
-
-In this section, treat **Forgetting the current branch** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **forgetting the current branch**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Run `git branch` or `git status` before branch-sensitive operations.
-
-### Ignoring Git output
-
-#### Why this matters
-
-History is evidence. Use it to answer questions about how the project reached its current state.
-
-In this section, treat **Ignoring Git output** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **ignoring git output**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Git often tells you exactly what happened or what it expects next. Read the complete message.
-
-## What you should be able to explain
-
-- [ ] I can explain **git log** in my own words.
-- [ ] I can explain **compact history** in my own words.
-- [ ] I can explain **commit identifiers** in my own words.
-- [ ] I can explain **authors and dates** in my own words.
-- [ ] I can explain **git show** in my own words.
-- [ ] I can explain **history as a story** in my own words.
-- [ ] I can explain **history during debugging** in my own words.
-
-## Mastery checkpoint
-
-You should be able to complete the reading your project’s history practice drills without being given a command-by-command recipe. If you forget a command, use documentation and your understanding of repository state to find it.
-
-## Learning a command instead of memorising a command
-
-For every new command, answer these questions:
-
-1. **What problem does it solve?**
-2. **What repository state should I be in before using it?**
-3. **What does it change?**
-4. **What does it not change?**
-5. **What could go wrong?**
-6. **How can I undo or recover if necessary?**
-7. **How do I verify the result?**
-
-If you cannot answer these questions, you are not ready to use an advanced option blindly. Look it up.
-
-## Documentation habit
-
-The course intentionally does not require you to remember every option. When you forget syntax:
-
-```text
-Remember the goal
-      ↓
-Inspect the state
-      ↓
-Search official documentation
-      ↓
-Read the relevant example/options
-      ↓
-Understand before executing
-      ↓
-Run the smallest safe operation
-      ↓
-Verify
-```
-
-## Prediction drill
-
-Choose one operation from this lesson. Before running it, write:
-
-```text
-I am currently: __________________________
-I want: __________________________________
-I think Git will: ________________________
-If I am wrong, I will first: ______________
-I will verify by: _________________________
-```
-
-Then perform the operation and compare the actual result with the prediction. A wrong prediction is not a failure; it is evidence that your mental model needs improvement.
-
-## Break-it principle
-
-Practice difficult Git operations in a disposable repository. A safe practice environment lets you experience errors, conflicts, recovery, and history changes without risking important work.
-
-Never turn a practice exercise into an experiment on an important production repository.
-
-## Mastery interview
-
-Explain this lesson to someone who has never used Git. Do not begin with commands. Begin with the problem Git is solving. Then explain the mental model, the normal workflow, the common mistake, and the verification step.
-
-If you can explain the concept clearly without relying on command names, you understand it better than if you can merely type the command.
+Lesson 08 turns history inspection into comparison: reading diffs, comparing commits and branches, and finding exactly which lines changed.

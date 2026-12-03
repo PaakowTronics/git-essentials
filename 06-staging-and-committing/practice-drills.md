@@ -4,669 +4,536 @@
 
 **Predict → Run → Verify.**
 
-For each important operation, write down what you expect before running it. If your prediction is wrong, do not hide the mistake — investigate it.
+Before each commit, answer:
+
+> What exactly will this commit contain?
+
+If you cannot answer, run `git diff --staged` before committing.
 
 ## Practice setup
 
-Use a disposable repository when an exercise can discard or rewrite work. For collaboration exercises, use two local clones or a GitHub practice repository.
+Create a disposable repository with a small history:
 
-## Mission 1 — Stage one file
-
-### Your prediction
-
-Before running a command, write what you think Git will report or change.
-
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+```bash
+mkdir git-commit-drills
+cd git-commit-drills
+git init -b main
+printf '# Mountain Cafe\n' > README.md
+printf 'Coffee 2.50\nTea 2.00\n' > menu.txt
+printf 'Mon-Fri 08:00-17:00\n' > hours.txt
+git add README.md menu.txt hours.txt
+git commit -m "Add initial cafe files"
 ```
 
-### Investigation questions
+If Git asks for an identity, set it locally:
 
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
+```bash
+git config user.name "Practice User"
+git config user.email "practice@example.com"
+```
 
-### Do the work
-
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
-
-### Verify
-
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
-
-### If something goes wrong
-
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
-
-### Evidence to record
-
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
-
-
-Practice **why staging exists** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
-
-Record:
+Record for every mission:
 
 ```text
 What I wanted:
 What I expected:
-What happened:
+What I saw:
 What I verified:
 What I learned:
 ```
 
-## Mission 2 — Stage only related changes
+---
 
-### Your prediction
+## Mission 1 — Stage one change, leave the rest
 
-Before running a command, write what you think Git will report or change.
+### Setup
 
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+```bash
+printf 'Coffee 3.00\nTea 2.00\n' > menu.txt
+printf 'Mon-Sat 08:00-17:00\n' > hours.txt
 ```
 
-### Investigation questions
+### Predict
 
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
+You stage only `menu.txt`. Will `hours.txt` be in the next commit? What will `git diff --staged` show?
 
-### Do the work
+### Do
 
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
+```bash
+git add menu.txt
+git diff --staged
+git status --short
+```
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+`git diff --staged` shows only the coffee price.
 
-### If something goes wrong
-
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
-
-### Evidence to record
-
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
-
-
-Practice **working tree, staging area, and commit** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
-
-Record:
+`git status --short` shows:
 
 ```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+M  menu.txt
+ M hours.txt
 ```
 
-## Mission 3 — Inspect staged state
+### If it goes wrong
 
-### Your prediction
+If `hours.txt` appears in the staged diff, unstage it:
 
-Before running a command, write what you think Git will report or change.
-
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+```bash
+git restore --staged hours.txt
 ```
 
-### Investigation questions
+Then check again.
 
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
+### Record
 
-### Do the work
+Which command proves what the commit will contain?
 
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
+---
+
+## Mission 2 — Commit and prove the contents
+
+### Predict
+
+You run:
+
+```bash
+git commit -m "Raise coffee price to 3.00"
+```
+
+Write what `git show --stat HEAD` will list.
+
+### Do
+
+```bash
+git commit -m "Raise coffee price to 3.00"
+git show --stat HEAD
+git status --short
+```
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+The commit lists `menu.txt` only. `hours.txt` remains modified and unstaged.
 
-### If something goes wrong
+### If it goes wrong
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
+If the commit also contains `hours.txt`, you staged it by accident. Do not amend yet. Investigate with `git show HEAD -- hours.txt` and decide whether to amend or make a follow-up commit.
 
-### Evidence to record
+---
 
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
+## Mission 3 — Split one file into two commits
 
+### Setup
 
-Practice **stage one file** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
+Create the old state first, including the misspelling:
 
-Record:
-
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+```bash
+printf 'Coffee 2.50\nTea 2.00\nCake 4.00\nCookie 2.50\nMuffin 3.00\nBrownie 3.50\nScone 3.00\nBagel 2.50\nCheescake 4.50\n' > menu.txt
+git add menu.txt
+git commit -m "Add menu items"
 ```
 
-## Mission 4 — Use git add . deliberately
+Now make two unrelated changes at once: correct the spelling and raise the coffee price.
 
-### Your prediction
-
-Before running a command, write what you think Git will report or change.
-
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+```bash
+printf 'Coffee 3.00\nTea 2.00\nCake 4.00\nCookie 2.50\nMuffin 3.00\nBrownie 3.50\nScone 3.00\nBagel 2.50\nCheesecake 4.50\n' > menu.txt
+git diff
 ```
 
-### Investigation questions
+The diff should contain two hunks: the price change and the spelling fix.
 
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
+### Predict
 
-### Do the work
+Can you commit the price change without committing the spelling fix? What command allows that?
 
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
+### Do
+
+Use:
+
+```bash
+git diff menu.txt
+git add -p menu.txt
+```
+
+Choose `y` for the price hunk and `n` for the spelling hunk. Then:
+
+```bash
+git diff --staged
+git diff
+```
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+The staged diff contains only the price change. The unstaged diff contains only the spelling fix.
 
-### If something goes wrong
+Commit the price change:
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
-
-### Evidence to record
-
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
-
-
-Practice **stage several files selectively** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
-
-Record:
-
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+```bash
+git commit -m "Raise coffee price to 3.00"
 ```
 
-## Mission 5 — Predict a commit
+Then stage and commit the spelling fix separately.
 
-### Your prediction
+### If it goes wrong
 
-Before running a command, write what you think Git will report or change.
+If the hunks are too close to split, Git may offer one combined hunk. Use `s` to try splitting. If it still refuses, stage the whole file and make one honest commit that describes both changes.
+
+### Record
+
+Why is `git add -p` safer than `git add menu.txt` when a file contains unrelated edits?
+
+---
+
+## Mission 4 — Rewrite weak commit messages
+
+### Setup
+
+Look at this history:
 
 ```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+update
+fix
+changes
+final
+stuff
 ```
 
-### Investigation questions
+### Predict
 
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
+Which of these could you investigate six months from now? Which ones would force you to open every commit?
 
-### Do the work
+### Do
 
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
+For each weak message, write a better subject that could stand alone in `git log --oneline`.
+
+Then create three commits in your practice repository using your improved messages.
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+Run:
 
-### If something goes wrong
-
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
-
-### Evidence to record
-
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
-
-
-Practice **what git add . means** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
-
-Record:
-
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+```bash
+git log --oneline
 ```
 
-## Mission 6 — Create a meaningful commit
+The history should read like a list of decisions, not a list of vague actions.
 
-### Your prediction
+### Record
 
-Before running a command, write what you think Git will report or change.
+What information does a subject line need? What belongs in the body?
 
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+---
+
+## Mission 5 — Ignore noise and secrets
+
+### Setup
+
+Create:
+
+```bash
+printf 'debug line\n' > debug.log
+printf 'API_KEY=not-a-real-key\n' > .env
+printf '*.log\n.env\n' > .gitignore
 ```
 
-### Investigation questions
+### Predict
 
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
+Will `debug.log` and `.env` appear in `git status --short`? Will `.gitignore` appear?
 
-### Do the work
+### Do
 
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
+```bash
+git status --short
+git check-ignore -v debug.log
+git check-ignore -v .env
+git status --ignored
+```
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+`debug.log` and `.env` are ignored. `.gitignore` is untracked and visible.
 
-### If something goes wrong
+### If it goes wrong
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
+If an ignored file still appears, read the rule with `git check-ignore -v`. Check for a typo, a leading slash, or a parent folder rule.
 
-### Evidence to record
+### Record
 
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
+Explain the difference between **untracked** and **ignored**.
 
+---
 
-Practice **inspect before commit** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
+## Mission 6 — A tracked file does not become ignored
 
-Record:
+### Setup
 
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+Commit the secret file by mistake. Because `.gitignore` already excludes it, Git needs `-f`:
+
+```bash
+git add -f .env
+git commit -m "Add local environment file"
 ```
 
-## Mission 7 — Verify history
+Now confirm `.gitignore` contains `.env`.
 
-### Your prediction
+### Predict
 
-Before running a command, write what you think Git will report or change.
+Will `git status` stop showing `.env`? Will `git ls-files` still list it?
 
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+### Do
+
+```bash
+git status --short
+git ls-files | grep '.env'
 ```
-
-### Investigation questions
-
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
-
-### Do the work
-
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+`.env` is still tracked. `.gitignore` only affects untracked files.
 
-### If something goes wrong
+Stop tracking it without deleting it:
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
-
-### Evidence to record
-
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
-
-
-Practice **commit messages** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
-
-Record:
-
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+```bash
+git rm --cached .env
+git commit -m "Stop tracking local environment file"
 ```
 
-## Mission 8 — Wrong file staged
+### Verify again
 
-### Your prediction
-
-Before running a command, write what you think Git will report or change.
-
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+```bash
+git ls-files | grep '.env'
+git status --short
 ```
 
-### Investigation questions
+The file is on disk, no longer tracked, and now ignored.
 
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
+### Record
 
-### Do the work
+Why is the secret still present in the earlier commit? What must you do about the credential?
 
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
+---
+
+## Mission 7 — Three ideas, three commits
+
+### Setup
+
+Make three unrelated changes:
+
+```bash
+printf 'Coffee 3.50\nTea 2.00\n' > menu.txt
+printf 'Mon-Sun 08:00-17:00\n' > hours.txt
+printf '# The Mountain Cafe\n' > README.md
+```
+
+### Predict
+
+What is the smallest coherent set of commits that records these changes?
+
+### Do
+
+Stage and commit each change separately. Use a meaningful subject for each.
+
+```bash
+git add menu.txt
+git commit -m "Raise coffee price to 3.50"
+
+git add hours.txt
+git commit -m "Open every day"
+
+git add README.md
+git commit -m "Rename cafe in README"
+```
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
-
-### If something goes wrong
-
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
-
-### Evidence to record
-
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
-
-
-Practice **create and verify a commit** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
-
-Record:
-
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+```bash
+git log --oneline -3
+git show --stat HEAD~2
+git show --stat HEAD~1
+git show --stat HEAD
 ```
 
-## Mission 9 — Mixed changes
+Each commit should touch one file.
 
-### Your prediction
+### Record
 
-Before running a command, write what you think Git will report or change.
+Why is this history easier to revert or review than one commit containing all three files?
 
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+---
+
+## Mission 8 — Review before you commit
+
+### Setup
+
+Change two tracked files and add one untracked file.
+
+### Do
+
+```bash
+git status
+git diff --staged
+git diff
 ```
 
-### Investigation questions
+Before staging anything, write a one-line plan:
 
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
+```text
+Commit 1: <file> because <reason>
+Commit 2: <file> because <reason>
+Leave out: <file> because <reason>
+```
 
-### Do the work
-
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
+Then execute the plan.
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+After each commit, run:
 
-### If something goes wrong
-
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
-
-### Evidence to record
-
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
-
-
-Practice **meaningful commit boundaries** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
-
-Record:
-
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+```bash
+git show --stat HEAD
 ```
 
-## Mission 10 — Commit-message workshop
+No commit contains a file outside its stated purpose.
 
-### Your prediction
+### Record
 
-Before running a command, write what you think Git will report or change.
+Which review step caught the most mistakes?
+
+---
+
+## Mission 9 — Boss: clean up a messy working tree
+
+### Setup
+
+Create this state:
 
 ```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+M  menu.txt          staged price change
+ M hours.txt         unstaged hours change
+?? notes.txt         untracked scratch notes
 ```
 
-### Investigation questions
+`debug.log` should be ignored and absent from the list.
 
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
+Start from a clean working tree. If `git status --short` shows leftover practice changes, commit them or discard them before continuing.
 
-### Do the work
+Commands:
 
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
+```bash
+printf '*.log\n.env\n' > .gitignore
+git add .gitignore
+git commit -m "Ignore logs and environment files"
+
+printf 'Coffee 3.50\nTea 2.00\n' > menu.txt
+git add menu.txt
+printf 'Mon-Sun 08:00-17:00\n' > hours.txt
+printf 'scratch\n' > notes.txt
+printf 'debug\n' > debug.log
+```
+
+### Challenge
+
+Produce a clean history:
+
+1. one commit for the price change;
+2. one commit for the hours change;
+3. `notes.txt` remains untracked;
+4. `debug.log` is ignored;
+5. no commit contains a file it should not.
+
+### Predict
+
+Write the exact commit plan before touching Git.
+
+### Do
+
+Execute the plan. Use `git status --short` between steps.
 
 ### Verify
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
-
-### If something goes wrong
-
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
-
-### Evidence to record
-
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
-
-
-Practice **what a commit is not** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
-
-Record:
-
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
+```bash
+git log --oneline -2
+git show --stat HEAD
+git show --stat HEAD~1
+git status --short
 ```
 
-## Mission 11 — Build a clean history
+The final status should show only the untracked scratch file, and the log should contain two focused commits.
 
-### Your prediction
+### If it goes wrong
 
-Before running a command, write what you think Git will report or change.
+Do not rewrite history yet. Use `git show --stat HEAD` to find the bad commit and decide whether a follow-up commit is enough. Amending is covered in Lesson 09.
 
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
+---
+
+## Break-it exercise
+
+1. In a disposable repository, commit a fake secret file.
+2. Add the file to `.gitignore`.
+3. Run `git rm --cached <file>` and commit.
+4. Prove that the secret still exists in the earlier commit:
+
+```bash
+git show HEAD~1:<file>
 ```
 
-### Investigation questions
+5. Explain why rotating the credential is required.
 
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
+Do not use a real secret.
 
-### Do the work
+---
 
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
+## Troubleshooting drill
 
-### Verify
+For each symptom, choose the first check:
 
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
+| Symptom | Your first check |
+|---|---|
+| The commit contains a file you did not intend | |
+| An ignored file still appears | |
+| `git add -p` will not split a hunk | |
+| `git commit` says nothing to commit | |
+| A file is still tracked after adding it to `.gitignore` | |
+| The staged version is older than the working file | |
+| A commit message is wrong but the commit is already pushed | |
 
-### If something goes wrong
+Write the check and the reason before trying a fix.
 
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
+---
 
-### Evidence to record
+## Independent challenge
 
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
+Without a recipe:
 
+1. Create a repository with one initial commit.
+2. Make three unrelated changes across two files.
+3. Split one file's changes into two commits using `git add -p`.
+4. Ignore one generated file and one secret.
+5. Leave one untracked scratch file out of history.
+6. Produce a final `git log --oneline` with four focused commits.
+7. Prove each commit's contents with `git show --stat`.
 
-Practice **what a commit is not** deliberately. Start by inspecting the repository state. Decide what you want to accomplish, predict the result, perform the operation, and verify it.
-
-Record:
-
-```text
-What I wanted:
-What I expected:
-What happened:
-What I verified:
-What I learned:
-```
-
-## Mission 12 — Boss: curate a project history
-
-### Your prediction
-
-Before running a command, write what you think Git will report or change.
-
-```text
-Starting state:
-Goal:
-Prediction:
-Risk:
-Verification:
-```
-
-### Investigation questions
-
-- What does Git know already?
-- What has changed?
-- Which branch or state am I working in?
-- What would happen if I stopped now?
-- What evidence will prove that I achieved the goal?
-
-### Do the work
-
-Perform the exercise deliberately. Do not copy a later mission as a shortcut. If you need syntax, use your notes, `--help`, or official documentation.
-
-### Verify
-
-Do not finish the mission when the command finishes. Check the resulting state and compare it with your prediction.
-
-### If something goes wrong
-
-Stop. Do not immediately run another command. Capture the output, inspect the repository state, and decide whether the problem is a location problem, state problem, syntax problem, permission problem, authentication problem, conflict, or something else.
-
-### Evidence to record
-
-Write one or two sentences explaining what proved that your result was correct. This trains you to verify rather than assume.
-
-
-This is the larger challenge for this section. Build a realistic situation around **What a commit is not**.
-
-Before acting, write:
-
-```text
-Goal:
-Current state:
-Prediction:
-Risk:
-Verification:
-```
-
-Then perform the work and compare the actual result with your prediction. Explain any difference.
-
-## Break-It Exercise
-
-Intentionally create a safe, recoverable problem related to **Staging & Committing: Choosing What to Record**. Do this only in a disposable repository.
-
-Do not immediately fix it. First inspect the state and write a recovery plan. Then recover and verify.
-
-The exercise is successful only if you can explain what happened and why the recovery worked.
-
-## Troubleshooting Drill
-
-Imagine Git gives you an error you do not recognise. You are not allowed to ask someone for the command.
-
-1. Read the entire message.
-2. Identify the current directory and repository state.
-3. Decide whether the problem is location, syntax, state, permission, authentication, conflict, or something else.
-4. Use `git <command> --help` or official documentation where appropriate.
-5. Make the smallest safe correction.
-6. Verify.
-
-## Independent Challenge
-
-Complete a task involving **Staging & Committing: Choosing What to Record** without looking at a previous command sequence. You may consult official documentation. Your final answer should explain the decisions, not merely list commands.
+---
 
 ## Reflection
 
-Answer in writing:
+1. Why does Git record snapshots instead of diffs, even though we review diffs?
+2. When is `git add .` acceptable?
+3. What makes a commit "coherent" rather than merely small?
+4. Why does `.gitignore` not remove a file from history?
+5. What is the risk of amending a shared commit?
 
-1. What problem does this Git feature solve?
-2. What is the most common mistake a beginner could make here?
-3. What information should you inspect before using it?
-4. What could go wrong?
-5. How would you verify success?
-6. If you forgot the syntax tomorrow, where would you look?
+---
 
 ## Mastery check
 
-- [ ] I can explain and demonstrate **working tree versus staging area**.
-- [ ] I can explain and demonstrate **git add**.
-- [ ] I can explain and demonstrate **selective staging**.
-- [ ] I can explain and demonstrate **git add .**.
-- [ ] I can explain and demonstrate **commits**.
-- [ ] I can explain and demonstrate **commit messages**.
-- [ ] I can explain and demonstrate **verification**.
-- [ ] I can explain and demonstrate **meaningful history**.
-
-> **Final question: If I forget the command tomorrow, do I know how to figure out what I need to do?**
+- [ ] I staged one file and left another unstaged.
+- [ ] I reviewed `git diff --staged` before committing.
+- [ ] I split a file's changes with `git add -p`.
+- [ ] I wrote useful subjects and bodies.
+- [ ] I ignored generated files and a fake secret.
+- [ ] I proved that `.gitignore` does not untrack an existing file.
+- [ ] I turned three unrelated changes into three commits.
+- [ ] I verified every commit with `git show --stat`.
+- [ ] I completed the boss cleanup without losing untracked work.

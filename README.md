@@ -12,7 +12,7 @@ The learner should eventually be able to enter an unfamiliar repository, determi
 
 ## Lesson format
 
-Every lesson contains exactly two learner-facing files:
+Every lesson has two core learner-facing files:
 
 ```text
 lesson-name/
@@ -22,7 +22,12 @@ lesson-name/
 
 `README.md` contains the detailed teaching material. `practice-drills.md` contains prediction drills, hands-on missions, break-it exercises, troubleshooting, independent challenges, and mastery checks.
 
-There are no separate LAB, CHECKLIST, ANSWER-GUIDANCE, or instructor files inside the lessons.
+Two lessons include one focused supplementary file where the topic needs a separate mission or assessment document:
+
+- `02-documentation/DOCUMENTATION-MISSIONS.md`
+- `21-final-mastery/FINAL-MASTERY-CHALLENGE.md`
+
+There are no per-lesson CHECKLIST, ANSWER-GUIDANCE, or instructor files. Practical labs live in the top-level `labs/` directory.
 
 ## Curriculum
 
@@ -37,33 +42,38 @@ There are no separate LAB, CHECKLIST, ANSWER-GUIDANCE, or instructor files insid
 6. **Staging & Committing: Choosing What to Record**
 7. **Reading Your Project's History**
 8. **Comparing Versions: Finding Exactly What Changed**
+9. **Undoing Everyday Mistakes**
 
-### Branching
-9. **Why Branches Exist**
-10. **Working With Branches**
-11. **Bringing Work Together: Merging**
+### Branching & Integration
+10. **Branches**
+11. **Merging**
+12. **Merge Conflicts**
+13. **Stash: Putting Work Aside Temporarily**
+14. **Rebase & Cherry-Pick**
 
-### GitHub & Collaboration
-12. **GitHub: Putting Your Repository Online**
-13. **Push: Sending Your Work to GitHub**
-14. **Clone: Bringing a Repository to Your Computer**
-15. **Fetch & Pull: Keeping Your Local Work Up to Date**
-16. **Working With Other People**
+### Recovery & Remotes
+15. **Git Rescue: Recovery & Reflog**
+16. **GitHub: Identity, Authentication & Repository Setup**
+17. **Push & Remotes**
+18. **Clone, Fetch & Pull**
+19. **Working With Other People: Forks, Pull Requests, Reviews & GitHub Collaboration**
 
-### Problems & Recovery
-17. **Merge Conflicts: When Git Needs Your Help**
-18. **Undoing Everyday Mistakes**
-19. **Git Rescue: Recovery & Reflog**
+### Mastery
+20. **Debugging, Tags & Advanced Git**
+21. **Final Mastery Assessment**
 
-### Advanced Git
-20. **Stash: Putting Work Aside Temporarily**
-21. **Rebase: Replaying Work on a New Base**
-22. **Cherry-Pick: Bringing One Commit Across**
+Lesson 20 covers debugging with history, tags and releases, plus a tour of hooks, worktrees, submodules, LFS, signed commits, and line-ending configuration. Lesson 21 is the final assessment. The documentation missions live in Lesson 02.
 
-### Independence & Mastery
-23. **Real-World Git, Debugging & Mastery**
+## Course materials
 
-Lesson 23 also integrates the original course topics of Git debugging, real-world workflows, tags/releases, documentation missions, and the final mastery challenge.
+- [Instructor guide](INSTRUCTOR-GUIDE.md)
+- [Progress tracker](PROGRESS-TRACKER.md)
+- [Assessment rubric](ASSESSMENT-RUBRIC.md)
+- [Practical labs](labs/README.md)
+
+The final assessment is run in the [PaakowTronics Service Desk Final Mastery](https://github.com/PaakowTronics/paakowtronics-service-desk-final-mastery) repository.
+
+Maintainers can run `python3 scripts/check_course.py` to check lesson numbering, links, code fences, lab numbering, and generated boilerplate.
 
 ## Progression
 
@@ -82,21 +92,31 @@ Staging and commits
       ↓
 History and comparison
       ↓
+Undo
+      ↓
 Branches
       ↓
 Merging
       ↓
-GitHub
+Conflicts
       ↓
-Push / clone / fetch / pull
+Stash
+      ↓
+Rebase and cherry-pick
+      ↓
+Recovery and reflog
+      ↓
+GitHub identity and authentication
+      ↓
+Push and remotes
+      ↓
+Clone, fetch and pull
       ↓
 Collaboration
       ↓
-Conflicts and recovery
+Debugging, tags and advanced Git
       ↓
-Advanced history operations
-      ↓
-Real-world independent work
+Final mastery
 ```
 
 ## The habit that matters most

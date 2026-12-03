@@ -1,5 +1,7 @@
 # Lab 05 — Branch Investigation
 
+**Lesson:** [10 — Branches](../../10-branches/README.md)
+
 Create:
 
 ```text

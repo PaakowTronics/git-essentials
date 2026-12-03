@@ -1,1391 +1,453 @@
 # 06 — Staging & Committing: Choosing What to Record
 
-## Mission
+## The problem
 
-Learn why Git separates changing files, selecting changes, and recording history.
+A commit is not a save button. It is a deliberate record of one coherent change.
 
-## Learning outcomes
+This lesson teaches you to:
 
-- working tree versus staging area
-- git add
-- selective staging
-- git add .
-- commits
-- commit messages
-- verification
-- meaningful history
+- stage only what belongs in the next commit;
+- review the staged content before recording it;
+- write a commit message another person can use;
+- keep generated noise and secrets out of history with `.gitignore`;
+- split unrelated work into separate commits.
 
-## The mental model
+By the end, you should be able to look at a messy working tree and turn it into a clean, readable history.
 
-Before learning the commands for **Staging & Committing: Choosing What to Record**, understand the problem they solve. Git operations are safest when you can describe the current state and the desired state in ordinary language first.
+## Before you start
 
-### The core loop
+From Lesson 05:
 
-#### Why this matters
+- the working tree, staging area, and last commit are three different places;
+- `git status` compares them;
+- `??`, `A `, `M `, ` M`, and `MM` describe state;
+- `git add` copies current file content into the staging area.
 
-The staging area is a deliberate selection point. The goal is not to stage quickly; it is to create an accurate historical record.
+You also need a repository you can experiment in. The drills create one.
 
-In this section, treat **The core loop** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
+---
 
-#### Step-by-step thinking
+## The shape of a commit
 
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
+A repository is a story told in commits.
 
-#### Example situation
+A good commit answers one question:
 
-Imagine a teammate asks you to deal with a problem involving **the core loop**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+> **What changed, and why?**
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+working tree          staging area           history
+many edits   ──add──▶  one chosen change ──commit──▶ one recorded change
 ```
 
-#### What beginners often get wrong
+The staging area is where you decide **which** of your current edits become the next sentence of that story.
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+You are not required to commit everything at once. You are required to commit something you can explain.
 
-#### Verification checklist
+---
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+## A commit records the staging area, not the folder
 
+If you edit three files, staging two, and committing, the third is not in the commit.
 
 ```text
-UNDERSTAND
-   ↓
-INSPECT
-   ↓
-PREDICT
-   ↓
-ACT
-   ↓
-VERIFY
+edited:   menu.txt   hours.txt   notes.txt
+staged:   menu.txt   hours.txt
+commit:   menu.txt   hours.txt
+left:     notes.txt  (still untracked)
 ```
 
-If the result is not what you expected:
+That is the point of staging. It lets you separate work that happens to be sitting in the same folder.
+
+A commit is also a snapshot, not a diff. Git stores the complete project state at that moment. Diffs are how Git shows you what changed between snapshots.
+
+---
+
+## See exactly what you are about to record
+
+Create the practice project:
+
+```bash
+mkdir git-commit-lab
+cd git-commit-lab
+git init -b main
+printf '# Mountain Cafe\n' > README.md
+printf 'Coffee 2.50\nTea 2.00\n' > menu.txt
+printf 'Mon-Fri 08:00-17:00\n' > hours.txt
+git add README.md menu.txt hours.txt
+git commit -m "Add initial cafe files"
+```
+
+If Git asks who you are, set an identity as shown in Lesson 05.
+
+Now make two unrelated changes:
+
+```bash
+printf 'Coffee 3.00\nTea 2.00\n' > menu.txt
+printf 'Mon-Sat 08:00-17:00\n' > hours.txt
+```
+
+Before staging, ask:
+
+> Which change belongs to the next commit?
+
+Suppose it is the price change. Stage only that file:
+
+```bash
+git add menu.txt
+```
+
+Now review the staged content:
+
+```bash
+git diff --staged
+```
+
+You should see only the `menu.txt` change:
 
 ```text
-STOP → INSPECT → UNDERSTAND → RECOVER → VERIFY
+-Coffee 2.50
++Coffee 3.00
 ```
 
-## Before you begin
+`hours.txt` is not there. It is still unstaged.
 
-### What you should already know
-
-#### Why this matters
-
-The staging area is a deliberate selection point. The goal is not to stage quickly; it is to create an accurate historical record.
-
-In this section, treat **What you should already know** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **what you should already know**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+This is the habit that prevents accidental commits:
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+edit → git status → git add <chosen files> → git diff --staged → commit
 ```
 
-#### What beginners often get wrong
+Never commit immediately after `git add .` without looking at `git diff --staged`.
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+---
 
-#### Verification checklist
+## Stage files, not folders
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+These commands are not equivalent:
 
+| Command | Stages |
+|---|---|
+| `git add menu.txt` | one file |
+| `git add notes/` | everything under `notes/` |
+| `git add .` | everything under the current folder |
+| `git add -A` | every change in the repository |
+| `git add -u` | changes to already tracked files only |
 
-- Lesson 05: how Git describes untracked and modified files.
+`git add .` is convenient and dangerous. In a large project it can sweep in logs, build output, editor files, and secrets.
 
-## Detailed teaching guide
+Use it deliberately, after checking `git status`, or not at all.
 
-### 1. Why staging exists
+---
 
-#### Why this matters
+## Stage part of a file
 
-The staging area is a deliberate selection point. The goal is not to stage quickly; it is to create an accurate historical record.
+Sometimes one file contains two unrelated changes. You want two commits.
 
-In this section, treat **1. Why staging exists** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
+Git can stage selected hunks:
 
-#### Step-by-step thinking
+```bash
+git add -p menu.txt
+```
 
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **1. why staging exists**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+Git shows one change at a time and asks:
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+Stage this hunk [y,n,q,a,d,j,J,g,/,e,?]?
 ```
 
-#### What beginners often get wrong
+Common answers:
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+| Key | Meaning |
+|---|---|
+| `y` | stage this hunk |
+| `n` | do not stage this hunk |
+| `s` | split into smaller hunks when possible |
+| `q` | quit without staging the rest |
+| `?` | show help |
 
-#### Verification checklist
+This is how you keep a price change and a spelling fix in separate commits even though they touched the same file.
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+If `git add -p` feels awkward at first, use it on a disposable file until the rhythm is familiar. It is one of the highest-value Git skills.
 
+---
 
-The staging area lets you choose which current changes should become part of the next commit. It prevents unrelated edits from automatically becoming one historical event.
+## Write a message someone can use
 
-### 2. Working tree, staging area, and commit
+A commit message is not a label for you. It is a message to the next person who investigates the history, including future you.
 
-#### Why this matters
-
-The staging area is a deliberate selection point. The goal is not to stage quickly; it is to create an accurate historical record.
-
-In this section, treat **2. Working tree, staging area, and commit** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **2. working tree, staging area, and commit**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+### A useful default
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+Short imperative summary
+
+Why the change was needed, if the summary does not explain it.
+What behaviour changed, if it is not obvious from the code.
 ```
 
-#### What beginners often get wrong
+Example:
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+```bash
+git commit -m "Raise coffee price to 3.00" -m "Supplier cost increased; tea stays unchanged."
+```
 
-#### Verification checklist
+The first `-m` is the subject. The second is the body.
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+### Good and weak subjects
 
+| Weak | Better |
+|---|---|
+| `update` | `Raise coffee price to 3.00` |
+| `fix` | `Reject empty password on login` |
+| `changes` | `Move opening time to 08:00` |
+| `final` | `Add weekend hours to menu` |
 
-Keep these separate: the working tree contains current files; the staging area is your selection for the next commit; a commit is a recorded historical point. Moving through these states is a deliberate process.
+A good subject:
 
-### 3. Stage one file
+- is short;
+- uses imperative mood ("Add", "Fix", "Remove", not "Added" or "Fixes");
+- says what changed, not which files you touched;
+- can stand alone in `git log --oneline`.
 
-#### Why this matters
+### Avoid
 
-The staging area is a deliberate selection point. The goal is not to stage quickly; it is to create an accurate historical record.
+- `asdf`, `test`, `stuff`;
+- "fixed the thing" with no object;
+- a subject that describes ten unrelated changes;
+- mixing formatting, refactoring, and behaviour in one commit.
 
-In this section, treat **3. Stage one file** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
+Lesson 07 shows how these messages look when someone reads the history later.
 
-#### Step-by-step thinking
+---
 
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
+## Keep noise out with `.gitignore`
 
-#### Example situation
+Some files should never be committed:
 
-Imagine a teammate asks you to deal with a problem involving **3. stage one file**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
+- secrets: `.env`, keys, tokens;
+- generated output: `dist/`, `build/`, `coverage/`;
+- dependencies: `node_modules/`;
+- logs and temporary files: `*.log`, `*.tmp`;
+- editor and OS noise: `.DS_Store`, `.idea/`.
 
-A useful written plan is:
+Create a `.gitignore`:
+
+```bash
+printf '*.log\n.env\nnode_modules/\nbuild/\n' > .gitignore
+```
+
+Now create examples:
+
+```bash
+printf 'debug line\n' > debug.log
+printf 'API_KEY=not-a-real-key\n' > .env
+```
+
+Run:
+
+```bash
+git status --short
+```
+
+You should see `.gitignore` and the still-unstaged `hours.txt`, but not `debug.log` or `.env`.
+
+Confirm why a file is ignored:
+
+```bash
+git check-ignore -v debug.log
+```
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+.gitignore:1:*.log	debug.log
 ```
 
-#### What beginners often get wrong
+To see ignored files anyway:
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Use `git add <file>` when you want one file's current change selected for the next commit. Immediately run `git status` so you can see the selection.
-
-### 4. Stage several files selectively
-
-#### Why this matters
-
-The staging area is a deliberate selection point. The goal is not to stage quickly; it is to create an accurate historical record.
-
-In this section, treat **4. Stage several files selectively** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **4. stage several files selectively**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+```bash
+git status --ignored
 ```
 
-#### What beginners often get wrong
+### `.gitignore` patterns
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+| Pattern | Ignores |
+|---|---|
+| `*.log` | every file ending in `.log`, in every folder |
+| `/debug.log` | only `debug.log` at the repository root |
+| `build/` | the `build` folder |
+| `**/temp/` | every `temp` folder at any depth |
+| `!important.log` | re-includes a file excluded by an earlier rule |
 
-#### Verification checklist
+Order matters. A later rule can override an earlier one.
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+### `.gitignore` is not a history eraser
 
+If a file was already committed, adding it to `.gitignore` does not remove it from history. Git still tracks it.
 
-You can stage files individually. This is useful when several unrelated changes exist and only some belong in the next commit.
+Check with:
 
-### 5. What git add . means
-
-#### Why this matters
-
-The staging area is a deliberate selection point. The goal is not to stage quickly; it is to create an accurate historical record.
-
-In this section, treat **5. What git add . means** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **5. what git add . means**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+```bash
+git ls-files | grep '.env'
 ```
 
-#### What beginners often get wrong
+If it is tracked, stop tracking it:
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-`git add .` is convenient, but it should not be a reflex. It stages eligible changes under the current directory. Inspect status first when the working tree contains unrelated work.
-
-### 6. Inspect before commit
-
-#### Why this matters
-
-The staging area is a deliberate selection point. The goal is not to stage quickly; it is to create an accurate historical record.
-
-In this section, treat **6. Inspect before commit** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **6. inspect before commit**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+```bash
+git rm --cached .env
 ```
 
-#### What beginners often get wrong
+Then commit the removal. The file stays on disk but leaves future commits. The old commit still contains the secret, so rotate the credential. Lesson 16 covers the security side.
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+---
 
-#### Verification checklist
+## Commit, then verify
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+Commit the price change first, then the `.gitignore` on its own:
 
+```bash
+git commit -m "Raise coffee price to 3.00"
 
-Before committing, ask what the staged set represents. The question is not "Did I run git add?" but "If I commit now, am I recording the change I intend?"
-
-### 7. Commit messages
-
-#### Why this matters
-
-The staging area is a deliberate selection point. The goal is not to stage quickly; it is to create an accurate historical record.
-
-In this section, treat **7. Commit messages** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **7. commit messages**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+git add .gitignore
+git commit -m "Ignore logs and local environment files"
 ```
 
-#### What beginners often get wrong
+Check:
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-A commit message should communicate purpose. Prefer concise descriptions such as `Fix empty password validation` over `update` or `changes`.
-
-### 8. Create and verify a commit
-
-#### Why this matters
-
-The staging area is a deliberate selection point. The goal is not to stage quickly; it is to create an accurate historical record.
-
-In this section, treat **8. Create and verify a commit** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **8. create and verify a commit**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+```bash
+git log --oneline
+git status --short
 ```
 
-#### What beginners often get wrong
+The price change is recorded. `hours.txt` is still modified, `debug.log` and `.env` are ignored, and `notes.txt` (if you created one) remains untracked.
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+A useful check after every commit:
 
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Create the commit from the staged changes, then run `git status` and `git log --oneline`. Verification is part of the operation, not an optional extra.
-
-### 9. Meaningful commit boundaries
-
-#### Why this matters
-
-The staging area is a deliberate selection point. The goal is not to stage quickly; it is to create an accurate historical record.
-
-In this section, treat **9. Meaningful commit boundaries** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **9. meaningful commit boundaries**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+```bash
+git show --stat HEAD
 ```
 
-#### What beginners often get wrong
+This shows the commit message and the files it actually touched. If you see a file you did not intend, investigate before continuing.
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+---
 
-#### Verification checklist
+## One idea per commit
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+Suppose you changed:
 
+- the coffee price;
+- the opening hours;
+- a typo in `README.md`.
 
-A useful commit usually represents a coherent piece of work. Avoid both extremes: one enormous mixed commit and hundreds of meaningless micro-commits.
+Three unrelated ideas. Prefer three commits:
 
-### 10. What a commit is not
+```bash
+git add menu.txt
+git commit -m "Raise coffee price to 3.00"
 
-#### Why this matters
+git add hours.txt
+git commit -m "Open on Saturdays"
 
-The staging area is a deliberate selection point. The goal is not to stage quickly; it is to create an accurate historical record.
-
-In this section, treat **10. What a commit is not** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **10. what a commit is not**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+git add README.md
+git commit -m "Fix cafe name typo"
 ```
 
-#### What beginners often get wrong
+Why this matters:
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+- a revert of one change does not drag the others with it;
+- review is smaller and clearer;
+- `git log` becomes a readable history;
+- a future bug can be traced to one decision.
 
-#### Verification checklist
+A commit does not need to be tiny. It needs to be **coherent**.
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+If you commit and then notice a mistake, Lesson 09 covers amending and the other undo options. Do not amend a commit that other people already have.
 
+---
 
-A commit is not the same as saving a file, pushing to GitHub, backing up your computer, or proving that the software works. It is a recorded point in Git history.
+## Commands worth remembering
 
-## Command reference
+| Command | What it does | When to use |
+|---|---|---|
+| `git add <file>` | stage one file | normal selective commit |
+| `git add -p <file>` | stage selected hunks | splitting one file into commits |
+| `git add -u` | stage tracked-file changes | skipping untracked noise |
+| `git add -A` | stage every change in the repository | rare, after careful review |
+| `git diff --staged` | show what the next commit will record | before every commit |
+| `git commit -m "subject"` | create the commit | normal workflow |
+| `git commit -m "subject" -m "body"` | add a body | when the why needs explanation |
+| `git show --stat HEAD` | verify the last commit | after committing |
+| `git check-ignore -v <file>` | explain why a file is ignored | `.gitignore` debugging |
+| `git rm --cached <file>` | stop tracking without deleting | already-committed file |
+| `git ls-files` | list tracked files | checking whether a file is tracked |
 
-### `git add <file>`
+---
 
-#### Why this matters
+## Where people get stuck
 
-The staging area is a deliberate selection point. The goal is not to stage quickly; it is to create an accurate historical record.
+### "I staged the folder, so I staged the change"
 
-In this section, treat **`git add <file>`** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
+`git add .` stages everything under the current folder, including files you have not reviewed. Check `git status` and `git diff --staged` first.
 
-#### Step-by-step thinking
+### "A commit message is just a label"
 
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
+It is the primary evidence future investigators have. `update` tells them nothing.
 
-#### Example situation
+### "`.gitignore` removes a file from history"
 
-Imagine a teammate asks you to deal with a problem involving **`git add <file>`**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
+No. It only stops untracked files from being reported. A tracked file stays tracked until you `git rm --cached` it.
 
-A useful written plan is:
+### "A secret removed in a later commit is safe"
 
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
+No. The old commit still contains it. Rotate the credential and treat it as exposed.
 
-#### What beginners often get wrong
+### "One commit should contain all my work for the day"
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+Prefer one coherent idea per commit. A day of unrelated edits is hard to review, revert, or explain.
 
-#### Verification checklist
+### "`git commit -a` is a shortcut for review"
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+`git commit -a` stages tracked-file changes and commits immediately. It skips the staging review and ignores untracked files. Use it only when you already know the state.
 
+---
 
-Stages the current change to the named file.
+## When it looks wrong
 
-### `git add .`
+| Symptom | First check | Likely cause |
+|---|---|---|
+| The commit contains an unexpected file | `git show --stat HEAD` | `git add .` or a stale staged file |
+| `nothing to commit` but files changed | `git status --ignored` | files are ignored, or changes are untracked and unstaged |
+| A file will not disappear from status after `.gitignore` | `git ls-files <file>` | the file is already tracked |
+| `git add -p` is confusing | `git diff` first | decide which hunks belong together before staging |
+| The commit message is wrong | `git log -1` | amend only if the commit is not shared |
+| A secret was committed | `git log --all -- <file>` | rotate it; removal from history is a separate operation |
+| Staged content is older than the file | `git diff --staged` | the file was edited after staging |
 
-#### Why this matters
+---
 
-The staging area is a deliberate selection point. The goal is not to stage quickly; it is to create an accurate historical record.
+## What you should be able to say
 
-In this section, treat **`git add .`** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
+- why a commit records the staging area, not the working tree;
+- how to review a commit before creating it;
+- the difference between `git add <file>`, `git add .`, `git add -u`, and `git add -A`;
+- how to stage part of a file;
+- what makes a commit message useful;
+- how `.gitignore` works, and why it does not untrack an existing file;
+- why one coherent change per commit matters;
 
-#### Step-by-step thinking
+---
 
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
+## Check yourself
 
-#### Example situation
+- [ ] I staged one file while leaving another modified.
+- [ ] I reviewed `git diff --staged` before committing.
+- [ ] I split a file's changes with `git add -p`.
+- [ ] I wrote a subject and a body that explain the change.
+- [ ] I ignored a log file and a secret, and proved it with `git check-ignore`.
+- [ ] I demonstrated that `.gitignore` does not untrack an existing file.
+- [ ] I turned three unrelated edits into three commits.
+- [ ] I verified a commit with `git show --stat HEAD`.
 
-Imagine a teammate asks you to deal with a problem involving **`git add .`**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
+---
 
-A useful written plan is:
+## Next
 
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Stages eligible changes under the current directory.
-
-### `git status`
-
-#### Why this matters
-
-The staging area is a deliberate selection point. The goal is not to stage quickly; it is to create an accurate historical record.
-
-In this section, treat **`git status`** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **`git status`**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Shows repository state, including branch and reported changes.
-
-### `git commit -m "message"`
-
-#### Why this matters
-
-The staging area is a deliberate selection point. The goal is not to stage quickly; it is to create an accurate historical record.
-
-In this section, treat **`git commit -m "message"`** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **`git commit -m "message"`**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Creates a commit from the currently staged changes.
-
-### `git log --oneline`
-
-#### Why this matters
-
-The staging area is a deliberate selection point. The goal is not to stage quickly; it is to create an accurate historical record.
-
-In this section, treat **`git log --oneline`** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **`git log --oneline`**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Shows a compact commit history.
-
-## Common mistakes and troubleshooting
-
-### Running commands in the wrong folder
-
-#### Why this matters
-
-The staging area is a deliberate selection point. The goal is not to stage quickly; it is to create an accurate historical record.
-
-In this section, treat **Running commands in the wrong folder** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **running commands in the wrong folder**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Use `pwd`, `ls`, and `git status` before changing repository configuration.
-
-### Acting before checking state
-
-#### Why this matters
-
-The staging area is a deliberate selection point. The goal is not to stage quickly; it is to create an accurate historical record.
-
-In this section, treat **Acting before checking state** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **acting before checking state**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Stop and inspect status. Git usually gives you enough information to decide the next step.
-
-### Copying a command without understanding it
-
-#### Why this matters
-
-The staging area is a deliberate selection point. The goal is not to stage quickly; it is to create an accurate historical record.
-
-In this section, treat **Copying a command without understanding it** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **copying a command without understanding it**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Use the documentation habit from Lesson 02. Understand what the command changes and how to verify it.
-
-### Assuming success means correctness
-
-#### Why this matters
-
-The staging area is a deliberate selection point. The goal is not to stage quickly; it is to create an accurate historical record.
-
-In this section, treat **Assuming success means correctness** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **assuming success means correctness**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-A command can succeed while the project remains logically wrong. Test and inspect the result.
-
-### Using a destructive operation casually
-
-#### Why this matters
-
-The staging area is a deliberate selection point. The goal is not to stage quickly; it is to create an accurate historical record.
-
-In this section, treat **Using a destructive operation casually** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **using a destructive operation casually**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Preserve important work and understand what will be discarded or rewritten before running it.
-
-### Forgetting the current branch
-
-#### Why this matters
-
-The staging area is a deliberate selection point. The goal is not to stage quickly; it is to create an accurate historical record.
-
-In this section, treat **Forgetting the current branch** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **forgetting the current branch**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Run `git branch` or `git status` before branch-sensitive operations.
-
-### Ignoring Git output
-
-#### Why this matters
-
-The staging area is a deliberate selection point. The goal is not to stage quickly; it is to create an accurate historical record.
-
-In this section, treat **Ignoring Git output** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **ignoring git output**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Git often tells you exactly what happened or what it expects next. Read the complete message.
-
-## What you should be able to explain
-
-- [ ] I can explain **working tree versus staging area** in my own words.
-- [ ] I can explain **git add** in my own words.
-- [ ] I can explain **selective staging** in my own words.
-- [ ] I can explain **git add .** in my own words.
-- [ ] I can explain **commits** in my own words.
-- [ ] I can explain **commit messages** in my own words.
-- [ ] I can explain **verification** in my own words.
-- [ ] I can explain **meaningful history** in my own words.
-
-## Mastery checkpoint
-
-You should be able to complete the staging & committing: choosing what to record practice drills without being given a command-by-command recipe. If you forget a command, use documentation and your understanding of repository state to find it.
-
-## Learning a command instead of memorising a command
-
-For every new command, answer these questions:
-
-1. **What problem does it solve?**
-2. **What repository state should I be in before using it?**
-3. **What does it change?**
-4. **What does it not change?**
-5. **What could go wrong?**
-6. **How can I undo or recover if necessary?**
-7. **How do I verify the result?**
-
-If you cannot answer these questions, you are not ready to use an advanced option blindly. Look it up.
-
-## Documentation habit
-
-The course intentionally does not require you to remember every option. When you forget syntax:
-
-```text
-Remember the goal
-      ↓
-Inspect the state
-      ↓
-Search official documentation
-      ↓
-Read the relevant example/options
-      ↓
-Understand before executing
-      ↓
-Run the smallest safe operation
-      ↓
-Verify
-```
-
-## Prediction drill
-
-Choose one operation from this lesson. Before running it, write:
-
-```text
-I am currently: __________________________
-I want: __________________________________
-I think Git will: ________________________
-If I am wrong, I will first: ______________
-I will verify by: _________________________
-```
-
-Then perform the operation and compare the actual result with the prediction. A wrong prediction is not a failure; it is evidence that your mental model needs improvement.
-
-## Break-it principle
-
-Practice difficult Git operations in a disposable repository. A safe practice environment lets you experience errors, conflicts, recovery, and history changes without risking important work.
-
-Never turn a practice exercise into an experiment on an important production repository.
-
-## Mastery interview
-
-Explain this lesson to someone who has never used Git. Do not begin with commands. Begin with the problem Git is solving. Then explain the mental model, the normal workflow, the common mistake, and the verification step.
-
-If you can explain the concept clearly without relying on command names, you understand it better than if you can merely type the command.
+Lesson 07 teaches you to read the history you just created: who changed what, when, and why.

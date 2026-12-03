@@ -106,7 +106,7 @@ Ask:
 
 > What evidence proves that the repository is now in the state we intended?
 
-This habit should become automatic by Lesson 23.
+This habit should become automatic by the final assessment.
 
 ---
 
@@ -257,7 +257,7 @@ They should know that a Git repository contains Git's internal data and that `gi
 
 ---
 
-# 8. Lessons 05–08: Seeing Git's State
+# 8. Lessons 05–09: State, History and Undo
 
 The key transition is:
 
@@ -288,9 +288,11 @@ Ask:
 
 > What is only in the working tree?
 
+Then teach undo before branches. The learner will make mistakes from the first commit, and they need `restore`, `reset`, and `revert` before the repository has several lines of work. Make the difference between local and published history explicit.
+
 ---
 
-# 9. Lessons 09–11: Branching and Integration
+# 9. Lessons 10–14: Branching and Integration
 
 The learner should understand **why** branches exist before being taught advanced branch manipulation.
 
@@ -298,23 +300,23 @@ Use a realistic situation:
 
 > You have working code. A second piece of work needs to happen without disturbing it.
 
-Then introduce branches.
-
-For merging, emphasise that two lines of history can become one history.
-
-Do not introduce conflict resolution as a mysterious error.
+Then introduce branches, merging, conflict resolution, stash, and the replay tools.
 
 A conflict means:
 
 > Git needs a human to decide between incompatible changes.
 
+Do not present rebase as a magical “better merge.” Teach it as replaying commits onto a new base, with rewritten IDs and a warning about shared history.
+
+Stash belongs here because it is the tool for switching branches with unfinished work. Cherry-pick belongs with rebase because both replay commits, but cherry-pick copies one commit while rebase moves a line.
+
 ---
 
-# 10. Lessons 12–16: GitHub and Collaboration
+# 10. Lessons 15–19: Recovery, Remotes and Collaboration
 
-Do not treat GitHub as if it were Git.
+Recovery comes before remotes. The learner should be able to recover a deleted branch, a bad reset, and a bad rebase before they start rewriting anything another person can see.
 
-Explain:
+Then teach GitHub as a hosted service, not as Git itself:
 
 ```text
 Git = version-control system
@@ -339,65 +341,25 @@ pull
 clone
 ```
 
-Use multiple repositories where possible.
+Use multiple repositories where possible. Finish with forks, pull requests, reviews, permissions, and protected branches.
 
 ---
 
-# 11. Lessons 17–19: Conflict and Recovery
+# 11. Lesson 20: Debugging, Tags and Advanced Git
 
-These lessons are critical.
+This is an advanced survey, not a command dump.
 
-A learner who can only create clean commits is not yet independent.
+Teach the investigation tools first:
 
-Give them broken situations.
+- `git blame` as a pointer, not a verdict;
+- `git log -S` for when a value appeared;
+- `git bisect` with a clearly defined good/bad test.
 
-Examples:
-
-- conflicting edits
-- wrong branch
-- accidental local changes
-- mistaken commit
-- missing commit reference
-
-The instructor should resist the temptation to fix the repository personally.
-
-The learner should investigate.
+Then tags and releases, then a short tour of hooks, worktrees, submodules, LFS, signed commits, and line-ending configuration. The goal is recognition and documentation literacy, not memorisation.
 
 ---
 
-# 12. Lessons 20–22: Advanced Operations
-
-Stash, rebase and cherry-pick should be taught as tools for specific situations.
-
-Do not present rebase as a magical “better merge.”
-
-Explain what it changes and why someone might choose it.
-
-For rebase:
-
-```text
-Understand the original history
-        ↓
-Understand the new base
-        ↓
-Understand that commits are replayed
-        ↓
-Predict the resulting history
-        ↓
-Run
-        ↓
-Inspect
-```
-
-For cherry-pick:
-
-> “I need this particular commit, not necessarily the entire branch.”
-
-That problem should come before the command.
-
----
-
-# 13. Lesson 23 — Real-World Git and Mastery
+# 12. Lesson 21: Final Mastery
 
 This lesson should feel different.
 
@@ -429,7 +391,7 @@ The learner should:
 
 ---
 
-# 14. How to Handle Mistakes
+# 13. How to Handle Mistakes
 
 Never treat every error as failure.
 
@@ -460,7 +422,7 @@ The learner should discover the problem.
 
 ---
 
-# 15. When to Give the Answer
+# 14. When to Give the Answer
 
 Give the exact command when:
 
@@ -473,7 +435,7 @@ Even then, ask them to predict the effect before execution.
 
 ---
 
-# 16. Assessment
+# 15. Assessment
 
 Do not grade learners primarily on command memorisation.
 
@@ -502,7 +464,7 @@ Can they work without command-by-command instructions?
 
 ---
 
-# 17. Signs the Learner Is Ready
+# 16. Signs the Learner Is Ready
 
 A learner is progressing well when they naturally say things like:
 
@@ -522,7 +484,7 @@ These behaviours matter more than speed.
 
 ---
 
-# 18. Instructor Anti-Patterns
+# 17. Instructor Anti-Patterns
 
 Avoid:
 
@@ -538,33 +500,6 @@ Avoid:
 - treating GitHub and Git as the same thing
 
 ---
-
-# 19. Final Instructor Standard
-
-At the end of the course, the learner should be able to face:
-
-```text
-I have a repository.
-I don't fully understand it.
-Something is wrong.
-I need to make a change.
-I am not sure which Git operation I need.
-```
-
-and respond:
-
-```text
-I will inspect the repository.
-I will read the relevant documentation.
-I will form a hypothesis.
-I will predict the effect of my operation.
-I will make the change.
-I will verify the result.
-If it goes wrong, I will investigate and recover.
-```
-
-That is the target.
-
 
 # 18. Official Final Mastery Assessment
 
@@ -607,3 +542,31 @@ The learner should be able to:
 - explain the reasoning behind their actions.
 
 The final question is not whether the learner remembered every command. It is whether they can **solve the Git problem and prove that they solved it safely.**
+
+---
+
+# 19. Final Instructor Standard
+
+At the end of the course, the learner should be able to face:
+
+```text
+I have a repository.
+I don't fully understand it.
+Something is wrong.
+I need to make a change.
+I am not sure which Git operation I need.
+```
+
+and respond:
+
+```text
+I will inspect the repository.
+I will read the relevant documentation.
+I will form a hypothesis.
+I will predict the effect of my operation.
+I will make the change.
+I will verify the result.
+If it goes wrong, I will investigate and recover.
+```
+
+That is the target.

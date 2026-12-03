@@ -147,40 +147,72 @@ Learn that an error is information.
 
 ---
 
-# Mission 05 — Install Docker From Official Documentation
+# Mission 05 — Read the Git Documentation for a Command
 
-Find the official Docker documentation.
+Choose one command you have already used: `git status`, `git log`, or `git commit`.
+
+Find its documentation using at least two of these:
+
+```bash
+git help <command>
+git <command> --help
+```
+
+and the official Git documentation at `https://git-scm.com/docs`.
 
 Determine:
 
-- the correct installation path for your operating system;
-- prerequisites;
-- whether a package manager is used;
-- how Docker is verified after installation.
+- what the command does;
+- the two or three options you are most likely to need;
+- one option you did not know about;
+- one thing that could go wrong if you used it carelessly.
 
 ### Rule
 
-Do not use a random “one command install” tutorial as the primary source.
+Do not use a random “top 10 Git commands” article as the primary source.
 
 ### Deliverable
 
-A short installation report.
+A short note:
+
+```text
+Command:
+Official source:
+What it does:
+Useful option:
+Option I did not know:
+Risk:
+How I would verify the result:
+```
 
 ---
 
-# Mission 06 — Verify Docker
+# Mission 06 — Find the Official GitHub Authentication Documentation
 
-After installation, verify:
+Find the official GitHub documentation for connecting to GitHub securely.
 
-- Docker is available;
-- the Docker client responds;
-- the installation is usable.
+Determine:
 
-If the verification fails:
+- how to check for an existing SSH key;
+- how to generate one if needed;
+- how to add the public key to GitHub;
+- how to test the connection;
+- when HTTPS with a personal access token is used instead.
 
-> Do not reinstall immediately.
+### Rule
 
-Read the error and investigate.
+Never paste a private key or a real token into your notes.
+
+### Deliverable
+
+A short comparison:
+
+```text
+SSH is good when:
+HTTPS with a token is good when:
+What I must never commit:
+How I would verify the connection:
+```
 
 ---
 

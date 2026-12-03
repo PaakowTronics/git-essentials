@@ -206,21 +206,39 @@ The final goal is **Independent** across the core skills.
 | 06 — Staging and Committing | | | |
 | 07 — Reading History | | | |
 | 08 — Comparing Versions | | | |
-| 09 — Why Branches Exist | | | |
-| 10 — Working With Branches | | | |
-| 11 — Bringing Work Together | | | |
-| 12 — GitHub | | | |
-| 13 — Push | | | |
-| 14 — Clone | | | |
-| 15 — Fetch and Pull | | | |
-| 16 — Working With Other People | | | |
-| 17 — Merge Conflicts | | | |
-| 18 — Undoing Everyday Mistakes | | | |
-| 19 — Git Rescue / Reflog | | | |
-| 20 — Stash | | | |
-| 21 — Rebase | | | |
-| 22 — Cherry-pick | | | |
-| 23 — Real-world Git and Mastery | | | |
+| 09 — Undoing Everyday Mistakes | | | |
+| 10 — Branches | | | |
+| 11 — Merging | | | |
+| 12 — Merge Conflicts | | | |
+| 13 — Stash | | | |
+| 14 — Rebase and Cherry-Pick | | | |
+| 15 — Recovery and Reflog | | | |
+| 16 — GitHub Identity and Authentication | | | |
+| 17 — Push and Remotes | | | |
+| 18 — Clone, Fetch and Pull | | | |
+| 19 — Working With Other People | | | |
+| 20 — Debugging, Tags and Advanced Git | | | |
+| 21 — Final Mastery | | | |
+
+---
+
+# Practical Labs
+
+Use a lab when the learner needs a reproducible starting state. Labs are optional; the final assessment is the strongest evidence of independence.
+
+| Lab | Lesson | Focus |
+|---|---|---|
+| 01 — Terminal Navigation | 01 | folders, paths, navigation |
+| 02 — Documentation Mission | 02 | official docs, install, verify |
+| 03 — First Repository | 04 | `git init`, untracked files, no commit |
+| 04 — History Investigation | 07–08 | read history, compare versions |
+| 05 — Branch Investigation | 10 | branches, commit graph, HEAD |
+| 06 — Conflict Resolution | 12 | cause, resolve, verify a conflict |
+| 07 — Recovery | 15 | `reflog`, lost commits, safety |
+| 08 — Two Developers | 18–19 | clone, fetch, integrate, conflict |
+| 09 — Regression Investigation | 20 | `git bisect`, good/bad test |
+
+Lab instructions live in [`labs/`](labs/README.md).
 
 ---
 
@@ -270,4 +288,4 @@ Use the assessment after the learner has completed the course and is ready to de
 
 ## Final evidence
 
-A learner should not be marked complete merely because all 23 lessons are checked off. The strongest evidence comes from the final assessment: the learner can enter the prepared repository, investigate what they find, make appropriate decisions, recover from a problem, and explain how they know the final state is correct.
+A learner should not be marked complete merely because all 21 lessons are checked off. The strongest evidence comes from the final assessment: the learner can enter the prepared repository, investigate what they find, make appropriate decisions, recover from a problem, and explain how they know the final state is correct.

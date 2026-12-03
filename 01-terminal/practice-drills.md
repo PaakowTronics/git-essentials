@@ -1,4 +1,4 @@
-# Practice Drills — Your Terminal
+# 01 — Your Terminal: Starting From Zero — Practice Drills
 
 Welcome to the practice area.
 
@@ -12,7 +12,7 @@ If your prediction is wrong, that is not failure. It is useful information.
 
 ---
 
-# How to Use This Practice
+## How to Use This Practice
 
 For every drill:
 
@@ -31,7 +31,7 @@ The goal is to develop the habit of understanding what a command will do **befor
 
 ---
 
-# Mission 1 — Where Am I?
+## Mission 1 — Where Am I?
 
 Imagine you are standing inside this folder:
 
@@ -47,7 +47,7 @@ Your current location is:
 terminal-project/src/app
 ```
 
-## Your prediction
+### Your prediction
 
 What will this command tell you?
 
@@ -57,13 +57,13 @@ pwd
 
 Write your answer on in your lessons book before running anything.
 
-### Check yourself
+#### Check yourself
 
 The result should identify the **complete location of the directory you are currently inside**.
 
 The exact path on your computer will be different from another learner's path.
 
-### Think about it
+#### Think about it
 
 Why doesn't `pwd` tell you what files are inside the folder?
 
@@ -79,7 +79,7 @@ For that, we use `ls`.
 
 ---
 
-# Mission 2 — What's Around Me?
+## Mission 2 — What's Around Me?
 
 You are still here:
 
@@ -105,7 +105,7 @@ D. Tell you the complete path to the current folder?
 
 Write your answer before running it.
 
-### The idea
+#### The idea
 
 `ls` means:
 
@@ -115,7 +115,7 @@ It does not move you.
 
 ---
 
-# Mission 3 — Go Up One Level
+## Mission 3 — Go Up One Level
 
 You are here:
 
@@ -133,7 +133,7 @@ Before running it, complete this sentence:
 
 > After this command, I will be inside __________________.
 
-### Draw it
+#### Draw it
 
 ```text
 terminal-project/
@@ -149,7 +149,7 @@ terminal-project/
     └── app/
 ```
 
-### Verify
+#### Verify
 
 Run:
 
@@ -161,7 +161,7 @@ Did the result match your prediction?
 
 ---
 
-# Mission 4 — Two Steps Up
+## Mission 4 — Two Steps Up
 
 Now imagine you are here:
 
@@ -187,7 +187,7 @@ Don't run it yet.
 
 Predict first.
 
-### Draw the journey
+#### Draw the journey
 
 ```text
 terminal-project/
@@ -213,7 +213,7 @@ Second `cd ..`:
 terminal-project
 ```
 
-### Your turn
+#### Your turn
 
 Explain in your own words:
 
@@ -221,7 +221,7 @@ Explain in your own words:
 
 ---
 
-# Mission 5 — Create Something
+## Mission 5 — Create Something
 
 You are inside:
 
@@ -245,7 +245,7 @@ C. Moves you into a folder called `backup`.
 
 D. Deletes a folder called `backup`.
 
-### Now verify
+#### Now verify
 
 Run:
 
@@ -275,7 +275,7 @@ create → inspect → enter
 
 ---
 
-# Mission 6 — Create a File
+## Mission 6 — Create a File
 
 You are inside:
 
@@ -308,7 +308,7 @@ You should find:
 notes.txt
 ```
 
-### Important observation
+#### Important observation
 
 The command may produce **no message**.
 
@@ -326,7 +326,7 @@ This is a professional habit:
 
 ---
 
-# Mission 7 — Rename or Move?
+## Mission 7 — Rename or Move?
 
 This command can be confusing at first:
 
@@ -364,7 +364,7 @@ and no longer see:
 notes.txt
 ```
 
-### What did `mv` do?
+#### What did `mv` do?
 
 In this situation, it **renamed** the file.
 
@@ -376,7 +376,7 @@ That is why its name means:
 
 ---
 
-# Mission 8 — Move a File to Another Folder
+## Mission 8 — Move a File to Another Folder
 
 Imagine this structure:
 
@@ -397,7 +397,7 @@ Predict what this command does:
 mv setup.txt ../src/
 ```
 
-### Break it apart
+#### Break it apart
 
 `setup.txt`
 
@@ -427,7 +427,7 @@ means:
 
 > From where I am now, go up one level and then into `src`.
 
-### Challenge
+#### Challenge
 
 Before running the command, draw the file's journey:
 
@@ -443,7 +443,7 @@ Then run it and verify both locations.
 
 ---
 
-# Mission 9 — Copy Instead of Move
+## Mission 9 — Copy Instead of Move
 
 You have:
 
@@ -476,7 +476,7 @@ main.txt
 main-backup.txt
 ```
 
-### Important difference
+#### Important difference
 
 With `mv`:
 
@@ -496,7 +496,7 @@ the original remains.
 
 ---
 
-# Mission 10 — Safe Deletion
+## Mission 10 — Safe Deletion
 
 You have:
 
@@ -527,7 +527,7 @@ You should still have:
 main.txt
 ```
 
-### Safety habit
+#### Safety habit
 
 Before using `rm`, ask yourself:
 
@@ -544,7 +544,7 @@ ls
 
 ---
 
-# Mission 11 — The Lost Developer
+## Mission 11 — The Lost Developer
 
 This one is intentionally different.
 
@@ -568,7 +568,7 @@ ls
 
 Use them to investigate.
 
-## Your objective
+### Your objective
 
 Find out:
 
@@ -577,7 +577,7 @@ Find out:
 3. Which directory should I enter next?
 4. How do I return to the project root?
 
-### Rule
+#### Rule
 
 Do **not** use the graphical file manager.
 
@@ -585,7 +585,7 @@ The terminal is your investigation tool.
 
 ---
 
-# Mission 12 — The Wrong Turn
+## Mission 12 — The Wrong Turn
 
 Start from:
 
@@ -609,7 +609,7 @@ terminal-project
 
 without using an absolute path.
 
-### Challenge
+#### Challenge
 
 How many times do you need:
 
@@ -633,7 +633,7 @@ to prove where you ended up.
 
 ---
 
-# Mission 13 — The Mystery Command
+## Mission 13 — The Mystery Command
 
 Your colleague gives you this command:
 
@@ -671,7 +671,7 @@ Then make your prediction.
 
 ---
 
-# Mission 14 — Break the Navigation
+## Mission 14 — Break the Navigation
 
 This is your first deliberate **break-and-fix** exercise.
 
@@ -696,7 +696,7 @@ navigation-lab/project/src/app
 
 Pretend you forgot where you are.
 
-### Your job
+#### Your job
 
 Without using a graphical file manager:
 
@@ -706,7 +706,7 @@ Without using a graphical file manager:
 4. Return to `navigation-lab`.
 5. Prove that you are there.
 
-### Evidence
+#### Evidence
 
 Finish with:
 
@@ -724,7 +724,7 @@ The final output should prove that you are back at the lab root.
 
 ---
 
-# Mission 15 — The Command Sequence Detective
+## Mission 15 — The Command Sequence Detective
 
 Consider this sequence:
 
@@ -750,7 +750,7 @@ demo/
 
 Where is `first.txt`?
 
-### Then test yourself
+#### Then test yourself
 
 Run the commands one at a time.
 
@@ -771,7 +771,7 @@ This is how you learn to understand a sequence rather than memorizing it.
 
 ---
 
-# Mission 16 — What Went Wrong?
+## Mission 16 — What Went Wrong?
 
 You are told:
 
@@ -789,7 +789,7 @@ C. Run `pwd` to find out where you are.
 
 D. Run a random command from the internet.
 
-### Why?
+#### Why?
 
 The folder may exist somewhere else because you created it from a different location.
 
@@ -799,7 +799,7 @@ Remember:
 
 ---
 
-# Mission 17 — Predict the Final Structure
+## Mission 17 — Predict the Final Structure
 
 Starting from an empty folder, these commands are run:
 
@@ -826,7 +826,7 @@ company/
 
 Fill it in before running the commands.
 
-### Then verify it yourself
+#### Then verify it yourself
 
 Use the commands you know.
 
@@ -836,7 +836,7 @@ Use `pwd`, `ls`, and `cd` to investigate.
 
 ---
 
-# Mission 18 — Build It Without Instructions
+## Mission 18 — Build It Without Instructions
 
 Now you are going to work independently.
 
@@ -868,7 +868,7 @@ When finished, verify:
 
 ---
 
-# Mission 19 — The Rename Challenge
+## Mission 19 — The Rename Challenge
 
 Inside:
 
@@ -909,7 +909,7 @@ exists.
 
 ---
 
-# Mission 20 — The Verification Challenge
+## Mission 20 — The Verification Challenge
 
 You have finished building your project.
 
@@ -942,9 +942,9 @@ The important thing is that your evidence is convincing.
 
 ---
 
-# Mini Troubleshooting Lab
+## Mini Troubleshooting Lab
 
-## Problem A — “I don't know where I am.”
+### Problem A — “I don't know where I am.”
 
 Use:
 
@@ -954,7 +954,7 @@ pwd
 
 ---
 
-## Problem B — “I don't know what's here.”
+### Problem B — “I don't know what's here.”
 
 Use:
 
@@ -964,7 +964,7 @@ ls
 
 ---
 
-## Problem C — “I went into the wrong folder.”
+### Problem C — “I went into the wrong folder.”
 
 First investigate:
 
@@ -984,7 +984,7 @@ moves you up one level.
 
 ---
 
-## Problem D — “I created something but can't see it.”
+### Problem D — “I created something but can't see it.”
 
 Ask:
 
@@ -1006,7 +1006,7 @@ You may simply be looking in a different directory.
 
 ---
 
-## Problem E — “The command produced no output.”
+### Problem E — “The command produced no output.”
 
 Don't automatically assume it failed.
 
@@ -1032,7 +1032,7 @@ This is one of the most important habits in this course.
 
 ---
 
-# Boss Challenge — The Terminal Rescue Mission
+## Boss Challenge — The Terminal Rescue Mission
 
 You have joined a project team.
 
@@ -1054,7 +1054,7 @@ Your mission:
 8. Return to the project root.
 9. Prove the final structure.
 
-### Rules
+#### Rules
 
 - Do not use a graphical file manager.
 - Do not blindly copy commands.
@@ -1062,59 +1062,59 @@ Your mission:
 - Use `pwd` and `ls` whenever you are uncertain.
 - Verify the final state.
 
-### Success condition
+#### Success condition
 
 You should be able to explain **what you did and why**, not just show that the final folders exist.
 
 ---
 
-# Reflection — What Did You Actually Learn?
+## Reflection — What Did You Actually Learn?
 
 Answer these questions in your own words.
 
-### 1. What does `pwd` answer?
+#### 1. What does `pwd` answer?
 
 > __________________________________________
 
-### 2. What does `ls` answer?
+#### 2. What does `ls` answer?
 
 > __________________________________________
 
-### 3. What does `cd` do?
+#### 3. What does `cd` do?
 
 > __________________________________________
 
-### 4. What does `cd ..` mean?
+#### 4. What does `cd ..` mean?
 
 > __________________________________________
 
-### 5. What does `mkdir` do?
+#### 5. What does `mkdir` do?
 
 > __________________________________________
 
-### 6. What does `touch` do?
+#### 6. What does `touch` do?
 
 > __________________________________________
 
-### 7. What can `mv` be used for?
+#### 7. What can `mv` be used for?
 
 > __________________________________________
 
-### 8. What is the difference between `mv` and `cp`?
+#### 8. What is the difference between `mv` and `cp`?
 
 > __________________________________________
 
-### 9. Why should you be careful with `rm`?
+#### 9. Why should you be careful with `rm`?
 
 > __________________________________________
 
-### 10. What should you do when you are lost?
+#### 10. What should you do when you are lost?
 
 > __________________________________________
 
 ---
 
-# Mastery Test
+## Mastery Test
 
 You are ready to move on when you can complete the following without being given the exact commands:
 
@@ -1138,7 +1138,7 @@ You are ready to move on when you can complete the following without being given
 - [ ] Investigate a simple terminal problem instead of guessing.
 - [ ] Verify that a command produced the intended result.
 
-## The real test
+### The real test
 
 Don't ask yourself:
 

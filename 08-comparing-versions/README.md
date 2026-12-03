@@ -1,1283 +1,488 @@
 # 08 — Comparing Versions: Finding Exactly What Changed
 
-## Mission
+## The problem
 
-Move from knowing that something changed to proving exactly what changed.
+A diff answers a precise question:
 
-## Learning outcomes
+> **What is different between these two versions?**
 
-- git diff
-- unstaged changes
-- staged changes
-- git diff --staged
-- commit comparisons
-- reading + and -
-- review before commit
+The hard part is choosing the right two versions. This lesson teaches you to compare the working tree, the staging area, commits, and branches, and to read the result without guessing.
 
-## The mental model
+By the end, you should be able to review a change before committing, inspect a commit, compare two branches, and explain exactly which lines changed.
 
-Before learning the commands for **Comparing Versions: Finding Exactly What Changed**, understand the problem they solve. Git operations are safest when you can describe the current state and the desired state in ordinary language first.
+## Before you start
 
-### The core loop
+From Lessons 05–07:
 
-#### Why this matters
+- the working tree, staging area, and last commit are different places;
+- `git status` summarises state;
+- `git log` and `git show` inspect history;
+- `HEAD` and `HEAD~1` refer to commits.
 
-A diff is a precise comparison. Use it to replace memory and assumptions with evidence.
+---
 
-In this section, treat **The core loop** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
+## A diff is always a comparison
 
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **the core loop**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+A diff is always a comparison between two snapshots:
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+snapshot A  ──── diff ────▶  snapshot B
 ```
 
-#### What beginners often get wrong
+The command decides which snapshots:
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+| Command | Left side | Right side |
+|---|---|---|
+| `git diff` | staging area | working tree |
+| `git diff --staged` | last commit (`HEAD`) | staging area |
+| `git diff HEAD` | last commit (`HEAD`) | working tree |
+| `git diff A B` | commit A | commit B |
+| `git diff A..B` | commit A | commit B |
+| `git diff A...B` | merge base of A and B | commit B |
 
-#### Verification checklist
+If the diff is empty, the two sides agree. That does **not** always mean nothing changed; it may mean you compared the wrong sides.
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+---
 
+## Working tree versus staging area
+
+Create the practice repository:
+
+```bash
+mkdir git-diff-lab
+cd git-diff-lab
+git init -b main
+git config user.name "Practice User"
+git config user.email "practice@example.com"
+printf '# Mountain Cafe\n' > README.md
+printf 'Coffee 2.50\nTea 2.00\n' > menu.txt
+git add README.md menu.txt
+git commit -m "Add cafe files"
+```
+
+Change the file:
+
+```bash
+printf 'Coffee 3.00\nTea 2.00\n' > menu.txt
+```
+
+Now compare:
+
+```bash
+git diff
+```
+
+```diff
+diff --git a/menu.txt b/menu.txt
+index b904412..c136188 100644
+--- a/menu.txt
++++ b/menu.txt
+@@ -1,2 +1,2 @@
+-Coffee 2.50
++Coffee 3.00
+ Tea 2.00
+```
+
+This is **working tree versus staging area**. The change is not staged.
+
+If you stage it:
+
+```bash
+git add menu.txt
+git diff
+```
+
+The output is empty. The working tree and staging area now agree.
+
+That empty result is correct, but it can be misleading. The change still exists in the staging area. Use the next command to see it.
+
+---
+
+## Staging area versus last commit
+
+```bash
+git diff --staged
+```
+
+```diff
+-Coffee 2.50
++Coffee 3.00
+```
+
+This shows what the next commit will record.
+
+`--staged` and `--cached` are synonyms. Use whichever you remember; this course uses `--staged` because it describes the purpose.
+
+### Review habit
+
+Before every commit:
+
+```bash
+git status
+git diff --staged
+```
+
+`git status` tells you which files. `git diff --staged` tells you which lines.
+
+---
+
+## Working tree versus last commit
+
+```bash
+git diff HEAD
+```
+
+This shows **all** changes since the last commit, staged and unstaged together.
+
+It is useful when you want the total picture before deciding how to split a commit.
+
+| Question | Command |
+|---|---|
+| What have I not staged? | `git diff` |
+| What will the next commit contain? | `git diff --staged` |
+| What changed since the last commit, staged or not? | `git diff HEAD` |
+
+---
+
+## Untracked files are invisible to `git diff`
+
+`git diff` only compares content Git already knows about. A new, untracked file does not appear.
+
+```bash
+printf 'Seasonal menu coming soon\n' > notes.txt
+git diff
+```
+
+No output for `notes.txt`.
+
+Options:
+
+```bash
+git add notes.txt
+git diff --staged
+```
+
+or, to preview without staging:
+
+```bash
+git add -N notes.txt
+git diff
+```
+
+`-N` means "intent to add". It makes the file visible to diff without recording its content as staged for commit. This is a preview tool, not a substitute for reviewing the file.
+
+---
+
+## Commit to commit
+
+Compare the last two commits:
+
+```bash
+git diff HEAD~1 HEAD
+```
+
+Or with IDs:
+
+```bash
+git diff 4f2c1a9 9a8b7c6
+```
+
+The order matters:
+
+- `git diff A B` shows what changed going from A to B;
+- `git diff B A` shows the reverse.
+
+`git show <commit>` is usually friendlier for a single commit because it also shows metadata and the message. `git diff <commit>^ <commit>` is the pure comparison.
+
+### Compare one file across commits
+
+```bash
+git diff HEAD~2 HEAD -- menu.txt
+```
+
+The `--` separates revisions from the path. Use it whenever a filename could be mistaken for a branch or option.
+
+---
+
+## Branch to branch: `..` versus `...`
+
+Create two branches with different files:
+
+```bash
+git switch -c feature/tea
+printf 'Green tea 2.50\n' > tea.txt
+git add tea.txt
+git commit -m "Add green tea"
+
+git switch main
+printf 'Herbal tea 2.50\n' > coffee.txt
+git add coffee.txt
+git commit -m "Add herbal tea"
+```
+
+Now compare:
+
+```bash
+git diff --stat main..feature/tea
+git diff --stat main...feature/tea
+```
 
 ```text
-UNDERSTAND
-   ↓
-INSPECT
-   ↓
-PREDICT
-   ↓
-ACT
-   ↓
-VERIFY
+main..feature/tea
+ coffee.txt | 1 -
+ tea.txt    | 1 +
+
+main...feature/tea
+ tea.txt | 1 +
 ```
 
-If the result is not what you expected:
+Why the difference?
+
+- `main..feature/tea` compares the **two branch tips**. It shows everything that would change if `feature/tea` replaced `main`, including deleting `coffee.txt`, which only exists on `main`.
+- `main...feature/tea` compares the **merge base** to `feature/tea`. It shows what the feature branch added since it diverged, without treating main's later work as a deletion.
+
+### Which one do you want?
+
+| Question | Use |
+|---|---|
+| What would change if I replaced main with this branch? | `main..branch` |
+| What did this branch add since it diverged? | `main...branch` |
+| What is the difference between these exact two commits? | `A B` |
+
+For reviewing a pull request, `main...feature` is usually the useful view. For understanding the literal endpoint difference, use `main..feature`.
+
+This is a common source of confusion. Write the question down before choosing the syntax.
+
+---
+
+## Read a unified diff
+
+```diff
+diff --git a/menu.txt b/menu.txt
+index b904412..c136188 100644
+--- a/menu.txt
++++ b/menu.txt
+@@ -1,2 +1,2 @@
+-Coffee 2.50
++Coffee 3.00
+ Tea 2.00
+```
+
+| Part | Meaning |
+|---|---|
+| `diff --git a/... b/...` | which file is compared |
+| `index ...` | internal blob IDs; usually ignore |
+| `--- a/menu.txt` | old version |
+| `+++ b/menu.txt` | new version |
+| `@@ -1,2 +1,2 @@` | hunk header: old start/length, new start/length |
+| `-Coffee 2.50` | line only in the old version |
+| `+Coffee 3.00` | line only in the new version |
+| ` Tea 2.00` | unchanged context line |
+
+A hunk is one block of nearby changes. Git groups nearby lines so you can see them in context.
+
+### Renames and binary files
+
+Git detects renames when content is similar enough. A diff may show:
 
 ```text
-STOP → INSPECT → UNDERSTAND → RECOVER → VERIFY
+rename from menu.txt
+rename to drinks.txt
 ```
 
-## Before you begin
-
-### What you should already know
-
-#### Why this matters
-
-A diff is a precise comparison. Use it to replace memory and assumptions with evidence.
-
-In this section, treat **What you should already know** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **what you should already know**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+Binary files usually show:
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+Binary files a/logo.png and b/logo.png differ
 ```
 
-#### What beginners often get wrong
+Git does not print binary content by default.
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+---
 
-#### Verification checklist
+## Narrow the output
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+### Summary
 
-
-- Lessons 06–07: staging, commits, and history.
-
-## Detailed teaching guide
-
-### 1. Why status is not enough
-
-#### Why this matters
-
-A diff is a precise comparison. Use it to replace memory and assumptions with evidence.
-
-In this section, treat **1. Why status is not enough** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **1. why status is not enough**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+```bash
+git diff --stat
+```
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+ menu.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 ```
 
-#### What beginners often get wrong
+### Names only
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+```bash
+git diff --name-only
+git diff --name-status
+```
 
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Status tells you that something changed. A diff tells you what content changed. You need both for careful review.
-
-### 2. First diff
-
-#### Why this matters
-
-A diff is a precise comparison. Use it to replace memory and assumptions with evidence.
-
-In this section, treat **2. First diff** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **2. first diff**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
+`--name-status` adds `M`, `A`, `D`, or `R`:
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+M	menu.txt
+A	notes.txt
+D	old.txt
+R100	menu.txt	drinks.txt
 ```
 
-#### What beginners often get wrong
+### One path
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+```bash
+git diff -- menu.txt
+git diff HEAD~2 -- menu.txt
+```
 
-#### Verification checklist
+### Ignore whitespace
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+```bash
+git diff -w
+```
 
+This hides changes that only add or remove spaces, tabs, or line endings. Use it when a reformat makes the real change hard to see, then inspect without `-w` before committing.
 
-Modify a tracked file and run `git diff`. Read the context around each changed line instead of focusing only on the plus and minus symbols.
+### Word-level diff
 
-### 3. Read + and -
+```bash
+git diff --word-diff
+```
 
-#### Why this matters
+This highlights changed words instead of whole lines. It is useful for prose and long lines.
 
-A diff is a precise comparison. Use it to replace memory and assumptions with evidence.
+---
 
-In this section, treat **3. Read + and -** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
+## A review workflow
 
-#### Step-by-step thinking
+Before committing:
 
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
+```bash
+git status
+git diff
+git diff --staged
+```
 
-#### Example situation
+Before merging or reviewing a branch:
 
-Imagine a teammate asks you to deal with a problem involving **3. read + and -**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
+```bash
+git fetch
+git diff --stat main...origin/main
+git diff main...origin/main
+```
 
-A useful written plan is:
+Before trusting a commit message:
+
+```bash
+git show --stat <commit>
+git show <commit>
+```
+
+The pattern:
 
 ```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
+choose two versions → diff → read → decide → verify
 ```
 
-#### What beginners often get wrong
+Never compare versions by memory when Git can show you the evidence.
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+---
 
-#### Verification checklist
+## Commands worth remembering
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+| Command | Compares |
+|---|---|
+| `git diff` | staging area and working tree |
+| `git diff --staged` | last commit and staging area |
+| `git diff HEAD` | last commit and working tree |
+| `git diff A B` | commit A and commit B |
+| `git diff A..B` | commit A and commit B |
+| `git diff A...B` | merge base of A and B, and B |
+| `git diff --stat` | summary of changes |
+| `git diff --name-only` | changed paths |
+| `git diff --name-status` | changed paths with status letters |
+| `git diff -- <path>` | limit to one path |
+| `git diff -w` | ignore whitespace |
+| `git diff --word-diff` | word-level changes |
+| `git add -N <file>` | make an untracked file visible to diff |
+| `git show <commit>` | metadata, message, and diff |
 
+---
 
-A minus line represents content removed from one side of the comparison; a plus line represents content added on the other side. They are comparison markers, not good/bad labels.
+## Where people get stuck
 
-### 4. Staged versus unstaged diff
+### "`git diff` shows nothing, so nothing changed"
 
-#### Why this matters
+Probably the change is staged. Run `git diff --staged` or `git diff HEAD`.
 
-A diff is a precise comparison. Use it to replace memory and assumptions with evidence.
+### "`git diff --staged` shows the working tree"
 
-In this section, treat **4. Staged versus unstaged diff** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
+No. It compares the last commit to the staging area. It does not include later unstaged edits.
 
-#### Step-by-step thinking
+### "`main..feature` and `main...feature` are the same"
 
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
+Only when the branches have not diverged. With divergence, two-dot compares tips and three-dot compares merge base to tip.
 
-#### Example situation
+### "`git diff` shows new files"
 
-Imagine a teammate asks you to deal with a problem involving **4. staged versus unstaged diff**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
+No. Untracked files are invisible until you stage them or use `git add -N`.
 
-A useful written plan is:
+### "The diff is too big, so I will skip review"
 
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
+Use `--stat`, `--name-only`, or a path filter first. Then review the important files. A large diff is a reason to review more carefully, not less.
 
-#### What beginners often get wrong
+### "A rename always appears as a rename"
 
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
+Git detects renames by similarity. A heavily edited or split file may appear as a delete plus an add. That is a display decision, not data loss.
 
-#### Verification checklist
+### "The `index` line matters"
 
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
+It is internal object information. You can ignore it during review.
 
+---
 
-`git diff` and `git diff --staged` inspect different portions of your changes. This is why staging creates a useful review boundary.
+## When it looks wrong
 
-### 5. Review staged content
+| Symptom | First check | Likely cause |
+|---|---|---|
+| `git diff` is empty but status is not clean | `git diff --staged`, `git diff HEAD` | changes are staged |
+| A new file is missing from the diff | `git status`, `git add -N <file>` | untracked files are excluded |
+| A path filter shows nothing | `git diff --stat <ref>` | wrong ref, wrong path, or wrong branch |
+| Two-dot and three-dot look identical | `git log --oneline --graph --all` | the branches have not diverged |
+| The diff is enormous | `git diff --stat`, `git diff -- <path>` | review one file at a time |
+| Whitespace hides the real change | `git diff -w` then `git diff` | formatting noise |
+| A binary file shows no content | none | Git does not print binary diffs by default |
 
-#### Why this matters
+---
 
-A diff is a precise comparison. Use it to replace memory and assumptions with evidence.
+## What you should be able to say
 
-In this section, treat **5. Review staged content** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
+- which two snapshots each diff command compares;
+- why `git diff` can be empty while the repository is not clean;
+- why untracked files do not appear in `git diff`;
+- the difference between `A..B` and `A...B`;
+- how to read a hunk header;
+- how to compare one file across commits or branches;
+- when to use `--stat`, `--name-only`, and `-w`;
+- how to review a change before committing.
 
-#### Step-by-step thinking
+---
 
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
+## Check yourself
 
-#### Example situation
+- [ ] I compared the working tree with the staging area.
+- [ ] I reviewed staged content before committing.
+- [ ] I compared the working tree with `HEAD`.
+- [ ] I made an untracked file visible to `git diff`.
+- [ ] I compared two commits in both directions.
+- [ ] I explained `main..feature` versus `main...feature`.
+- [ ] I read a unified diff hunk line by line.
+- [ ] I narrowed a diff by path and by summary.
+- [ ] I used `-w` and `--word-diff` deliberately.
 
-Imagine a teammate asks you to deal with a problem involving **5. review staged content**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
+---
 
-A useful written plan is:
+## Next
 
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Before committing, inspect `git diff --staged` and ask whether the exact content shown belongs in the next historical record.
-
-### 6. Compare commits
-
-#### Why this matters
-
-A diff is a precise comparison. Use it to replace memory and assumptions with evidence.
-
-In this section, treat **6. Compare commits** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **6. compare commits**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Comparing two commits lets you investigate how the project changed between two recorded points. It is especially useful during debugging and review.
-
-### 7. Diff as a safety check
-
-#### Why this matters
-
-A diff is a precise comparison. Use it to replace memory and assumptions with evidence.
-
-In this section, treat **7. Diff as a safety check** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **7. diff as a safety check**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Diff can catch accidental edits, unrelated changes, debug code, formatting noise, and other surprises before they become history.
-
-### 8. Diff is not testing
-
-#### Why this matters
-
-A diff is a precise comparison. Use it to replace memory and assumptions with evidence.
-
-In this section, treat **8. Diff is not testing** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **8. diff is not testing**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-A diff proves what changed. It does not prove that the software behaves correctly. Use the project's tests and verification process as well.
-
-### 9. Large diffs
-
-#### Why this matters
-
-A diff is a precise comparison. Use it to replace memory and assumptions with evidence.
-
-In this section, treat **9. Large diffs** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **9. large diffs**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-A large diff is not automatically bad. First identify which files changed, then understand why the changes exist and whether they match the task.
-
-### 10. Review discipline
-
-#### Why this matters
-
-A diff is a precise comparison. Use it to replace memory and assumptions with evidence.
-
-In this section, treat **10. Review discipline** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **10. review discipline**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Make diff review a habit: inspect before staging, inspect staged content before committing, and inspect historical differences when investigating.
-
-## Command reference
-
-### `git diff`
-
-#### Why this matters
-
-A diff is a precise comparison. Use it to replace memory and assumptions with evidence.
-
-In this section, treat **`git diff`** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **`git diff`**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Shows unstaged differences in the working-tree comparison.
-
-### `git diff --staged`
-
-#### Why this matters
-
-A diff is a precise comparison. Use it to replace memory and assumptions with evidence.
-
-In this section, treat **`git diff --staged`** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **`git diff --staged`**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Shows staged differences.
-
-### `git diff <commit1> <commit2>`
-
-#### Why this matters
-
-A diff is a precise comparison. Use it to replace memory and assumptions with evidence.
-
-In this section, treat **`git diff <commit1> <commit2>`** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **`git diff <commit1> <commit2>`**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Compares two recorded commits.
-
-## Common mistakes and troubleshooting
-
-### Running commands in the wrong folder
-
-#### Why this matters
-
-A diff is a precise comparison. Use it to replace memory and assumptions with evidence.
-
-In this section, treat **Running commands in the wrong folder** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **running commands in the wrong folder**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Use `pwd`, `ls`, and `git status` before changing repository configuration.
-
-### Acting before checking state
-
-#### Why this matters
-
-A diff is a precise comparison. Use it to replace memory and assumptions with evidence.
-
-In this section, treat **Acting before checking state** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **acting before checking state**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Stop and inspect status. Git usually gives you enough information to decide the next step.
-
-### Copying a command without understanding it
-
-#### Why this matters
-
-A diff is a precise comparison. Use it to replace memory and assumptions with evidence.
-
-In this section, treat **Copying a command without understanding it** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **copying a command without understanding it**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Use the documentation habit from Lesson 02. Understand what the command changes and how to verify it.
-
-### Assuming success means correctness
-
-#### Why this matters
-
-A diff is a precise comparison. Use it to replace memory and assumptions with evidence.
-
-In this section, treat **Assuming success means correctness** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **assuming success means correctness**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-A command can succeed while the project remains logically wrong. Test and inspect the result.
-
-### Using a destructive operation casually
-
-#### Why this matters
-
-A diff is a precise comparison. Use it to replace memory and assumptions with evidence.
-
-In this section, treat **Using a destructive operation casually** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **using a destructive operation casually**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Preserve important work and understand what will be discarded or rewritten before running it.
-
-### Forgetting the current branch
-
-#### Why this matters
-
-A diff is a precise comparison. Use it to replace memory and assumptions with evidence.
-
-In this section, treat **Forgetting the current branch** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **forgetting the current branch**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Run `git branch` or `git status` before branch-sensitive operations.
-
-### Ignoring Git output
-
-#### Why this matters
-
-A diff is a precise comparison. Use it to replace memory and assumptions with evidence.
-
-In this section, treat **Ignoring Git output** as a real situation rather than a command to memorise. Ask what problem exists, what information Git already has, what you want to change, and how you will prove the result.
-
-#### Step-by-step thinking
-
-1. **Describe the goal in plain language.** Do not start with a command.
-2. **Inspect the current state.** Use the information Git already provides.
-3. **Predict the result.** Write down what you expect to happen.
-4. **Perform the smallest appropriate operation.** Avoid unrelated changes.
-5. **Read Git's output.** It often tells you what happened or what is required next.
-6. **Verify the result.** Check the repository state, files, history, or project behavior as appropriate.
-
-#### Example situation
-
-Imagine a teammate asks you to deal with a problem involving **ignoring git output**. You have not been given a command recipe. Your first response should be investigation: determine the current state, identify the desired state, and find the relevant documentation if you need syntax or options.
-
-A useful written plan is:
-
-```text
-Goal:
-Current state:
-Evidence I have:
-Operation I am considering:
-What I expect:
-How I will verify:
-```
-
-#### What beginners often get wrong
-
-- Starting with a command instead of a goal.
-- Assuming the current branch or repository location.
-- Treating an error message as a reason to panic instead of information.
-- Running several commands before checking the result of the first one.
-- Using a destructive option because a random tutorial recommended it.
-- Declaring success because a command returned without an error.
-
-#### Verification checklist
-
-- [ ] I know what state I started in.
-- [ ] I know what I intended to change.
-- [ ] I can explain what the operation changed.
-- [ ] I checked the resulting Git state.
-- [ ] I checked the actual project result when relevant.
-- [ ] I can explain what I would do if the result were unexpected.
-
-
-Git often tells you exactly what happened or what it expects next. Read the complete message.
-
-## What you should be able to explain
-
-- [ ] I can explain **git diff** in my own words.
-- [ ] I can explain **unstaged changes** in my own words.
-- [ ] I can explain **staged changes** in my own words.
-- [ ] I can explain **git diff --staged** in my own words.
-- [ ] I can explain **commit comparisons** in my own words.
-- [ ] I can explain **reading + and -** in my own words.
-- [ ] I can explain **review before commit** in my own words.
-
-## Mastery checkpoint
-
-You should be able to complete the comparing versions: finding exactly what changed practice drills without being given a command-by-command recipe. If you forget a command, use documentation and your understanding of repository state to find it.
-
-## Learning a command instead of memorising a command
-
-For every new command, answer these questions:
-
-1. **What problem does it solve?**
-2. **What repository state should I be in before using it?**
-3. **What does it change?**
-4. **What does it not change?**
-5. **What could go wrong?**
-6. **How can I undo or recover if necessary?**
-7. **How do I verify the result?**
-
-If you cannot answer these questions, you are not ready to use an advanced option blindly. Look it up.
-
-## Documentation habit
-
-The course intentionally does not require you to remember every option. When you forget syntax:
-
-```text
-Remember the goal
-      ↓
-Inspect the state
-      ↓
-Search official documentation
-      ↓
-Read the relevant example/options
-      ↓
-Understand before executing
-      ↓
-Run the smallest safe operation
-      ↓
-Verify
-```
-
-## Prediction drill
-
-Choose one operation from this lesson. Before running it, write:
-
-```text
-I am currently: __________________________
-I want: __________________________________
-I think Git will: ________________________
-If I am wrong, I will first: ______________
-I will verify by: _________________________
-```
-
-Then perform the operation and compare the actual result with the prediction. A wrong prediction is not a failure; it is evidence that your mental model needs improvement.
-
-## Break-it principle
-
-Practice difficult Git operations in a disposable repository. A safe practice environment lets you experience errors, conflicts, recovery, and history changes without risking important work.
-
-Never turn a practice exercise into an experiment on an important production repository.
-
-## Mastery interview
-
-Explain this lesson to someone who has never used Git. Do not begin with commands. Begin with the problem Git is solving. Then explain the mental model, the normal workflow, the common mistake, and the verification step.
-
-If you can explain the concept clearly without relying on command names, you understand it better than if you can merely type the command.
+Lesson 10 explains why branches exist, what a branch pointer really is, and why Git can switch between complete lines of work almost instantly.

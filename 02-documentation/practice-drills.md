@@ -1,8 +1,8 @@
-# 02 — Documentation Practice Drills
+# 02 — Documentation: Learning How to Figure Things Out — Practice Drills
 
-# Mission: Install Git Using Official Documentation
+## Mission: Install Git Using Official Documentation
 
-## The Rule
+### The Rule
 
 This drill is different from the exercises in Lesson 01.
 
@@ -16,7 +16,7 @@ You will install an important developer tool:
 
 There is one important rule:
 
-# You are NOT being given the installation command.
+## You are NOT being given the installation command.
 
 You must find the correct command by following the official documentation.
 
@@ -30,7 +30,7 @@ The skill is:
 
 ---
 
-# Before You Begin
+## Before You Begin
 
 You will need:
 
@@ -58,19 +58,19 @@ Lesson 03 will explain Git.
 
 ---
 
-# Part 1 — The First Investigation
+## Part 1 — The First Investigation
 
-## Mission 1: Is Git Already Installed?
+### Mission 1: Is Git Already Installed?
 
 Open your terminal.
 
 Before searching the internet, check whether Git is already available.
 
-### Your task
+#### Your task
 
 Find a way to ask Git for its version.
 
-You learned in Lesson 02 that programs often provide a `--version` option.
+You learned in this lesson that programs often provide a `--version` option.
 
 Try:
 
@@ -78,11 +78,11 @@ Try:
 git --version
 ```
 
-### Stop and observe.
+#### Stop and observe.
 
 You should get one of two broad outcomes.
 
-### Outcome A — Git is installed
+#### Outcome A — Git is installed
 
 You may see something similar to:
 
@@ -92,7 +92,7 @@ git version 2.55.0
 
 The exact version may be different.
 
-### Outcome B — Git is not available
+#### Outcome B — Git is not available
 
 Your terminal may tell you that the command cannot be found, or your system may suggest installing Git.
 
@@ -102,7 +102,7 @@ It does not mean you did something wrong.
 
 ---
 
-# Mission 2 — Do Not Install Yet
+## Mission 2 — Do Not Install Yet
 
 Even if Git is not installed, **do not immediately run an installation command**.
 
@@ -132,13 +132,13 @@ Open it.
 
 ---
 
-# Mission 3 — Explore the Documentation
+## Mission 3 — Explore the Documentation
 
 Before doing anything, look at the installation page.
 
 Answer these questions.
 
-### Question 1
+#### Question 1
 
 What operating systems are listed?
 
@@ -150,7 +150,7 @@ Write them down.
 3. __________________
 ```
 
-### Question 2
+#### Question 2
 
 Which operating system are you using?
 
@@ -158,7 +158,7 @@ Which operating system are you using?
 My operating system: __________________
 ```
 
-### Question 3
+#### Question 3
 
 Does Git use exactly the same installation method on every operating system?
 
@@ -173,7 +173,7 @@ ________________________________________________
 ________________________________________________
 ```
 
-### Question 4
+#### Question 4
 
 If you are using Linux, what Linux distribution are you using?
 
@@ -201,7 +201,7 @@ Not using Linux
 
 ---
 
-# Mission 4 — Find Your Instructions
+## Mission 4 — Find Your Instructions
 
 Now find the section of the official documentation that applies to your computer.
 
@@ -224,43 +224,43 @@ If the documentation gives more than one method, read the descriptions and decid
 
 ---
 
-# Mission 5 — Understand Before Running
+## Mission 5 — Understand Before Running
 
 You have now found an installation instruction.
 
 Before running it, answer:
 
-### What software are you installing?
+#### What software are you installing?
 
 ```text
 ____________________
 ```
 
-### Why are you installing it?
+#### Why are you installing it?
 
 ```text
 ________________________________________________
 ```
 
-### Where did you get the instruction?
+#### Where did you get the instruction?
 
 ```text
 ________________________________________________
 ```
 
-### Is the source official?
+#### Is the source official?
 
 ```text
 Yes / No
 ```
 
-### Does the instruction apply to your operating system?
+#### Does the instruction apply to your operating system?
 
 ```text
 Yes / No
 ```
 
-### Does the command require administrator privileges?
+#### Does the command require administrator privileges?
 
 ```text
 Yes / No / Not applicable
@@ -278,13 +278,13 @@ If you are unsure what a command does, **stop and investigate before running it.
 
 ---
 
-# Mission 6 — Run the Installation
+## Mission 6 — Run the Installation
 
 Now follow the official Git documentation.
 
 Run the appropriate installation command for your operating system.
 
-### Important
+#### Important
 
 Do not use a command from:
 
@@ -301,7 +301,7 @@ The official Git installation page is:
 
 ---
 
-# Mission 7 — Watch the Terminal
+## Mission 7 — Watch the Terminal
 
 While the installation is running, don't just stare at the screen.
 
@@ -324,7 +324,7 @@ Wait for the process to finish.
 
 ---
 
-# Mission 8 — Verify the Installation
+## Mission 8 — Verify the Installation
 
 When the installation is complete, do not simply assume Git works.
 
@@ -336,7 +336,7 @@ Run:
 git --version
 ```
 
-### Record the result
+#### Record the result
 
 ```text
 Git version reported by my computer:
@@ -344,7 +344,7 @@ Git version reported by my computer:
 ____________________________________
 ```
 
-### Did it work?
+#### Did it work?
 
 ```text
 Yes / No
@@ -358,43 +358,43 @@ We are testing whether you can explain what you did.
 
 ---
 
-# Mission 9 — Explain Your Installation
+## Mission 9 — Explain Your Installation
 
 Without looking back at the documentation, try to explain:
 
-### 1. How did you find the official Git documentation?
+#### 1. How did you find the official Git documentation?
 
 ```text
 ________________________________________________
 ________________________________________________
 ```
 
-### 2. How did you determine which instructions applied to your computer?
+#### 2. How did you determine which instructions applied to your computer?
 
 ```text
 ________________________________________________
 ________________________________________________
 ```
 
-### 3. What installation method did you use?
+#### 3. What installation method did you use?
 
 ```text
 ________________________________________________
 ```
 
-### 4. What command did you use?
+#### 4. What command did you use?
 
 ```text
 ________________________________________________
 ```
 
-### 5. How did you verify the installation?
+#### 5. How did you verify the installation?
 
 ```text
 ________________________________________________
 ```
 
-### 6. What version of Git is installed?
+#### 6. What version of Git is installed?
 
 ```text
 ________________________________________________
@@ -402,7 +402,7 @@ ________________________________________________
 
 ---
 
-# Mission 10 — Documentation Detective
+## Mission 10 — Documentation Detective
 
 Now go back to the official Git installation page.
 
@@ -418,20 +418,20 @@ For example:
 
 Answer:
 
-### Is the installation method identical?
+#### Is the installation method identical?
 
 ```text
 Yes / No
 ```
 
-### What is one difference you noticed?
+#### What is one difference you noticed?
 
 ```text
 ________________________________________________
 ________________________________________________
 ```
 
-### Why do you think the instructions are different?
+#### Why do you think the instructions are different?
 
 ```text
 ________________________________________________
@@ -444,7 +444,7 @@ This is teaching you an important idea:
 
 ---
 
-# Mission 11 — The Fake Shortcut
+## Mission 11 — The Fake Shortcut
 
 Imagine you search:
 
@@ -466,13 +466,13 @@ curl https://example.com/install.sh | sh
 
 You have never heard of the website.
 
-### Would you run it immediately?
+#### Would you run it immediately?
 
 ```text
 Yes / No
 ```
 
-### Why?
+#### Why?
 
 Write at least two reasons.
 
@@ -482,7 +482,7 @@ Write at least two reasons.
 2. _____________________________________________
 ```
 
-### What would you do instead?
+#### What would you do instead?
 
 ```text
 ________________________________________________
@@ -497,7 +497,7 @@ The lesson is simpler:
 
 ---
 
-# Mission 12 — The Documentation Translation Exercise
+## Mission 12 — The Documentation Translation Exercise
 
 Documentation often uses technical language.
 
@@ -511,19 +511,19 @@ You may not understand that sentence yet.
 
 Break it down.
 
-### What is "distribution"?
+#### What is "distribution"?
 
 ```text
 ________________________________________________
 ```
 
-### What is a "package manager"?
+#### What is a "package manager"?
 
 ```text
 ________________________________________________
 ```
 
-### What does "install Git" mean?
+#### What does "install Git" mean?
 
 ```text
 ________________________________________________
@@ -542,7 +542,7 @@ If you can translate technical instructions into ordinary language, you are begi
 
 ---
 
-# Mission 13 — The Error Investigation Drill
+## Mission 13 — The Error Investigation Drill
 
 This is a **thinking exercise**.
 
@@ -560,19 +560,19 @@ Do not immediately invent a solution.
 
 Answer:
 
-### What were you trying to do?
+#### What were you trying to do?
 
 ```text
 ________________________________________________
 ```
 
-### What does the error appear to be saying?
+#### What does the error appear to be saying?
 
 ```text
 ________________________________________________
 ```
 
-### What would you investigate first?
+#### What would you investigate first?
 
 Choose one:
 
@@ -601,7 +601,7 @@ ________________________________________________
 
 ---
 
-# Mission 14 — The "Check Before Change" Drill
+## Mission 14 — The "Check Before Change" Drill
 
 You are helping someone install Git.
 
@@ -635,7 +635,7 @@ ________________________
 
 ---
 
-# Mission 15 — Predict Before You Run
+## Mission 15 — Predict Before You Run
 
 This course uses an important habit:
 
@@ -649,14 +649,14 @@ git --version
 
 predict what will happen.
 
-### If Git is installed:
+#### If Git is installed:
 
 ```text
 I expect:
 ________________________________________________
 ```
 
-### If Git is not installed:
+#### If Git is not installed:
 
 ```text
 I expect:
@@ -665,13 +665,13 @@ ________________________________________________
 
 Now run it.
 
-### Was your prediction correct?
+#### Was your prediction correct?
 
 ```text
 Yes / No
 ```
 
-### What actually happened?
+#### What actually happened?
 
 ```text
 ________________________________________________
@@ -680,7 +680,7 @@ ________________________________________________
 
 ---
 
-# Mission 16 — Documentation Scavenger Hunt
+## Mission 16 — Documentation Scavenger Hunt
 
 Return to the official Git installation page.
 
@@ -702,7 +702,7 @@ Find each answer from the documentation.
 
 ---
 
-# Mission 17 — Teach Someone Else
+## Mission 17 — Teach Someone Else
 
 Pretend someone who has never installed software asks you:
 
@@ -740,7 +740,7 @@ ________________________________________________
 
 ---
 
-# Part 18 — Break-It Challenge
+## Part 18 — Break-It Challenge
 
 This challenge is about what happens when you cannot follow the instructions exactly.
 
@@ -756,7 +756,7 @@ but your computer responds:
 sudo: command not found
 ```
 
-### Question 1
+#### Question 1
 
 Should you keep typing different versions of `sudo` until one works?
 
@@ -764,7 +764,7 @@ Should you keep typing different versions of `sudo` until one works?
 Yes / No
 ```
 
-### Question 2
+#### Question 2
 
 What should you investigate?
 
@@ -792,7 +792,7 @@ The purpose is to learn:
 
 ---
 
-# Part 19 — Real-World Documentation Mission
+## Part 19 — Real-World Documentation Mission
 
 Now pretend nobody is teaching you Git.
 
@@ -806,7 +806,7 @@ You are not allowed to ask:
 
 Instead, you must solve the problem yourself.
 
-### Rules
+#### Rules
 
 You may:
 
@@ -825,7 +825,7 @@ You may not:
 - skip verification
 - claim success without checking
 
-### Your mission
+#### Your mission
 
 Get from:
 
@@ -843,11 +843,11 @@ Record your journey.
 
 ---
 
-# Mission 20 — Your Installation Report
+## Mission 20 — Your Installation Report
 
 Complete this after finishing the installation.
 
-## Environment
+### Environment
 
 Operating system:
 
@@ -861,7 +861,7 @@ Linux distribution, if applicable:
 ____________________________
 ```
 
-## Investigation
+### Investigation
 
 How did you find the official Git documentation?
 
@@ -869,7 +869,7 @@ How did you find the official Git documentation?
 ________________________________________________
 ```
 
-## Installation
+### Installation
 
 Installation method:
 
@@ -883,7 +883,7 @@ Command used, if applicable:
 ________________________________________________
 ```
 
-## Verification
+### Verification
 
 Verification command:
 
@@ -897,7 +897,7 @@ Installed Git version:
 ________________________________________________
 ```
 
-## Problem solving
+### Problem solving
 
 Did anything go wrong?
 
@@ -912,7 +912,7 @@ ________________________________________________
 ________________________________________________
 ```
 
-## Reflection
+### Reflection
 
 What was the hardest part?
 
@@ -934,7 +934,7 @@ ________________________________________________
 
 ---
 
-# Boss Challenge — Install Git Without Being Told How
+## Boss Challenge — Install Git Without Being Told How
 
 This is the final test.
 
@@ -966,7 +966,7 @@ You must:
 10. Record the installed version.
 11. Explain how you solved the task.
 
-### Success condition
+#### Success condition
 
 You are successful if you can explain:
 
@@ -976,23 +976,23 @@ The exact command you typed is **not** the main measure of success.
 
 ---
 
-# Final Knowledge Check
+## Final Knowledge Check
 
 Answer without looking back.
 
-### 1. What is documentation?
+#### 1. What is documentation?
 
 ________________________________________________
 
-### 2. Why should you prefer official documentation for installation instructions?
+#### 2. Why should you prefer official documentation for installation instructions?
 
 ________________________________________________
 
-### 3. Why should you identify your operating system before following installation instructions?
+#### 3. Why should you identify your operating system before following installation instructions?
 
 ________________________________________________
 
-### 4. What does this do?
+#### 4. What does this do?
 
 ```bash
 git --version
@@ -1000,19 +1000,19 @@ git --version
 
 ________________________________________________
 
-### 5. What is a package manager?
+#### 5. What is a package manager?
 
 ________________________________________________
 
-### 6. Why can two Linux distributions have different installation commands?
+#### 6. Why can two Linux distributions have different installation commands?
 
 ________________________________________________
 
-### 7. What should you do if an installation command fails?
+#### 7. What should you do if an installation command fails?
 
 ________________________________________________
 
-### 8. Complete the process:
+#### 8. Complete the process:
 
 ```text
 __________
@@ -1032,7 +1032,7 @@ The intended process is:
 
 ---
 
-# Mastery Check
+## Mastery Check
 
 Before moving to Lesson 03, you should be able to do all of these without being given a command:
 
@@ -1050,7 +1050,7 @@ Before moving to Lesson 03, you should be able to do all of these without being 
 - [ ] Explain why you trusted the source.
 - [ ] Explain how you verified success.
 
-## The real mastery question
+### The real mastery question
 
 Ask yourself:
 
@@ -1060,7 +1060,7 @@ If your answer is **yes**, then you are learning the right skill.
 
 ---
 
-# What Comes Next?
+## What Comes Next?
 
 You now have Git available.
 

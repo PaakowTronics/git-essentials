@@ -16,7 +16,7 @@ First understand the situation.
 
 ---
 
-# Mission 1 — Repository or Just a Folder?
+## Mission 1 — Repository or Just a Folder?
 
 You see:
 
@@ -48,7 +48,7 @@ ________________________________________________
 
 ---
 
-# Mission 2 — Predict `git init`
+## Mission 2 — Predict `git init`
 
 You are inside the correct project folder.
 
@@ -60,31 +60,31 @@ git init
 
 Before running it, predict:
 
-### 1. Will the existing files disappear?
+#### 1. Will the existing files disappear?
 
 ```text
 Yes / No
 ```
 
-### 2. Will the files move somewhere else?
+#### 2. Will the files move somewhere else?
 
 ```text
 Yes / No
 ```
 
-### 3. Will Git create repository information?
+#### 3. Will Git create repository information?
 
 ```text
 Yes / No
 ```
 
-### 4. Will a commit automatically be created?
+#### 4. Will a commit automatically be created?
 
 ```text
 Yes / No
 ```
 
-### 5. What evidence could you inspect afterward?
+#### 5. What evidence could you inspect afterward?
 
 ```text
 ________________________________________________
@@ -94,7 +94,7 @@ Now run it and compare your prediction.
 
 ---
 
-# Mission 3 — The `.git` Discovery
+## Mission 3 — The `.git` Discovery
 
 After initializing the repository, run:
 
@@ -110,20 +110,20 @@ Find:
 
 Answer:
 
-### What is `.git`?
+#### What is `.git`?
 
 ```text
 ________________________________________________
 ________________________________________________
 ```
 
-### Why is it hidden from a normal `ls` listing?
+#### Why is it hidden from a normal `ls` listing?
 
 ```text
 ________________________________________________
 ```
 
-### Should you manually edit files inside it?
+#### Should you manually edit files inside it?
 
 ```text
 Yes / No
@@ -137,7 +137,7 @@ ________________________________________________
 
 ---
 
-# Mission 4 — What Does Git See?
+## Mission 4 — What Does Git See?
 
 Run:
 
@@ -151,26 +151,26 @@ Do not just look for the word "untracked."
 
 Answer:
 
-### What branch does Git report?
+#### What branch does Git report?
 
 ```text
 ________________________________________________
 ```
 
-### Does Git report that there are commits yet?
+#### Does Git report that there are commits yet?
 
 ```text
 ________________________________________________
 ```
 
-### Which files are untracked?
+#### Which files are untracked?
 
 ```text
 ________________________________________________
 ________________________________________________
 ```
 
-### What does "untracked" mean in your own words?
+#### What does "untracked" mean in your own words?
 
 ```text
 ________________________________________________
@@ -178,7 +178,7 @@ ________________________________________________
 
 ---
 
-# Mission 5 — The Status Detective
+## Mission 5 — The Status Detective
 
 Imagine Git says:
 
@@ -208,7 +208,7 @@ ________________________________________________
 
 ---
 
-# Mission 6 — Repository State Report
+## Mission 6 — Repository State Report
 
 Complete this table after initializing your repository.
 
@@ -227,7 +227,7 @@ The purpose is to make you describe the state instead of simply saying:
 
 ---
 
-# Mission 7 — The Wrong Folder
+## Mission 7 — The Wrong Folder
 
 You have:
 
@@ -251,20 +251,20 @@ You accidentally run:
 git init
 ```
 
-### What problem have you created?
+#### What problem have you created?
 
 ```text
 ________________________________________________
 ________________________________________________
 ```
 
-### What should you have checked first?
+#### What should you have checked first?
 
 ```text
 ________________________________________________
 ```
 
-### Which Lesson 01 command helps you confirm your location?
+#### Which Lesson 01 command helps you confirm your location?
 
 ```bash
 ________________
@@ -272,7 +272,7 @@ ________________
 
 ---
 
-# Mission 8 — Fix the Thinking
+## Mission 8 — Fix the Thinking
 
 A learner says:
 
@@ -298,7 +298,7 @@ Think about:
 
 ---
 
-# Mission 9 — Does `git init` Save Your Work?
+## Mission 9 — Does `git init` Save Your Work?
 
 You have:
 
@@ -314,19 +314,19 @@ git init
 
 Then you close the terminal.
 
-### Has Git created a history entry containing `notes.txt`?
+#### Has Git created a history entry containing `notes.txt`?
 
 ```text
 Yes / No
 ```
 
-### Why?
+#### Why?
 
 ```text
 ________________________________________________
 ```
 
-### What still needs to happen before a meaningful history entry exists?
+#### What still needs to happen before a meaningful history entry exists?
 
 ```text
 ________________________________________________
@@ -336,7 +336,7 @@ Do not solve that process yet. Just explain the idea.
 
 ---
 
-# Mission 10 — Repository vs Commit
+## Mission 10 — Repository vs Commit
 
 Fill in the blanks.
 
@@ -356,7 +356,7 @@ ________________________________________________
 
 ---
 
-# Mission 11 — The `.git` Trap
+## Mission 11 — The `.git` Trap
 
 Someone tells you:
 
@@ -383,7 +383,7 @@ ________________________________________________
 
 ---
 
-# Mission 12 — Move Into a Subfolder
+## Mission 12 — Move Into a Subfolder
 
 Your repository is:
 
@@ -400,19 +400,19 @@ You move into:
 src/
 ```
 
-### Are you still inside the Git repository?
+#### Are you still inside the Git repository?
 
 ```text
 Yes / No
 ```
 
-### What would you expect `git status` to do?
+#### What would you expect `git status` to do?
 
 ```text
 ________________________________________________
 ```
 
-### Why?
+#### Why?
 
 ```text
 ________________________________________________
@@ -422,7 +422,7 @@ Now test your prediction.
 
 ---
 
-# Mission 13 — Find the Repository Root
+## Mission 13 — Find the Repository Root
 
 You are somewhere deep inside:
 
@@ -434,14 +434,14 @@ You know the repository root is higher up.
 
 Without using a graphical file manager:
 
-### What Lesson 01 skills could help you investigate where you are?
+#### What Lesson 01 skills could help you investigate where you are?
 
 ```text
 ________________________________________________
 ________________________________________________
 ```
 
-### What Git command can help you inspect repository state?
+#### What Git command can help you inspect repository state?
 
 ```text
 ________________________________________________
@@ -453,7 +453,7 @@ The important thing is being able to **find your way and prove where you are**.
 
 ---
 
-# Mission 14 — Predict the Status
+## Mission 14 — Predict the Status
 
 You initialize a repository containing:
 
@@ -474,13 +474,13 @@ ________________________________________________
 
 Now run it.
 
-### Was your prediction correct?
+#### Was your prediction correct?
 
 ```text
 Yes / No
 ```
 
-### What surprised you?
+#### What surprised you?
 
 ```text
 ________________________________________________
@@ -488,7 +488,7 @@ ________________________________________________
 
 ---
 
-# Mission 15 — Create Another File
+## Mission 15 — Create Another File
 
 Inside the repository, create:
 
@@ -504,13 +504,13 @@ Then run:
 git status
 ```
 
-### What changed in Git's report?
+#### What changed in Git's report?
 
 ```text
 ________________________________________________
 ```
 
-### Why?
+#### Why?
 
 ```text
 ________________________________________________
@@ -518,7 +518,7 @@ ________________________________________________
 
 ---
 
-# Mission 16 — Rename a File
+## Mission 16 — Rename a File
 
 Rename:
 
@@ -540,7 +540,7 @@ Then run:
 git status
 ```
 
-### What does Git report?
+#### What does Git report?
 
 ```text
 ________________________________________________
@@ -553,7 +553,7 @@ Your task is to investigate what Git is telling you.
 
 ---
 
-# Mission 17 — The Investigation Challenge
+## Mission 17 — The Investigation Challenge
 
 You open a project and see:
 
@@ -589,7 +589,7 @@ ________________________________________________
 
 ---
 
-# Mission 18 — Break-It: Initialize the Wrong Place
+## Mission 18 — Break-It: Initialize the Wrong Place
 
 Create:
 
@@ -607,7 +607,7 @@ practice/
 
 instead of `project-a/`.
 
-### Stop.
+#### Stop.
 
 Do not immediately delete anything.
 
@@ -621,19 +621,19 @@ git status
 
 Answer:
 
-### Where is the repository?
+#### Where is the repository?
 
 ```text
 ________________________________________________
 ```
 
-### Is that where you intended it to be?
+#### Is that where you intended it to be?
 
 ```text
 Yes / No
 ```
 
-### What did this exercise teach you?
+#### What did this exercise teach you?
 
 ```text
 ________________________________________________
@@ -646,7 +646,7 @@ The point is to experience why location matters.
 
 ---
 
-# Mission 19 — Recovery Thinking
+## Mission 19 — Recovery Thinking
 
 You initialized Git in the wrong directory.
 
@@ -670,7 +670,7 @@ The course is training you to investigate before making destructive changes.
 
 ---
 
-# Mission 20 — Command Detective
+## Mission 20 — Command Detective
 
 Match each question with the most appropriate tool.
 
@@ -694,7 +694,7 @@ git init
 
 ---
 
-# Mission 21 — Build It Yourself
+## Mission 21 — Build It Yourself
 
 Starting from an empty location, create:
 
@@ -717,7 +717,7 @@ Then:
 7. Leave all project files untracked.
 8. Verify the final state.
 
-### Important
+#### Important
 
 Do not look at a command recipe.
 
@@ -725,23 +725,23 @@ Use what you learned in Lessons 01 and 04.
 
 ---
 
-# Mission 22 — The Three-Question Test
+## Mission 22 — The Three-Question Test
 
 For your `mountain-cafe` repository, answer:
 
-### Where am I?
+#### Where am I?
 
 ```text
 ________________________________________________
 ```
 
-### What state is the project in?
+#### What state is the project in?
 
 ```text
 ________________________________________________
 ```
 
-### What evidence proves that?
+#### What evidence proves that?
 
 ```text
 ________________________________________________
@@ -751,7 +751,7 @@ This is the beginning of thinking like a Git user.
 
 ---
 
-# Mission 23 — Teach Back
+## Mission 23 — Teach Back
 
 Explain to a beginner:
 
@@ -769,7 +769,7 @@ ________________________________________________
 
 ---
 
-# Boss Challenge — Your First Repository Rescue
+## Boss Challenge — Your First Repository Rescue
 
 You are given this folder:
 
@@ -789,27 +789,27 @@ But you are given no command list.
 
 You must:
 
-### Stage 1 — Identify
+#### Stage 1 — Identify
 
 Find the project.
 
-### Stage 2 — Verify
+#### Stage 2 — Verify
 
 Confirm you are in the correct folder.
 
-### Stage 3 — Initialize
+#### Stage 3 — Initialize
 
 Turn it into a Git repository.
 
-### Stage 4 — Inspect
+#### Stage 4 — Inspect
 
 Find the Git repository information.
 
-### Stage 5 — Investigate
+#### Stage 5 — Investigate
 
 Use Git status.
 
-### Stage 6 — Explain
+#### Stage 6 — Explain
 
 Tell the instructor:
 
@@ -820,7 +820,7 @@ Tell the instructor:
 - whether a commit exists;
 - how you verified everything.
 
-### Success condition
+#### Success condition
 
 You are not successful merely because:
 
@@ -834,33 +834,33 @@ You are successful when you can **prove and explain the resulting state**.
 
 ---
 
-# Reflection
+## Reflection
 
-### What was easiest?
-
-```text
-________________________________________________
-```
-
-### What was confusing?
+#### What was easiest?
 
 ```text
 ________________________________________________
 ```
 
-### What did `git status` teach you?
+#### What was confusing?
 
 ```text
 ________________________________________________
 ```
 
-### Why does `pwd` still matter now that you are learning Git?
+#### What did `git status` teach you?
 
 ```text
 ________________________________________________
 ```
 
-### What is one mistake you are now less likely to make?
+#### Why does `pwd` still matter now that you are learning Git?
+
+```text
+________________________________________________
+```
+
+#### What is one mistake you are now less likely to make?
 
 ```text
 ________________________________________________
@@ -868,7 +868,7 @@ ________________________________________________
 
 ---
 
-# Mastery Check
+## Mastery Check
 
 - [ ] I can explain what a Git repository is.
 - [ ] I can initialize a repository.
@@ -883,7 +883,7 @@ ________________________________________________
 - [ ] I verify the result after an operation.
 - [ ] I can explain what happened without relying on a command recipe.
 
-## The Real Mastery Question
+### The Real Mastery Question
 
 Ask yourself:
 
